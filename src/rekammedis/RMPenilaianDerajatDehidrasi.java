@@ -157,7 +157,7 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnPenilaianDehidrasi = new widget.MenuItem();
+        MnPenilaianDehidrasi = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
@@ -1380,7 +1380,7 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     private widget.TextBox KdDokter;
     private widget.Label LCount;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnPenilaianDehidrasi;
+    private javax.swing.JMenuItem MnPenilaianDehidrasi;
     private widget.TextBox Nilai1;
     private widget.TextBox Nilai2;
     private widget.TextBox Nilai3;
@@ -1436,7 +1436,7 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            if(TCari.getText().trim().equals("")){
+            if(TCari.getText().toString().trim().equals("")){
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,penilaian_dehidrasi.tanggal,"+
                     "penilaian_dehidrasi.penilaian1,penilaian_dehidrasi.penilaian_nilai1,"+
@@ -1470,7 +1470,7 @@ public final class RMPenilaianDerajatDehidrasi extends javax.swing.JDialog {
             }
                 
             try {
-                if(TCari.getText().trim().equals("")){
+                if(TCari.getText().toString().trim().equals("")){
                     ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
                     ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
                 }else{

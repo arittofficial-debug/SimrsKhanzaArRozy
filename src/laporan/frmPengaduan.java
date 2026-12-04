@@ -385,7 +385,7 @@ public class frmPengaduan extends javax.swing.JFrame {
 
         Scroll.setOpaque(true);
 
-        tbPengaduan.setAutoCreateRowSorter(false);
+        tbPengaduan.setAutoCreateRowSorter(true);
         tbPengaduan.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tbPengaduanMouseClicked(evt);
@@ -1052,6 +1052,10 @@ public class frmPengaduan extends javax.swing.JFrame {
         new Timer(1000, taskPerformer).start();
     }
 
+    public void isCek() {
+        
+    }
+    
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;

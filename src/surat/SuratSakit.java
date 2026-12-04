@@ -112,11 +112,11 @@ public final class SuratSakit extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCetakSuratSakit = new widget.MenuItem();
-        MnCetakSuratSakit1 = new widget.MenuItem();
-        MnCetakSuratSakit4 = new widget.MenuItem();
-        MnCetakSuratSakit5 = new widget.MenuItem();
-        MnCetakSuratSakit2 = new widget.MenuItem();
+        MnCetakSuratSakit = new javax.swing.JMenuItem();
+        MnCetakSuratSakit1 = new javax.swing.JMenuItem();
+        MnCetakSuratSakit4 = new javax.swing.JMenuItem();
+        MnCetakSuratSakit5 = new javax.swing.JMenuItem();
+        MnCetakSuratSakit2 = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -1116,11 +1116,11 @@ public final class SuratSakit extends javax.swing.JDialog {
     private widget.PanelBiasa FormInput;
     private widget.Label LCount;
     private widget.TextBox LamaSakit;
-    private widget.MenuItem MnCetakSuratSakit;
-    private widget.MenuItem MnCetakSuratSakit1;
-    private widget.MenuItem MnCetakSuratSakit2;
-    private widget.MenuItem MnCetakSuratSakit4;
-    private widget.MenuItem MnCetakSuratSakit5;
+    private javax.swing.JMenuItem MnCetakSuratSakit;
+    private javax.swing.JMenuItem MnCetakSuratSakit1;
+    private javax.swing.JMenuItem MnCetakSuratSakit2;
+    private javax.swing.JMenuItem MnCetakSuratSakit4;
+    private javax.swing.JMenuItem MnCetakSuratSakit5;
     private widget.TextBox NoSurat;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
@@ -1147,7 +1147,7 @@ public final class SuratSakit extends javax.swing.JDialog {
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil() {
+    public void tampil() {
         Valid.tabelKosong(tabMode);
         try{
             tgl=" suratsakit.tanggalawal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";

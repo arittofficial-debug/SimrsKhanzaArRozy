@@ -167,7 +167,7 @@ public final class RMSkriningKesehatanGigiMulutDewasa extends javax.swing.JDialo
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnSkriningKesehatanGigiMulutDewasa = new widget.MenuItem();
+        MnSkriningKesehatanGigiMulutDewasa = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
         Jk = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
@@ -1413,7 +1413,7 @@ public final class RMSkriningKesehatanGigiMulutDewasa extends javax.swing.JDialo
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnSkriningKesehatanGigiMulutDewasa;
+    private javax.swing.JMenuItem MnSkriningKesehatanGigiMulutDewasa;
     private widget.TextBox NmPetugas;
     private javax.swing.JPanel PanelInput;
     private widget.ComboBox RutinKontrol;

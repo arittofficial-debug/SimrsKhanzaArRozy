@@ -69,7 +69,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataBMI[] = [
-                                    'label' => $row['kasifikasi_bmi']." (".$row['jumlah'].")",
+                                    'label' => $row['kasifikasi_bmi'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -95,7 +95,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataPinggang[] = [
-                                    'label' => $row['risiko_lingkar_pinggang']." (".$row['jumlah'].")",
+                                    'label' => $row['risiko_lingkar_pinggang'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -121,7 +121,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSubmandibula[] = [
-                                    'label' => $row['submandibula']." (".$row['jumlah'].")",
+                                    'label' => $row['submandibula'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -147,7 +147,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataAxilla[] = [
-                                    'label' => $row['axilla']." (".$row['jumlah'].")",
+                                    'label' => $row['axilla'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -173,7 +173,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSupraklavikula[] = [
-                                    'label' => $row['supraklavikula']." (".$row['jumlah'].")",
+                                    'label' => $row['supraklavikula'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -199,7 +199,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataLeher[] = [
-                                    'label' => $row['leher']." (".$row['jumlah'].")",
+                                    'label' => $row['leher'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -225,7 +225,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataInguinal[] = [
-                                    'label' => $row['inguinal']." (".$row['jumlah'].")",
+                                    'label' => $row['inguinal'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -251,7 +251,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataOedema[] = [
-                                    'label' => $row['oedema']." (".$row['jumlah'].")",
+                                    'label' => $row['oedema'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -277,7 +277,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSinusFrontalis[] = [
-                                    'label' => $row['sinus_frontalis']." (".$row['jumlah'].")",
+                                    'label' => $row['sinus_frontalis'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -303,7 +303,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSinusMaxilaris[] = [
-                                    'label' => $row['sinus_maxilaris']." (".$row['jumlah'].")",
+                                    'label' => $row['sinus_maxilaris'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -329,7 +329,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataPalpebra[] = [
-                                    'label' => $row['palpebra']." (".$row['jumlah'].")",
+                                    'label' => $row['palpebra'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -355,7 +355,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSklera[] = [
-                                    'label' => $row['sklera']." (".$row['jumlah'].")",
+                                    'label' => $row['sklera'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -381,7 +381,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataCornea[] = [
-                                    'label' => $row['cornea']." (".$row['jumlah'].")",
+                                    'label' => $row['cornea'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -407,7 +407,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataButaWarna[] = [
-                                    'label' => $row['buta_warna']." (".$row['jumlah'].")",
+                                    'label' => $row['buta_warna'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -433,7 +433,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataKonjungtiva[] = [
-                                    'label' => $row['konjungtiva']." (".$row['jumlah'].")",
+                                    'label' => $row['konjungtiva'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -459,7 +459,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataLensa[] = [
-                                    'label' => $row['lensa']." (".$row['jumlah'].")",
+                                    'label' => $row['lensa'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -485,7 +485,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataPupil[] = [
-                                    'label' => $row['pupil']." (".$row['jumlah'].")",
+                                    'label' => $row['pupil'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -511,7 +511,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataMenggunakanKacamata[] = [
-                                    'label' => $row['menggunakan_kacamata']." (".$row['jumlah'].")",
+                                    'label' => $row['menggunakan_kacamata'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -537,7 +537,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataLuasLapangPandang[] = [
-                                    'label' => $row['luas_lapang_pandang']." (".$row['jumlah'].")",
+                                    'label' => $row['luas_lapang_pandang'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -563,7 +563,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataLubangTelinga[] = [
-                                    'label' => $row['lubang_telinga']." (".$row['jumlah'].")",
+                                    'label' => $row['lubang_telinga'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -589,7 +589,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataDaunTelinga[] = [
-                                    'label' => $row['daun_telinga']." (".$row['jumlah'].")",
+                                    'label' => $row['daun_telinga'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -615,7 +615,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSelaputPendengaran[] = [
-                                    'label' => $row['selaput_pendengaran']." (".$row['jumlah'].")",
+                                    'label' => $row['selaput_pendengaran'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -641,7 +641,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataProcMastoideus[] = [
-                                    'label' => $row['proc_mastoideus']." (".$row['jumlah'].")",
+                                    'label' => $row['proc_mastoideus'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -667,7 +667,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSeptumNasi[] = [
-                                    'label' => $row['septum_nasi']." (".$row['jumlah'].")",
+                                    'label' => $row['septum_nasi'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -693,7 +693,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataLubangHidung[] = [
-                                    'label' => $row['lubang_hidung']." (".$row['jumlah'].")",
+                                    'label' => $row['lubang_hidung'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -719,7 +719,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataSinusHidung[] = [
-                                    'label' => $row['sinus']." (".$row['jumlah'].")",
+                                    'label' => $row['sinus'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -745,7 +745,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataBibir[] = [
-                                    'label' => $row['bibir']." (".$row['jumlah'].")",
+                                    'label' => $row['bibir'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -771,7 +771,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataGusi[] = [
-                                    'label' => $row['gusi']." (".$row['jumlah'].")",
+                                    'label' => $row['gusi'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -797,7 +797,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataGigi[] = [
-                                    'label' => $row['gigi']." (".$row['jumlah'].")",
+                                    'label' => $row['gigi'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -823,7 +823,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataCaries[] = [
-                                    'label' => $row['caries']." (".$row['jumlah'].")",
+                                    'label' => $row['caries'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -849,7 +849,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataLidah[] = [
-                                    'label' => $row['lidah']." (".$row['jumlah'].")",
+                                    'label' => $row['lidah'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -875,7 +875,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataFaring[] = [
-                                    'label' => $row['faring']." (".$row['jumlah'].")",
+                                    'label' => $row['faring'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -901,7 +901,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataTonsil[] = [
-                                    'label' => $row['tonsil']." (".$row['jumlah'].")",
+                                    'label' => $row['tonsil'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -927,7 +927,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataKelenjarLimfe[] = [
-                                    'label' => $row['kelenjar_limfe']." (".$row['jumlah'].")",
+                                    'label' => $row['kelenjar_limfe'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -953,7 +953,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataKelenjarGondok[] = [
-                                    'label' => $row['kelenjar_gondok']." (".$row['jumlah'].")",
+                                    'label' => $row['kelenjar_gondok'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -979,7 +979,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataGerakanDada[] = [
-                                    'label' => $row['gerakan_dada']." (".$row['jumlah'].")",
+                                    'label' => $row['gerakan_dada'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1005,7 +1005,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataVocalFemitus[] = [
-                                    'label' => $row['vocal_femitus']." (".$row['jumlah'].")",
+                                    'label' => $row['vocal_femitus'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1031,7 +1031,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataPerkusiDada[] = [
-                                    'label' => $row['perkusi_dada']." (".$row['jumlah'].")",
+                                    'label' => $row['perkusi_dada'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1057,7 +1057,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataBunyiNapas[] = [
-                                    'label' => $row['bunyi_napas']." (".$row['jumlah'].")",
+                                    'label' => $row['bunyi_napas'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1083,7 +1083,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataBunyiTambahan[] = [
-                                    'label' => $row['bunyi_tambahan']." (".$row['jumlah'].")",
+                                    'label' => $row['bunyi_tambahan'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1109,7 +1109,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataIctusCordis[] = [
-                                    'label' => $row['ictus_cordis']." (".$row['jumlah'].")",
+                                    'label' => $row['ictus_cordis'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1135,7 +1135,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataBunyiJantung[] = [
-                                    'label' => $row['bunyi_jantung']." (".$row['jumlah'].")",
+                                    'label' => $row['bunyi_jantung'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1161,7 +1161,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataBatasJantung[] = [
-                                    'label' => $row['batas']." (".$row['jumlah'].")",
+                                    'label' => $row['batas'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1187,7 +1187,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataMamae[] = [
-                                    'label' => $row['mamae']." (".$row['jumlah'].")",
+                                    'label' => $row['mamae'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1213,7 +1213,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataInspeksi[] = [
-                                    'label' => $row['inspeksi']." (".$row['jumlah'].")",
+                                    'label' => $row['inspeksi'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1239,7 +1239,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataPalpasi[] = [
-                                    'label' => $row['palpasi']." (".$row['jumlah'].")",
+                                    'label' => $row['palpasi'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1265,7 +1265,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataHepar[] = [
-                                    'label' => $row['hepar']." (".$row['jumlah'].")",
+                                    'label' => $row['hepar'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1291,7 +1291,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataPerkusiAbdomen[] = [
-                                    'label' => $row['perkusi_abdomen']." (".$row['jumlah'].")",
+                                    'label' => $row['perkusi_abdomen'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1317,7 +1317,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataAuskultasi[] = [
-                                    'label' => $row['auskultasi']." (".$row['jumlah'].")",
+                                    'label' => $row['auskultasi'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1343,7 +1343,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataLimpa[] = [
-                                    'label' => $row['limpa']." (".$row['jumlah'].")",
+                                    'label' => $row['limpa'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1369,7 +1369,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataCostovertebral[] = [
-                                    'label' => $row['costovertebral']." (".$row['jumlah'].")",
+                                    'label' => $row['costovertebral'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1395,7 +1395,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataScoliosis[] = [
-                                    'label' => $row['scoliosis']." (".$row['jumlah'].")",
+                                    'label' => $row['scoliosis'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1421,7 +1421,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataKondisiKulit[] = [
-                                    'label' => $row['kondisi_kulit']." (".$row['jumlah'].")",
+                                    'label' => $row['kondisi_kulit'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1447,7 +1447,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataEkstrimitasAtas[] = [
-                                    'label' => $row['ekstrimitas_atas']." (".$row['jumlah'].")",
+                                    'label' => $row['ekstrimitas_atas'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1473,7 +1473,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataEkstrimitasBawah[] = [
-                                    'label' => $row['ekstrimitas_bawah']." (".$row['jumlah'].")",
+                                    'label' => $row['ekstrimitas_bawah'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1499,7 +1499,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataAreaGenitalia[] = [
-                                    'label' => $row['area_genitalia']." (".$row['jumlah'].")",
+                                    'label' => $row['area_genitalia'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }
@@ -1525,7 +1525,7 @@
 
                             while ($row = mysqli_fetch_array($query)) {
                                 $dataAnusPerianal[] = [
-                                    'label' => $row['anus_perianal']." (".$row['jumlah'].")",
+                                    'label' => $row['anus_perianal'],
                                     'data'  => (int)$row['jumlah']
                                 ];
                             }

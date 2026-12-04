@@ -211,7 +211,13 @@ import ipsrs.IPSRSSuplier;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.Window;
 import java.awt.event.KeyEvent;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.AWTEvent;
+import java.awt.event.AWTEventListener;
+import java.awt.Toolkit;
 import java.io.FileInputStream;
 import java.sql.Blob;
 import java.sql.Connection;
@@ -219,7 +225,16 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Properties;
 import javax.swing.ImageIcon;
+import javax.swing.JDialog;
 import javax.swing.JOptionPane;
+import javax.swing.JLabel;
+import javax.swing.BorderFactory;
+import javax.swing.SwingConstants;
+import javax.swing.JLabel;
+import javax.swing.JButton;
+import javax.swing.SwingConstants;
+import java.awt.Color;
+import java.awt.Font;
 import keuangan.DlgAkunBayar;
 import keuangan.KeuanganBayarPemesananFarmasi;
 import keuangan.DlgBayarPiutang;
@@ -1256,11 +1271,70 @@ public class frmUtama extends javax.swing.JFrame {
     private String coder_nik="",pilihpage="",judulform="",tampilkantni=Sequel.cariIsi("select set_tni_polri.tampilkan_tni_polri from set_tni_polri"),
             AKTIFKANTRACKSQL=koneksiDB.AKTIFKANTRACKSQL();
     
+    // ==========================================================
+// AUTO LOGOUT
+// ==========================================================
+
+private javax.swing.Timer timerAutoLogout;
+
+private int detikTidakAktif = 0;
+
+// ==========================================================
+// PENGATURAN WAKTU AUTO LOGOUT
+// ==========================================================
+// 15 menit = 15 x 60 detik
+//
+// Untuk TEST bisa diganti menjadi:
+// 60 = 1 menit
+// 120 = 2 menit
+// 300 = 5 menit
+// 900 = 15 menit
+// ==========================================================
+
+private static final int WAKTU_AUTO_LOGOUT = 60 * 60;
+
+private boolean sedangLogin = false;
+    // ==========================================================
+// AUTO LOGOUT KARENA TIDAK ADA AKTIVITAS
+// ==========================================================
+
+/*private Timer timerAutoLogout;
+private Timer timerPeringatanLogout;
+
+private long waktuAktivitasTerakhir = System.currentTimeMillis();
+
+private static final long BATAS_INAKTIF = 2 * 60 * 1000; // 15 menit
+private static final long BATAS_PERINGATAN = 1 * 60 * 1000; // 14 menit
+
+private boolean sedangLogin = false;*/
+    
     private frmUtama() {
         super();
         initComponents();
+       pasangActivityListener();
         initKhanza();
         initKhanza2();
+
+          // badgeReg   = buatBadge(BtnToolReg, 55, 2);
+badgeIGD   = buatBadge(btnToolIGD, 60, 20, 18, 18);
+
+
+badgeRanap = buatBadge(BtnToolKamnap, 95, 20, 18, 18);
+
+badgeRalan = buatBadge(BtnToolKasir, 95, 20, 18, 18);
+   // badgeUser  = buatBadge(BtnUser, 55, 2);
+        //  badgeReg.setVisible(false);
+badgeIGD.setVisible(false);
+badgeRanap.setVisible(false);
+badgeRalan.setVisible(false);
+
+        tampilJumlahPasien();
+            new javax.swing.Timer(5000, new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            tampilJumlahPasien();
+        }
+    }).start();
         setIconImage(new ImageIcon(super.getClass().getResource("/picture/yaski24.png")).getImage());
         
         this.setExtendedState(MAXIMIZED_BOTH);
@@ -1288,6 +1362,9 @@ public class frmUtama extends javax.swing.JFrame {
             akses.setalamatip(""+inetAddress.getHostAddress());
         } catch (Exception e) {
             System.out.println("Notif IP : "+e);
+            
+            //tampilTooltip();
+            
         }
         
         FlayMenu.setVisible(false);
@@ -1803,23 +1880,22 @@ public class frmUtama extends javax.swing.JFrame {
         btnLaboratoriumMB = new widget.ButtonBig();
         internalFrame1 = new widget.InternalFrame();
         BtnMenu = new widget.ButtonBig();
-        jSeparator4 = new javax.swing.JSeparator();
+        BtnDashboard = new widget.ButtonBig();
         BtnToolReg = new widget.ButtonBig();
         btnToolIGD = new widget.ButtonBig();
-        jSeparator5 = new javax.swing.JSeparator();
+        BtnToolKamnap = new widget.ButtonBig();
+        BtnToolKasir = new widget.ButtonBig();
         btnToolLab = new widget.ButtonBig();
         btnToolRad = new widget.ButtonBig();
         BtnToolJualObat = new widget.ButtonBig();
-        jSeparator9 = new javax.swing.JSeparator();
-        BtnToolKamnap = new widget.ButtonBig();
-        BtnToolKasir = new widget.ButtonBig();
-        jSeparator7 = new javax.swing.JSeparator();
+        BtnWebapps = new widget.ButtonBig();
         BtnLog = new widget.ButtonBig();
         BtnClose = new widget.ButtonBig();
         internalFrame4 = new widget.InternalFrame();
         lblStts = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         lblUser = new javax.swing.JLabel();
+        lblNamaUser = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
         lblTgl = new javax.swing.JLabel();
         jSeparator3 = new javax.swing.JSeparator();
@@ -1834,64 +1910,65 @@ public class frmUtama extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         FlayMenu = new usu.widget.glass.PanelGlass();
         MenuBar = new widget.MenuBar();
-        jMenu1 = new widget.Menu();
-        MnLogin = new widget.MenuItem();
-        MnGantiPassword = new widget.MenuItem();
+        jMenu1 = new javax.swing.JMenu();
+        MnLogin = new javax.swing.JMenuItem();
+        MnGantiPassword = new javax.swing.JMenuItem();
         jSeparator14 = new javax.swing.JPopupMenu.Separator();
-        MenuKeluar = new widget.MenuItem();
-        jMenu5 = new widget.Menu();
-        MnBelumDatang1 = new widget.MenuItem();
-        MnBelumDatang = new widget.MenuItem();
-        MnSudahPulang = new widget.MenuItem();
-        MnRekapBulanan = new widget.MenuItem();
-        MnRekapHadir = new widget.MenuItem();
-        MnPengajuanCutiPegawai = new widget.MenuItem();
-        jMenu6 = new widget.Menu();
-        MnRekapBulanan1 = new widget.MenuItem();
-        MnRekapBulanan3 = new widget.MenuItem();
-        MnRekapBulanan2 = new widget.MenuItem();
-        MnRekapBulanan4 = new widget.MenuItem();
+        MenuKeluar = new javax.swing.JMenuItem();
+        jMenu5 = new javax.swing.JMenu();
+        MnBelumDatang1 = new javax.swing.JMenuItem();
+        MnBelumDatang = new javax.swing.JMenuItem();
+        MnSudahPulang = new javax.swing.JMenuItem();
+        MnRekapBulanan = new javax.swing.JMenuItem();
+        MnRekapHadir = new javax.swing.JMenuItem();
+        MnPengajuanCutiPegawai = new javax.swing.JMenuItem();
+        jMenu6 = new javax.swing.JMenu();
+        MnRekapBulanan1 = new javax.swing.JMenuItem();
+        MnRekapBulanan3 = new javax.swing.JMenuItem();
+        MnRekapBulanan2 = new javax.swing.JMenuItem();
+        MnRekapBulanan4 = new javax.swing.JMenuItem();
         jSeparator10 = new javax.swing.JPopupMenu.Separator();
-        MnTarif = new widget.Menu();
-        MnSudahPulang1 = new widget.MenuItem();
-        MnSudahPulang3 = new widget.MenuItem();
-        MnSudahPulang6 = new widget.MenuItem();
-        MnSudahPulang4 = new widget.MenuItem();
-        MnSudahPulang2 = new widget.MenuItem();
-        MnSudahPulang5 = new widget.MenuItem();
-        MnTarif1 = new widget.Menu();
-        MnRekapHadir1 = new widget.MenuItem();
-        MnInfoBed = new widget.MenuItem();
-        MnInfoBed2 = new widget.MenuItem();
-        MnInfoBed1 = new widget.MenuItem();
-        MnInfoBed3 = new widget.MenuItem();
-        MnInfoBed5 = new widget.MenuItem();
-        MnInfoMobileJKN = new widget.MenuItem();
+        MnTarif = new javax.swing.JMenu();
+        MnSudahPulang1 = new javax.swing.JMenuItem();
+        MnSudahPulang3 = new javax.swing.JMenuItem();
+        MnSudahPulang6 = new javax.swing.JMenuItem();
+        MnSudahPulang4 = new javax.swing.JMenuItem();
+        MnSudahPulang2 = new javax.swing.JMenuItem();
+        MnSudahPulang5 = new javax.swing.JMenuItem();
+        MnTarif1 = new javax.swing.JMenu();
+        MnRekapHadir1 = new javax.swing.JMenuItem();
+        MnInfoBed = new javax.swing.JMenuItem();
+        MnInfoBed2 = new javax.swing.JMenuItem();
+        MnInfoBed1 = new javax.swing.JMenuItem();
+        MnInfoBed3 = new javax.swing.JMenuItem();
+        MnInfoBed5 = new javax.swing.JMenuItem();
+        MnInfoMobileJKN = new javax.swing.JMenuItem();
         jSeparator15 = new javax.swing.JPopupMenu.Separator();
-        MnKoleksiPenelitian = new widget.MenuItem();
-        MnCariEbook = new widget.MenuItem();
-        MnCariInventarisPerpustakaan = new widget.MenuItem();
-        jMenu7 = new widget.Menu();
-        MnAnjungan = new widget.MenuItem();
+        MnKoleksiPenelitian = new javax.swing.JMenuItem();
+        MnCariEbook = new javax.swing.JMenuItem();
+        MnCariInventarisPerpustakaan = new javax.swing.JMenuItem();
+        jMenu7 = new javax.swing.JMenu();
+        MnAnjungan = new javax.swing.JMenuItem();
         jSeparator12 = new javax.swing.JPopupMenu.Separator();
-        MnRekapHadir9 = new widget.MenuItem();
-        MnRekapHadir3 = new widget.MenuItem();
-        MnRekapHadir10 = new widget.MenuItem();
-        MnRekapHadir4 = new widget.MenuItem();
-        MnInfoBed4 = new widget.MenuItem();
-        MnAntrianFarmasi = new widget.Menu();
-        MnRekapHadir5 = new widget.MenuItem();
-        MnRekapHadir7 = new widget.MenuItem();
-        MnRekapHadir8 = new widget.MenuItem();
-        MnRekapHadir11 = new widget.MenuItem();
-        MnAntrianLaborat = new widget.Menu();
-        MnInfoLaborat = new widget.MenuItem();
-        MnInfoLaborat1 = new widget.MenuItem();
-        MnInfoLaborat3 = new widget.MenuItem();
-        MnInfoLaborat2 = new widget.MenuItem();
+        MnRekapHadir9 = new javax.swing.JMenuItem();
+        MnRekapHadir3 = new javax.swing.JMenuItem();
+        MnRekapHadir10 = new javax.swing.JMenuItem();
+        MnRekapHadir4 = new javax.swing.JMenuItem();
+        MnInfoBed4 = new javax.swing.JMenuItem();
+        MnAntrianFarmasi = new javax.swing.JMenu();
+        MnRekapHadir5 = new javax.swing.JMenuItem();
+        MnRekapHadir7 = new javax.swing.JMenuItem();
+        MnRekapHadir8 = new javax.swing.JMenuItem();
+        MnRekapHadir11 = new javax.swing.JMenuItem();
+        MnAntrianLaborat = new javax.swing.JMenu();
+        MnInfoLaborat = new javax.swing.JMenuItem();
+        MnInfoLaborat1 = new javax.swing.JMenuItem();
+        MnInfoLaborat3 = new javax.swing.JMenuItem();
+        MnInfoLaborat2 = new javax.swing.JMenuItem();
         jSeparator13 = new javax.swing.JPopupMenu.Separator();
-        MnRekapHadir6 = new widget.MenuItem();
-        jMenu4 = new widget.Menu();
+        MnRekapHadir6 = new javax.swing.JMenuItem();
+        jMenu4 = new javax.swing.JMenu();
+        jMenu8 = new javax.swing.JMenu();
 
         DlgLogin.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         DlgLogin.setName("DlgLogin"); // NOI18N
@@ -1907,8 +1984,8 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame3.setBorder(javax.swing.BorderFactory.createTitledBorder(new javax.swing.border.LineBorder(new java.awt.Color(100, 125, 90), 1, true), ":: Silahkan Anda Login ::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 2, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame3.setName("internalFrame3"); // NOI18N
         internalFrame3.setRequestFocusEnabled(false);
-        internalFrame3.setWarnaAtas(new java.awt.Color(199, 231, 199));
-        internalFrame3.setWarnaBawah(new java.awt.Color(235, 248, 235));
+        internalFrame3.setWarnaAtas(new java.awt.Color(205, 240, 205));
+        internalFrame3.setWarnaBawah(new java.awt.Color(245, 255, 245));
         internalFrame3.setLayout(null);
 
         panelGlass1.setBackground(java.awt.Color.red);
@@ -1918,7 +1995,6 @@ public class frmUtama extends javax.swing.JFrame {
         panelGlass1.setWarna(new java.awt.Color(255, 255, 210));
         panelGlass1.setLayout(null);
 
-        jLabel4.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(50, 50, 50));
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel4.setText("ID Admin :");
@@ -1926,7 +2002,6 @@ public class frmUtama extends javax.swing.JFrame {
         panelGlass1.add(jLabel4);
         jLabel4.setBounds(2, 12, 75, 23);
 
-        jLabel5.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(50, 50, 50));
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel5.setText("Password :");
@@ -2068,6 +2143,7 @@ public class frmUtama extends javax.swing.JFrame {
         ChkInput.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         ChkInput.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         ChkInput.setName("ChkInput"); // NOI18N
+        ChkInput.setOpaque(false);
         ChkInput.setPreferredSize(new java.awt.Dimension(25, 23));
         ChkInput.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
         ChkInput.setRolloverSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
@@ -2097,9 +2173,10 @@ public class frmUtama extends javax.swing.JFrame {
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30/09/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27/11/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
+        tanggal.setOpaque(false);
 
         btnDataPenjualan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/1485357971_desktop_computer.png"))); // NOI18N
         btnDataPenjualan.setText("Data Penjualan Obat & BHP");
@@ -7151,7 +7228,7 @@ public class frmUtama extends javax.swing.JFrame {
         });
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("::[ Khanza SIMKES 2026 ]::");
+        setTitle("::[ Khanza SIMKES 2022 ]::");
         setBackground(new java.awt.Color(255, 254, 254));
         setIconImages(null);
         addComponentListener(new java.awt.event.ComponentAdapter() {
@@ -7177,14 +7254,12 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setPreferredSize(new java.awt.Dimension(40, 42));
         internalFrame1.setVerifyInputWhenFocusTarget(false);
-        internalFrame1.setWarnaAtas(new java.awt.Color(235, 248, 235));
-        internalFrame1.setWarnaBawah(new java.awt.Color(199, 231, 199));
         internalFrame1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 2));
 
+        BtnMenu.setBackground(new java.awt.Color(255, 255, 255));
         BtnMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/menu.png"))); // NOI18N
-        BtnMenu.setMnemonic('M');
         BtnMenu.setText("Menu");
-        BtnMenu.setToolTipText("Alt+M");
+        BtnMenu.setToolTipText("");
         BtnMenu.setEnabled(false);
         BtnMenu.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnMenu.setIconTextGap(2);
@@ -7199,19 +7274,25 @@ public class frmUtama extends javax.swing.JFrame {
         });
         internalFrame1.add(BtnMenu);
 
-        jSeparator4.setBackground(new java.awt.Color(0, 158, 96));
-        jSeparator4.setForeground(new java.awt.Color(0, 158, 96));
-        jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jSeparator4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 158, 96)));
-        jSeparator4.setName("jSeparator4"); // NOI18N
-        jSeparator4.setOpaque(true);
-        jSeparator4.setPreferredSize(new java.awt.Dimension(1, 36));
-        internalFrame1.add(jSeparator4);
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/arion.png"))); // NOI18N
+        BtnDashboard.setText("ARION");
+        BtnDashboard.setToolTipText("");
+        BtnDashboard.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        BtnDashboard.setIconTextGap(2);
+        BtnDashboard.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        BtnDashboard.setName("BtnDashboard"); // NOI18N
+        BtnDashboard.setPreferredSize(new java.awt.Dimension(100, 38));
+        BtnDashboard.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtnDashboard.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnDashboardActionPerformed(evt);
+            }
+        });
+        internalFrame1.add(BtnDashboard);
 
-        BtnToolReg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientFile.png"))); // NOI18N
-        BtnToolReg.setMnemonic('R');
+        BtnToolReg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/registration-25.png"))); // NOI18N
         BtnToolReg.setText("Registrasi");
-        BtnToolReg.setToolTipText("Alt+R");
+        BtnToolReg.setToolTipText("");
         BtnToolReg.setEnabled(false);
         BtnToolReg.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnToolReg.setIconTextGap(2);
@@ -7226,16 +7307,16 @@ public class frmUtama extends javax.swing.JFrame {
         });
         internalFrame1.add(BtnToolReg);
 
-        btnToolIGD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Doctor.png"))); // NOI18N
-        btnToolIGD.setMnemonic('D');
-        btnToolIGD.setText("IGD/UGD");
-        btnToolIGD.setToolTipText("Alt+D");
+        btnToolIGD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/igd.png"))); // NOI18N
+        btnToolIGD.setText("IGD");
+        btnToolIGD.setToolTipText("");
         btnToolIGD.setEnabled(false);
+        btnToolIGD.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnToolIGD.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        btnToolIGD.setIconTextGap(2);
+        btnToolIGD.setIconTextGap(5);
         btnToolIGD.setMargin(new java.awt.Insets(0, 0, 0, 0));
         btnToolIGD.setName("btnToolIGD"); // NOI18N
-        btnToolIGD.setPreferredSize(new java.awt.Dimension(94, 38));
+        btnToolIGD.setPreferredSize(new java.awt.Dimension(90, 38));
         btnToolIGD.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
         btnToolIGD.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7244,85 +7325,16 @@ public class frmUtama extends javax.swing.JFrame {
         });
         internalFrame1.add(btnToolIGD);
 
-        jSeparator5.setBackground(new java.awt.Color(0, 158, 96));
-        jSeparator5.setForeground(new java.awt.Color(0, 158, 96));
-        jSeparator5.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jSeparator5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 158, 96)));
-        jSeparator5.setName("jSeparator5"); // NOI18N
-        jSeparator5.setOpaque(true);
-        jSeparator5.setPreferredSize(new java.awt.Dimension(1, 36));
-        internalFrame1.add(jSeparator5);
-
-        btnToolLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/addressbook-search24.png"))); // NOI18N
-        btnToolLab.setMnemonic('O');
-        btnToolLab.setText("Laborat");
-        btnToolLab.setToolTipText("Alt+O");
-        btnToolLab.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        btnToolLab.setIconTextGap(2);
-        btnToolLab.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        btnToolLab.setName("btnToolLab"); // NOI18N
-        btnToolLab.setPreferredSize(new java.awt.Dimension(88, 38));
-        btnToolLab.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
-        btnToolLab.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnToolLabActionPerformed(evt);
-            }
-        });
-        internalFrame1.add(btnToolLab);
-
-        btnToolRad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Surgeon.png"))); // NOI18N
-        btnToolRad.setMnemonic('A');
-        btnToolRad.setText("Radiologi");
-        btnToolRad.setToolTipText("Alt+A");
-        btnToolRad.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        btnToolRad.setIconTextGap(2);
-        btnToolRad.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        btnToolRad.setName("btnToolRad"); // NOI18N
-        btnToolRad.setPreferredSize(new java.awt.Dimension(97, 38));
-        btnToolRad.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
-        btnToolRad.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnToolRadActionPerformed(evt);
-            }
-        });
-        internalFrame1.add(btnToolRad);
-
-        BtnToolJualObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/shopping-cart-insert24.png"))); // NOI18N
-        BtnToolJualObat.setMnemonic('j');
-        BtnToolJualObat.setText("Farmasi");
-        BtnToolJualObat.setToolTipText("Alt+J");
-        BtnToolJualObat.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
-        BtnToolJualObat.setIconTextGap(2);
-        BtnToolJualObat.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        BtnToolJualObat.setName("BtnToolJualObat"); // NOI18N
-        BtnToolJualObat.setPreferredSize(new java.awt.Dimension(90, 38));
-        BtnToolJualObat.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
-        BtnToolJualObat.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnToolJualObatActionPerformed(evt);
-            }
-        });
-        internalFrame1.add(BtnToolJualObat);
-
-        jSeparator9.setBackground(new java.awt.Color(0, 158, 96));
-        jSeparator9.setForeground(new java.awt.Color(0, 158, 96));
-        jSeparator9.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jSeparator9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 158, 96)));
-        jSeparator9.setName("jSeparator9"); // NOI18N
-        jSeparator9.setOpaque(true);
-        jSeparator9.setPreferredSize(new java.awt.Dimension(1, 36));
-        internalFrame1.add(jSeparator9);
-
-        BtnToolKamnap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/home24.png"))); // NOI18N
-        BtnToolKamnap.setMnemonic('K');
-        BtnToolKamnap.setText("Rawat Inap");
-        BtnToolKamnap.setToolTipText("Alt+K");
+        BtnToolKamnap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/ranap.png"))); // NOI18N
+        BtnToolKamnap.setText(" Rawat Inap");
+        BtnToolKamnap.setToolTipText("");
         BtnToolKamnap.setEnabled(false);
+        BtnToolKamnap.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         BtnToolKamnap.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnToolKamnap.setIconTextGap(2);
         BtnToolKamnap.setMargin(new java.awt.Insets(0, 0, 0, 0));
         BtnToolKamnap.setName("BtnToolKamnap"); // NOI18N
-        BtnToolKamnap.setPreferredSize(new java.awt.Dimension(107, 38));
+        BtnToolKamnap.setPreferredSize(new java.awt.Dimension(120, 38));
         BtnToolKamnap.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
         BtnToolKamnap.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7331,16 +7343,16 @@ public class frmUtama extends javax.swing.JFrame {
         });
         internalFrame1.add(BtnToolKamnap);
 
-        BtnToolKasir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/addressbook-edit24.png"))); // NOI18N
-        BtnToolKasir.setMnemonic('S');
+        BtnToolKasir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/cast-25.png"))); // NOI18N
         BtnToolKasir.setText("Rawat Jalan");
-        BtnToolKasir.setToolTipText("Alt+S");
+        BtnToolKasir.setToolTipText("");
         BtnToolKasir.setEnabled(false);
+        BtnToolKasir.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         BtnToolKasir.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnToolKasir.setIconTextGap(2);
         BtnToolKasir.setMargin(new java.awt.Insets(0, 0, 0, 0));
         BtnToolKasir.setName("BtnToolKasir"); // NOI18N
-        BtnToolKasir.setPreferredSize(new java.awt.Dimension(110, 38));
+        BtnToolKasir.setPreferredSize(new java.awt.Dimension(120, 38));
         BtnToolKasir.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
         BtnToolKasir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7349,24 +7361,83 @@ public class frmUtama extends javax.swing.JFrame {
         });
         internalFrame1.add(BtnToolKasir);
 
-        jSeparator7.setBackground(new java.awt.Color(0, 158, 96));
-        jSeparator7.setForeground(new java.awt.Color(0, 158, 96));
-        jSeparator7.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jSeparator7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 158, 96)));
-        jSeparator7.setName("jSeparator7"); // NOI18N
-        jSeparator7.setOpaque(true);
-        jSeparator7.setPreferredSize(new java.awt.Dimension(1, 36));
-        internalFrame1.add(jSeparator7);
+        btnToolLab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/lab.png"))); // NOI18N
+        btnToolLab.setText("Laborat");
+        btnToolLab.setToolTipText("");
+        btnToolLab.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnToolLab.setIconTextGap(2);
+        btnToolLab.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        btnToolLab.setName("btnToolLab"); // NOI18N
+        btnToolLab.setPreferredSize(new java.awt.Dimension(110, 38));
+        btnToolLab.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnToolLab.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnToolLabActionPerformed(evt);
+            }
+        });
+        internalFrame1.add(btnToolLab);
 
-        BtnLog.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/login2.png"))); // NOI18N
-        BtnLog.setMnemonic('L');
+        btnToolRad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/airport-security-25.png"))); // NOI18N
+        btnToolRad.setText("Radiologi");
+        btnToolRad.setToolTipText("");
+        btnToolRad.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        btnToolRad.setIconTextGap(2);
+        btnToolRad.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        btnToolRad.setName("btnToolRad"); // NOI18N
+        btnToolRad.setPreferredSize(new java.awt.Dimension(100, 38));
+        btnToolRad.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnToolRad.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnToolRadActionPerformed(evt);
+            }
+        });
+        internalFrame1.add(btnToolRad);
+
+        BtnToolJualObat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/far.png"))); // NOI18N
+        BtnToolJualObat.setText("Farmasi");
+        BtnToolJualObat.setToolTipText("");
+        BtnToolJualObat.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        BtnToolJualObat.setIconTextGap(2);
+        BtnToolJualObat.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        BtnToolJualObat.setName("BtnToolJualObat"); // NOI18N
+        BtnToolJualObat.setPreferredSize(new java.awt.Dimension(100, 38));
+        BtnToolJualObat.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtnToolJualObat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnToolJualObatActionPerformed(evt);
+            }
+        });
+        internalFrame1.add(BtnToolJualObat);
+
+        BtnWebapps.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/selfie-25.png"))); // NOI18N
+        BtnWebapps.setText("Edukasi & Persetujuan");
+        BtnWebapps.setToolTipText("");
+        BtnWebapps.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        BtnWebapps.setIconTextGap(2);
+        BtnWebapps.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        BtnWebapps.setName("BtnWebapps"); // NOI18N
+        BtnWebapps.setPreferredSize(new java.awt.Dimension(150, 38));
+        BtnWebapps.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtnWebapps.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnWebappsActionPerformed(evt);
+            }
+        });
+        BtnWebapps.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnWebappsKeyPressed(evt);
+            }
+        });
+        internalFrame1.add(BtnWebapps);
+
+        BtnLog.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/lock.png"))); // NOI18N
         BtnLog.setText("Log In");
-        BtnLog.setToolTipText("Alt+L");
+        BtnLog.setToolTipText("");
         BtnLog.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnLog.setIconTextGap(2);
         BtnLog.setMargin(new java.awt.Insets(0, 0, 0, 0));
         BtnLog.setName("BtnLog"); // NOI18N
-        BtnLog.setPreferredSize(new java.awt.Dimension(78, 38));
+        BtnLog.setPreferredSize(new java.awt.Dimension(100, 38));
         BtnLog.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
         BtnLog.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7375,15 +7446,14 @@ public class frmUtama extends javax.swing.JFrame {
         });
         internalFrame1.add(BtnLog);
 
-        BtnClose.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Delete.png"))); // NOI18N
-        BtnClose.setMnemonic('U');
+        BtnClose.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/out.png"))); // NOI18N
         BtnClose.setText("Keluar");
-        BtnClose.setToolTipText("Alt+U");
+        BtnClose.setToolTipText("");
         BtnClose.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnClose.setIconTextGap(2);
         BtnClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
         BtnClose.setName("BtnClose"); // NOI18N
-        BtnClose.setPreferredSize(new java.awt.Dimension(80, 38));
+        BtnClose.setPreferredSize(new java.awt.Dimension(100, 38));
         BtnClose.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
         BtnClose.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7398,11 +7468,8 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame4.setBorder(null);
         internalFrame4.setName("internalFrame4"); // NOI18N
         internalFrame4.setPreferredSize(new java.awt.Dimension(330, 25));
-        internalFrame4.setWarnaAtas(new java.awt.Color(199, 231, 199));
-        internalFrame4.setWarnaBawah(new java.awt.Color(235, 248, 235));
         internalFrame4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 1));
 
-        lblStts.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         lblStts.setForeground(new java.awt.Color(50, 50, 50));
         lblStts.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblStts.setText("Status Admin :");
@@ -7420,7 +7487,6 @@ public class frmUtama extends javax.swing.JFrame {
         jSeparator1.setPreferredSize(new java.awt.Dimension(1, 21));
         internalFrame4.add(jSeparator1);
 
-        lblUser.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         lblUser.setForeground(new java.awt.Color(50, 50, 50));
         lblUser.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblUser.setText("Log Out");
@@ -7428,6 +7494,14 @@ public class frmUtama extends javax.swing.JFrame {
         lblUser.setName("lblUser"); // NOI18N
         lblUser.setPreferredSize(new java.awt.Dimension(170, 23));
         internalFrame4.add(lblUser);
+
+        lblNamaUser.setForeground(new java.awt.Color(50, 50, 50));
+        lblNamaUser.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblNamaUser.setText("Log Out");
+        lblNamaUser.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblNamaUser.setName("lblNamaUser"); // NOI18N
+        lblNamaUser.setPreferredSize(new java.awt.Dimension(230, 23));
+        internalFrame4.add(lblNamaUser);
 
         jSeparator2.setBackground(new java.awt.Color(0, 158, 96));
         jSeparator2.setForeground(new java.awt.Color(0, 158, 96));
@@ -7438,7 +7512,6 @@ public class frmUtama extends javax.swing.JFrame {
         jSeparator2.setPreferredSize(new java.awt.Dimension(1, 21));
         internalFrame4.add(jSeparator2);
 
-        lblTgl.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         lblTgl.setForeground(new java.awt.Color(50, 50, 50));
         lblTgl.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTgl.setText("Tanggal");
@@ -7456,7 +7529,6 @@ public class frmUtama extends javax.swing.JFrame {
         jSeparator3.setPreferredSize(new java.awt.Dimension(1, 21));
         internalFrame4.add(jSeparator3);
 
-        LblIP.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         LblIP.setForeground(new java.awt.Color(50, 50, 50));
         LblIP.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         LblIP.setText("Alamat IP");
@@ -7474,15 +7546,14 @@ public class frmUtama extends javax.swing.JFrame {
         jSeparator6.setPreferredSize(new java.awt.Dimension(1, 21));
         internalFrame4.add(jSeparator6);
 
-        jLabel7.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(50, 50, 50));
-        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/file-edit-16x16.png"))); // NOI18N
-        jLabel7.setText(" Didesain & dibuat oleh Khanza.Soft Media");
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/breakfast24.png"))); // NOI18N
+        jLabel7.setText(" Developed by Khanza.Soft Media & Modified by ARIT, Updated 08/10/2026");
         jLabel7.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         jLabel7.setIconTextGap(3);
         jLabel7.setName("jLabel7"); // NOI18N
-        jLabel7.setPreferredSize(new java.awt.Dimension(287, 23));
+        jLabel7.setPreferredSize(new java.awt.Dimension(450, 23));
         internalFrame4.add(jLabel7);
 
         getContentPane().add(internalFrame4, java.awt.BorderLayout.PAGE_END);
@@ -7559,14 +7630,14 @@ public class frmUtama extends javax.swing.JFrame {
         jMenu1.setBackground(new java.awt.Color(204, 0, 51));
         jMenu1.setBorder(null);
         jMenu1.setForeground(new java.awt.Color(255, 255, 255));
-        jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/85.png"))); // NOI18N
+        jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/user-settings.png"))); // NOI18N
         jMenu1.setMnemonic('A');
-        jMenu1.setText("Program");
+        jMenu1.setText("Setup");
         jMenu1.setToolTipText("Alt+A");
         jMenu1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jMenu1.setName("jMenu1"); // NOI18N
-        jMenu1.setPreferredSize(new java.awt.Dimension(80, 26));
+        jMenu1.setPreferredSize(new java.awt.Dimension(70, 26));
 
         MnLogin.setBackground(new java.awt.Color(255, 255, 254));
         MnLogin.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -7623,15 +7694,15 @@ public class frmUtama extends javax.swing.JFrame {
         jMenu5.setBackground(new java.awt.Color(20, 0, 20));
         jMenu5.setBorder(null);
         jMenu5.setForeground(new java.awt.Color(255, 255, 255));
-        jMenu5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/PatientMale.png"))); // NOI18N
+        jMenu5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/manager.png"))); // NOI18N
         jMenu5.setMnemonic('P');
-        jMenu5.setText("Presensi Pegawai");
+        jMenu5.setText("Personel");
         jMenu5.setToolTipText("Alt+P");
         jMenu5.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jMenu5.setIconTextGap(3);
         jMenu5.setName("jMenu5"); // NOI18N
-        jMenu5.setPreferredSize(new java.awt.Dimension(126, 26));
+        jMenu5.setPreferredSize(new java.awt.Dimension(70, 26));
 
         MnBelumDatang1.setBackground(new java.awt.Color(255, 255, 254));
         MnBelumDatang1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -7723,14 +7794,14 @@ public class frmUtama extends javax.swing.JFrame {
         jMenu6.setBackground(new java.awt.Color(20, 0, 20));
         jMenu6.setBorder(null);
         jMenu6.setForeground(new java.awt.Color(255, 255, 255));
-        jMenu6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Bar Chart.png"))); // NOI18N
+        jMenu6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/statistics.png"))); // NOI18N
         jMenu6.setMnemonic('I');
         jMenu6.setText("Informasi");
         jMenu6.setToolTipText("Alt+I");
         jMenu6.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu6.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jMenu6.setName("jMenu6"); // NOI18N
-        jMenu6.setPreferredSize(new java.awt.Dimension(88, 26));
+        jMenu6.setPreferredSize(new java.awt.Dimension(80, 26));
 
         MnRekapBulanan1.setBackground(new java.awt.Color(255, 255, 254));
         MnRekapBulanan1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -8055,14 +8126,14 @@ public class frmUtama extends javax.swing.JFrame {
         jMenu7.setBackground(new java.awt.Color(20, 0, 20));
         jMenu7.setBorder(null);
         jMenu7.setForeground(new java.awt.Color(255, 255, 255));
-        jMenu7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/My-Tickets24.png"))); // NOI18N
+        jMenu7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/people-working.png"))); // NOI18N
         jMenu7.setMnemonic('N');
-        jMenu7.setText("Anjungan & Antrian");
+        jMenu7.setText("Anjungan");
         jMenu7.setToolTipText("Alt+N");
         jMenu7.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jMenu7.setName("jMenu7"); // NOI18N
-        jMenu7.setPreferredSize(new java.awt.Dimension(137, 26));
+        jMenu7.setPreferredSize(new java.awt.Dimension(80, 26));
 
         MnAnjungan.setBackground(new java.awt.Color(255, 255, 254));
         MnAnjungan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -8317,14 +8388,14 @@ public class frmUtama extends javax.swing.JFrame {
         jMenu4.setBackground(new java.awt.Color(20, 0, 20));
         jMenu4.setBorder(null);
         jMenu4.setForeground(new java.awt.Color(255, 255, 255));
-        jMenu4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
+        jMenu4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/certificate.png"))); // NOI18N
         jMenu4.setMnemonic('G');
-        jMenu4.setText("Tentang Program");
+        jMenu4.setText("About");
         jMenu4.setToolTipText("Alt+G");
         jMenu4.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jMenu4.setName("jMenu4"); // NOI18N
-        jMenu4.setPreferredSize(new java.awt.Dimension(121, 26));
+        jMenu4.setPreferredSize(new java.awt.Dimension(80, 26));
         jMenu4.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jMenu4MouseClicked(evt);
@@ -8332,11 +8403,534 @@ public class frmUtama extends javax.swing.JFrame {
         });
         MenuBar.add(jMenu4);
 
+        jMenu8.setBackground(new java.awt.Color(20, 0, 20));
+        jMenu8.setBorder(null);
+        jMenu8.setForeground(new java.awt.Color(255, 255, 255));
+        jMenu8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/support.png"))); // NOI18N
+        jMenu8.setMnemonic('G');
+        jMenu8.setText("Lapor MRMIK");
+        jMenu8.setToolTipText("Alt+G");
+        jMenu8.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        jMenu8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jMenu8.setName("jMenu8"); // NOI18N
+        jMenu8.setPreferredSize(new java.awt.Dimension(100, 26));
+        jMenu8.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jMenu8MouseClicked(evt);
+            }
+        });
+        jMenu8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenu8ActionPerformed(evt);
+            }
+        });
+        MenuBar.add(jMenu8);
+
         setJMenuBar(MenuBar);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    
+    
+    
+    private void tampilJumlahPasien(){
+
+    try{
+
+        int jmReg = Integer.parseInt(
+            Sequel.cariIsi(
+                "select count(*) from reg_periksa "+
+                "where tgl_registrasi=current_date"
+            )
+        );
+
+        int jmIGD = Integer.parseInt(
+            Sequel.cariIsi(
+        "select count(*) from reg_periksa rp "+
+        "inner join poliklinik pl on rp.kd_poli=pl.kd_poli "+
+        "where pl.nm_poli like '%IGD%' "+
+        "and rp.stts<>'Batal' "+
+        "and rp.tgl_registrasi=current_date"
+            )
+        );
+
+        int jmRanap = Integer.parseInt(
+            Sequel.cariIsi(
+                "select count(*) from kamar_inap "+
+                "where tgl_keluar='0000-00-00'"
+            )
+        );
+
+        int jmRalan = Integer.parseInt(
+            Sequel.cariIsi(
+                "select count(*) from reg_periksa "+
+                "where status_lanjut='Ralan' "+
+                "and tgl_registrasi=current_date"
+            )
+        );
+
+        //int jmUser = Integer.parseInt(
+        //    Sequel.cariIsi(
+        //        "select count(*) from user_log"
+           // )
+       // );
+
+       // badgeReg.setText(String.valueOf(jmReg));
+        badgeIGD.setText(String.valueOf(jmIGD));
+        badgeRanap.setText(String.valueOf(jmRanap));
+        badgeRalan.setText(String.valueOf(jmRalan));
+        //badgeUser.setText(String.valueOf(jmUser));
+
+    }catch(Exception e){
+        System.out.println(e);
+    }
+}
+    
+   // private JLabel badgeReg;
+    private JLabel badgeIGD;
+private JLabel badgeRanap;
+private JLabel badgeRalan;
+
+private JLabel buatBadge(    
+        javax.swing.JButton tombol,
+    int x,
+    int y,
+    int w,
+    int h){
+
+    JLabel badge = new JLabel("0");
+
+    badge.setOpaque(true);
+    badge.setBackground(Color.RED);
+    badge.setForeground(Color.WHITE);
+    badge.setHorizontalAlignment(SwingConstants.CENTER);
+    badge.setFont(new Font("Tahoma", Font.BOLD, 10));
+
+    badge.setBounds(x, y, w, h);
+    tombol.setLayout(null);
+    tombol.add(badge);
+
+    return badge;
+}
+
+// ==========================================================
+// MULAI TIMER AUTO LOGOUT
+// ==========================================================
+private void mulaiTimerAutoLogout() {
+
+    // Hentikan timer lama jika ada
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    // Reset waktu tidak aktif
+    detikTidakAktif = 0;
+
+    // Tandai bahwa user sedang login
+    sedangLogin = true;
+
+    
+
+    timerAutoLogout = new javax.swing.Timer(1000, new java.awt.event.ActionListener() {
+
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+
+            if (!sedangLogin) {
+                return;
+            }
+
+            detikTidakAktif++;
+
+
+
+            if (detikTidakAktif >= WAKTU_AUTO_LOGOUT) {
+
+                //System.out.println("AUTO LOGOUT DIJALANKAN!");
+
+                timerAutoLogout.stop();
+
+                sedangLogin = false;
+
+                JOptionPane.showMessageDialog(
+                    frmUtama.this,
+                    "Anda telah logout otomatis karena tidak ada aktivitas selama "
+                    + (WAKTU_AUTO_LOGOUT / 60)
+                    + " menit.",
+                    "Auto Logout",
+                    JOptionPane.INFORMATION_MESSAGE
+                );
+
+                prosesLogout();
+
+                DlgLogin.setSize(299, 180);
+                DlgLogin.setLocationRelativeTo(frmUtama.this);
+
+                edAdmin.setText("");
+                edPwd.setText("");
+
+                edAdmin.requestFocus();
+
+                DlgLogin.setVisible(true);
+            }
+        }
+    });
+
+    timerAutoLogout.start();
+}
+// ==========================================================
+// RESET TIMER KARENA ADA AKTIVITAS USER
+// ==========================================================
+private void resetTimerAutoLogout() {
+
+    if (!sedangLogin) {
+        return;
+    }
+
+    detikTidakAktif = 0;
+
+  
+}
+// ==========================================================
+// MONITOR AKTIVITAS MOUSE DAN KEYBOARD
+// ==========================================================
+private void pasangActivityListener() {
+
+    Toolkit.getDefaultToolkit().addAWTEventListener(
+        new AWTEventListener() {
+
+            @Override
+            public void eventDispatched(AWTEvent event) {
+
+                if (!sedangLogin) {
+                    return;
+                }
+
+                // ==================================================
+                // MOUSE
+                // ==================================================
+                if (event instanceof java.awt.event.MouseEvent) {
+
+                    java.awt.event.MouseEvent mouseEvent =
+                            (java.awt.event.MouseEvent) event;
+
+                    int id = mouseEvent.getID();
+
+                    if (id == java.awt.event.MouseEvent.MOUSE_PRESSED
+                            || id == java.awt.event.MouseEvent.MOUSE_CLICKED) {
+
+                        resetTimerAutoLogout();
+                    }
+                }
+
+                // ==================================================
+                // KEYBOARD
+                // ==================================================
+                if (event instanceof java.awt.event.KeyEvent) {
+
+                    java.awt.event.KeyEvent keyEvent =
+                            (java.awt.event.KeyEvent) event;
+
+                    if (keyEvent.getID()
+                            == java.awt.event.KeyEvent.KEY_PRESSED) {
+
+                        resetTimerAutoLogout();
+                    }
+                }
+            }
+        },
+
+        AWTEvent.MOUSE_EVENT_MASK
+        | AWTEvent.KEY_EVENT_MASK
+    );
+}
+
+// ==========================================================
+// PROSES LOGOUT
+// Digunakan oleh logout manual DAN auto logout
+// ==========================================================
+private void prosesLogout() {
+
+    // Hentikan timer auto logout
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    sedangLogin = false;
+    detikTidakAktif = 0;
+
+    // Sembunyikan menu
+    FlayMenu.setVisible(false);
+
+    // ======================================================
+    // NONAKTIFKAN MENU / BUTTON
+    // ======================================================
+
+    BtnToolReg.setEnabled(false);
+    BtnToolKamnap.setEnabled(false);
+    BtnToolKasir.setEnabled(false);
+    btnToolIGD.setEnabled(false);
+
+    MnGantiPassword.setEnabled(false);
+    MnPengajuanCutiPegawai.setEnabled(false);
+
+    // ======================================================
+    // RESET HAK AKSES
+    // ======================================================
+
+    akses.setpenjualan_obatfalse();
+    akses.setpenjualan_obatfalse();
+    akses.setutd_penyerahan_darahfalse();
+    akses.setresep_dokterfalse();
+    akses.setresep_obatfalse();
+    akses.setpermintaanlabfalse();
+    akses.setperiksalabfalse();
+    akses.setperiksalabpafalse();
+    akses.setperiksalabmbfalse();
+    akses.setpermintaanradiologifalse();
+    akses.setperiksaradiologifalse();
+
+    // ======================================================
+    // KOSONGKAN USERNAME DAN PASSWORD
+    // ======================================================
+
+    edAdmin.setText("");
+    edPwd.setText("");
+
+    // ======================================================
+    // RESET TAMPILAN LOGIN
+    // ======================================================
+
+    BtnLog.setText("Log In");
+    MnLogin.setText("Log In");
+
+    lblStts.setText("Status Admin : ");
+    lblUser.setText("Log Out");
+    lblNamaUser.setText("_");
+
+    BtnMenu.setEnabled(false);
+
+    // ======================================================
+    // LOGOUT PADA OBJECT AKSES
+    // ======================================================
+
+    akses.setLogOut();
+
+    // ======================================================
+    // TUTUP FORM / DIALOG
+    // ======================================================
+
+    isTutup();
+
+    // ======================================================
+    // SEMBUNYIKAN BADGE
+    // ======================================================
+
+    badgeIGD.setVisible(false);
+    badgeRanap.setVisible(false);
+    badgeRalan.setVisible(false);
+}
+// ==========================================================
+// MEMULAI TIMER AUTO LOGOUT
+// ==========================================================
+/*private void mulaiTimerAutoLogout() {
+
+    // Hentikan timer lama jika masih berjalan
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    if (timerPeringatanLogout != null) {
+        timerPeringatanLogout.stop();
+    }
+
+    waktuAktivitasTerakhir = System.currentTimeMillis();
+    sedangLogin = true;
+
+    // Cek setiap 1 detik
+    timerAutoLogout = new Timer(1000, e -> {
+
+        if (!sedangLogin) {
+            return;
+        }
+
+        long sekarang = System.currentTimeMillis();
+        long tidakAktif = sekarang - waktuAktivitasTerakhir;
+
+        // ==================================================
+        // AUTO LOGOUT SETELAH 15 MENIT
+        // ==================================================
+        if (tidakAktif >= BATAS_INAKTIF) {
+
+            timerAutoLogout.stop();
+
+            if (timerPeringatanLogout != null) {
+                timerPeringatanLogout.stop();
+            }
+
+            autoLogout();
+        }
+    });
+
+    timerAutoLogout.start();
+}
+// ==========================================================
+// RESET TIMER KARENA ADA AKTIVITAS USER
+// ==========================================================
+private void resetTimerAutoLogout() {
+
+    if (!sedangLogin) {
+        return;
+    }
+
+    waktuAktivitasTerakhir = System.currentTimeMillis();
+}
+
+// ==========================================================
+// MONITOR AKTIVITAS MOUSE DAN KEYBOARD
+// ==========================================================
+private void pasangActivityListener() {
+
+    Toolkit.getDefaultToolkit().addAWTEventListener(
+        new AWTEventListener() {
+
+            @Override
+            public void eventDispatched(AWTEvent event) {
+
+                if (!sedangLogin) {
+                    return;
+                }
+
+                if (event instanceof java.awt.event.MouseEvent) {
+
+                    java.awt.event.MouseEvent mouseEvent =
+                            (java.awt.event.MouseEvent) event;
+
+                    int id = mouseEvent.getID();
+
+                    if (id == java.awt.event.MouseEvent.MOUSE_PRESSED
+                            || id == java.awt.event.MouseEvent.MOUSE_RELEASED
+                            || id == java.awt.event.MouseEvent.MOUSE_CLICKED) {
+
+                        resetTimerAutoLogout();
+                    }
+                }
+
+                if (event instanceof java.awt.event.KeyEvent) {
+
+                    java.awt.event.KeyEvent keyEvent =
+                            (java.awt.event.KeyEvent) event;
+
+                    int id = keyEvent.getID();
+
+                    if (id == java.awt.event.KeyEvent.KEY_PRESSED) {
+                        resetTimerAutoLogout();
+                    }
+                }
+            }
+        },
+        AWTEvent.MOUSE_EVENT_MASK
+        | AWTEvent.KEY_EVENT_MASK
+    );
+}
+
+// ==========================================================
+// AUTO LOGOUT
+// ==========================================================
+private void autoLogout() {
+
+    sedangLogin = false;
+
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    if (timerPeringatanLogout != null) {
+        timerPeringatanLogout.stop();
+    }
+
+    // ======================================================
+    // NONAKTIFKAN SEMUA MENU / TOMBOL
+    // ======================================================
+
+  /*  BtnMenu.setEnabled(false);
+    BtnToolReg.setEnabled(false);
+    BtnToolKamnap.setEnabled(false);
+    BtnToolKasir.setEnabled(false);
+    btnToolIGD.setEnabled(false);
+    btnPermintaanLab.setEnabled(false);
+    btnPermintaanLabPA.setEnabled(false);
+    btnPermintaanLabMB.setEnabled(false);
+    btnLaboratorium.setEnabled(false);
+    btnLaboratoriumPA.setEnabled(false);
+    btnLaboratoriumMB.setEnabled(false);
+    btnPermintaanRadiologi.setEnabled(false);
+    btnPeriksaRadiologi.setEnabled(false);
+    btnInputPenjualan.setEnabled(false);
+    btnDataPenjualan.setEnabled(false);
+    btnDataPenyerahanDarah.setEnabled(false);
+    btnDaftarPermintaanResep.setEnabled(false);
+    btnResepObatDepan.setEnabled(false);
+    MnGantiPassword.setEnabled(false);
+    MnPengajuanCutiPegawai.setEnabled(false);
+BtnToolReg.setEnabled(false);
+                BtnToolKamnap.setEnabled(false);
+                BtnToolKasir.setEnabled(false);
+                btnToolIGD.setEnabled(false);
+                MnGantiPassword.setEnabled(false);
+                MnPengajuanCutiPegawai.setEnabled(false);        
+                akses.setpenjualan_obatfalse();
+                akses.setpenjualan_obatfalse();
+                akses.setutd_penyerahan_darahfalse();
+                akses.setresep_dokterfalse();
+                akses.setresep_obatfalse();
+                akses.setpermintaanlabfalse();
+                akses.setperiksalabfalse();
+                akses.setperiksalabpafalse();
+                akses.setperiksalabmbfalse();
+                akses.setpermintaanradiologifalse();
+                akses.setperiksaradiologifalse();
+    // ======================================================
+    // RESET DATA LOGIN
+    // ======================================================
+    edAdmin.setText("");
+    edPwd.setText("");
+    BtnLog.setText("Log In");
+    MnLogin.setText("Log In");
+    lblStts.setText("Status Admin : ");
+    lblUser.setText("Log Out");
+    lblNamaUser.setText("_");
+    badgeIGD.setVisible(false);
+    badgeRanap.setVisible(false);
+    badgeRalan.setVisible(false);
+
+    // ======================================================
+    // TAMPILKAN INFORMASI
+    // ======================================================
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Sistem otomatis logout karena tidak ada aktivitas selama 30 menit.",
+        "Auto Logout",
+        JOptionPane.INFORMATION_MESSAGE
+    );
+
+    // ======================================================
+    // TAMPILKAN DIALOG LOGIN
+    // ======================================================
+
+    DlgLogin.setSize(299, 180);
+    DlgLogin.setLocationRelativeTo(this);
+
+    edAdmin.setText("");
+    edPwd.setText("");
+
+    edAdmin.requestFocus();
+
+    DlgLogin.setVisible(true);
+}*/
+    
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
         isTutup();
         DlgHome.dispose();
@@ -8360,39 +8954,16 @@ public class frmUtama extends javax.swing.JFrame {
 
     private void BtnLogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLogActionPerformed
         FlayMenu.setVisible(false);
+        
         switch (BtnLog.getText().trim()) {
             case "Log Out":
-                BtnToolReg.setEnabled(false);
-                BtnToolKamnap.setEnabled(false);
-                BtnToolKasir.setEnabled(false);
-                btnToolIGD.setEnabled(false);
-                MnGantiPassword.setEnabled(false);
-                MnPengajuanCutiPegawai.setEnabled(false);        
-                akses.setpenjualan_obatfalse();
-                akses.setpenjualan_obatfalse();
-                akses.setutd_penyerahan_darahfalse();
-                akses.setresep_dokterfalse();
-                akses.setresep_obatfalse();
-                akses.setpermintaanlabfalse();
-                akses.setperiksalabfalse();
-                akses.setperiksalabpafalse();
-                akses.setperiksalabmbfalse();
-                akses.setpermintaanradiologifalse();
-                akses.setperiksaradiologifalse();
-                edAdmin.setText("");
-                edPwd.setText("");
-                BtnLog.setText("Log In");
-                MnLogin.setText("Log In");
-                lblStts.setText("Status Admin : ");
-                lblUser.setText("Log Out");
-                BtnMenu.setEnabled(false);
-                akses.setLogOut();
-                isTutup();
+prosesLogout();
                 break;
             case "Log In":
                 isTutup();
                 DlgLogin.setVisible(true);
                 edAdmin.requestFocus();
+
                 break;
         }
     }//GEN-LAST:event_BtnLogActionPerformed
@@ -8403,7 +8974,7 @@ public class frmUtama extends javax.swing.JFrame {
         }else if(edPwd.getText().trim().equals("")){
             Valid.textKosong(edPwd,"Password");
         }else {
-            try {   
+            try {                               
                 cacheigd.reset();
                 cacherawatjalan.reset();
                 cacherawatinap.reset();
@@ -8436,6 +9007,14 @@ public class frmUtama extends javax.swing.JFrame {
                     MnLogin.setText("Log Out");
                     lblStts.setText("Admin : ");
                     lblUser.setText("Admin Utama");
+                    lblNamaUser.setText("Administrator");
+                    mulaiTimerAutoLogout();
+                  //  badgeReg.setVisible(true);
+badgeIGD.setVisible(true);
+badgeRanap.setVisible(true);
+badgeRalan.setVisible(true);
+
+tampilJumlahPasien();
                     if(AKTIFKANTRACKSQL.equals("yes")){
                         Sequel.menyimpan("tracker","'Admin Utama',current_date(),current_time()","Login");
                     }
@@ -8446,6 +9025,14 @@ public class frmUtama extends javax.swing.JFrame {
                     MnLogin.setText("Log Out");
                     lblStts.setText("Admin : ");
                     lblUser.setText(akses.getkode());
+                    tampilkanNamaUser();
+                    mulaiTimerAutoLogout();
+                  //  badgeReg.setVisible(true);
+badgeIGD.setVisible(true);
+badgeRanap.setVisible(true);
+badgeRalan.setVisible(true);
+
+tampilJumlahPasien();
                     MnGantiPassword.setEnabled(true);
                     MnPengajuanCutiPegawai.setEnabled(true);
                     BtnToolReg.setEnabled(akses.getregistrasi());
@@ -8520,7 +9107,13 @@ public class frmUtama extends javax.swing.JFrame {
                     BtnLog.setText("Log In");
                     MnLogin.setText("Log In");
                     lblStts.setText("Status Admin : ");
-                    lblUser.setText("Log Out");   
+                    lblUser.setText("Log Out"); 
+                    //System.out.println("RESET lblNamaUser");
+                    lblNamaUser.setText("_");
+                   // badgeReg.setVisible(false);
+badgeIGD.setVisible(false);
+badgeRanap.setVisible(false);
+badgeRalan.setVisible(false);
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -8554,22 +9147,6 @@ private void edPwdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_edP
             BtnLogin.requestFocus();
         }
 }//GEN-LAST:event_edPwdKeyPressed
-
-private void BtnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMenuActionPerformed
-    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
-    isTutup();
-    DlgHome.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
-    DlgHome.setLocationRelativeTo(PanelUtama);
-    DlgHome.setVisible(true);
-    if(menuawal==0){
-        isCombo();
-        setLayout();
-        menuawal=1;
-    }else{
-        isTampil();
-    }
-    this.setCursor(Cursor.getDefaultCursor());
-}//GEN-LAST:event_BtnMenuActionPerformed
 
 private void BtnToolKasirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnToolKasirActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -8616,6 +9193,56 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     this.setCursor(Cursor.getDefaultCursor());
     
 }//GEN-LAST:event_MnGantiPasswordBtnLogActionPerformed
+
+private void tampilkanNamaUser() {
+    try {
+        String kodeUser = akses.getkode().trim();
+
+        if (kodeUser.equals("")) {
+            lblNamaUser.setText("");
+            return;
+        }
+
+        String namaUser = Sequel.cariIsi(
+            "select nama from pegawai where nik='" + kodeUser + "'"
+        );
+
+        if (namaUser == null || namaUser.trim().equals("")) {
+            lblNamaUser.setText("Nama Tidak Ditemukan");
+        } else {
+            lblNamaUser.setText(namaUser);
+        }
+
+    } catch (Exception e) {
+        lblNamaUser.setText("");
+        System.out.println("Gagal mengambil nama user : " + e);
+    }
+}
+
+/*private void tampilkanNamaUser() {
+    try {
+        String kodeUser = akses.getkode().trim();
+
+        if (kodeUser.equals("")) {
+            lblNamaUser.setText("");
+            return;
+        }
+
+        String namaUser = Sequel.cariIsi(
+            "select nama from pegawai where id='" + kodeUser + "'"
+        );
+
+        if (namaUser == null || namaUser.trim().equals("")) {
+            lblNamaUser.setText("Nama Tidak Ditemukan");
+        } else {
+            lblNamaUser.setText(namaUser);
+        }
+
+    } catch (Exception e) {
+        lblNamaUser.setText("");
+        System.out.println("Gagal mengambil nama user : " + e);
+    }
+}*/
 
     private void button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button1ActionPerformed
         DlgHome.dispose();
@@ -8853,6 +9480,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         isTutup();
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         DlgAdmin admin=new DlgAdmin(this,false);
+        admin.tampil();
         admin.emptTeks();
         admin.setSize(PanelUtama.getWidth(),PanelUtama.getHeight());
         admin.setLocationRelativeTo(PanelUtama);
@@ -14663,6 +15291,65 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         About.setLocationRelativeTo(PanelWall); 
         About.setVisible(true); 
     }//GEN-LAST:event_jMenu4MouseClicked
+
+    private void BtnMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnMenuActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        isTutup();
+        DlgHome.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        DlgHome.setLocationRelativeTo(PanelUtama);
+        DlgHome.setVisible(true);
+        if(menuawal==0){
+            isCombo();
+            setLayout();
+            menuawal=1;
+        }else{
+            isTampil();
+        }
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_BtnMenuActionPerformed
+
+    private void BtnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDashboardActionPerformed
+          try {
+        java.awt.Desktop.getDesktop().browse(
+            new java.net.URI("http://10.0.0.41/")
+        );
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(null,
+            "Gagal membuka halaman");
+    }  // TODO add your handling code here:
+    }//GEN-LAST:event_BtnDashboardActionPerformed
+
+    private void jMenu8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu8MouseClicked
+                 try {
+        java.awt.Desktop.getDesktop().browse(
+            new java.net.URI("http://10.0.0.39/index")
+        );
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(null,
+            "Gagal membuka halaman");
+    }  // TODO add your handling code here:
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenu8MouseClicked
+
+    private void BtnWebappsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnWebappsActionPerformed
+                 try {
+        java.awt.Desktop.getDesktop().browse(
+            new java.net.URI("http://10.0.0.42:8081/")
+        );
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(null,
+            "Gagal membuka halaman");
+    }        
+// TODO add your handling code here:
+    }//GEN-LAST:event_BtnWebappsActionPerformed
+
+    private void BtnWebappsKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnWebappsKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnWebappsKeyPressed
+
+    private void jMenu8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenu8ActionPerformed
 
     private void btnKategoriPerpustakaanActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
@@ -23776,6 +24463,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnCancel;
     private widget.ButtonBig BtnClose;
+    private widget.ButtonBig BtnDashboard;
     private widget.ButtonBig BtnDpjp;
     private widget.ButtonBig BtnJadwal;
     private widget.ButtonBig BtnLog;
@@ -23785,60 +24473,61 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private widget.ButtonBig BtnToolKamnap;
     private widget.ButtonBig BtnToolKasir;
     private widget.ButtonBig BtnToolReg;
+    private widget.ButtonBig BtnWebapps;
     private widget.CekBox ChkInput;
     private javax.swing.JDialog DlgHome;
     private javax.swing.JDialog DlgLogin;
     private usu.widget.glass.PanelGlass FlayMenu;
     private javax.swing.JLabel LblIP;
     private widget.MenuBar MenuBar;
-    private widget.MenuItem MenuKeluar;
-    private widget.MenuItem MnAnjungan;
-    private widget.Menu MnAntrianFarmasi;
-    private widget.Menu MnAntrianLaborat;
-    private widget.MenuItem MnBelumDatang;
-    private widget.MenuItem MnBelumDatang1;
-    private widget.MenuItem MnCariEbook;
-    private widget.MenuItem MnCariInventarisPerpustakaan;
-    private widget.MenuItem MnGantiPassword;
-    private widget.MenuItem MnInfoBed;
-    private widget.MenuItem MnInfoBed1;
-    private widget.MenuItem MnInfoBed2;
-    private widget.MenuItem MnInfoBed3;
-    private widget.MenuItem MnInfoBed4;
-    private widget.MenuItem MnInfoBed5;
-    private widget.MenuItem MnInfoLaborat;
-    private widget.MenuItem MnInfoLaborat1;
-    private widget.MenuItem MnInfoLaborat2;
-    private widget.MenuItem MnInfoLaborat3;
-    private widget.MenuItem MnInfoMobileJKN;
-    private widget.MenuItem MnKoleksiPenelitian;
-    private widget.MenuItem MnLogin;
-    private widget.MenuItem MnPengajuanCutiPegawai;
-    private widget.MenuItem MnRekapBulanan;
-    private widget.MenuItem MnRekapBulanan1;
-    private widget.MenuItem MnRekapBulanan2;
-    private widget.MenuItem MnRekapBulanan3;
-    private widget.MenuItem MnRekapBulanan4;
-    private widget.MenuItem MnRekapHadir;
-    private widget.MenuItem MnRekapHadir1;
-    private widget.MenuItem MnRekapHadir10;
-    private widget.MenuItem MnRekapHadir11;
-    private widget.MenuItem MnRekapHadir3;
-    private widget.MenuItem MnRekapHadir4;
-    private widget.MenuItem MnRekapHadir5;
-    private widget.MenuItem MnRekapHadir6;
-    private widget.MenuItem MnRekapHadir7;
-    private widget.MenuItem MnRekapHadir8;
-    private widget.MenuItem MnRekapHadir9;
-    private widget.MenuItem MnSudahPulang;
-    private widget.MenuItem MnSudahPulang1;
-    private widget.MenuItem MnSudahPulang2;
-    private widget.MenuItem MnSudahPulang3;
-    private widget.MenuItem MnSudahPulang4;
-    private widget.MenuItem MnSudahPulang5;
-    private widget.MenuItem MnSudahPulang6;
-    private widget.Menu MnTarif;
-    private widget.Menu MnTarif1;
+    private javax.swing.JMenuItem MenuKeluar;
+    private javax.swing.JMenuItem MnAnjungan;
+    private javax.swing.JMenu MnAntrianFarmasi;
+    private javax.swing.JMenu MnAntrianLaborat;
+    private javax.swing.JMenuItem MnBelumDatang;
+    private javax.swing.JMenuItem MnBelumDatang1;
+    private javax.swing.JMenuItem MnCariEbook;
+    private javax.swing.JMenuItem MnCariInventarisPerpustakaan;
+    private javax.swing.JMenuItem MnGantiPassword;
+    private javax.swing.JMenuItem MnInfoBed;
+    private javax.swing.JMenuItem MnInfoBed1;
+    private javax.swing.JMenuItem MnInfoBed2;
+    private javax.swing.JMenuItem MnInfoBed3;
+    private javax.swing.JMenuItem MnInfoBed4;
+    private javax.swing.JMenuItem MnInfoBed5;
+    private javax.swing.JMenuItem MnInfoLaborat;
+    private javax.swing.JMenuItem MnInfoLaborat1;
+    private javax.swing.JMenuItem MnInfoLaborat2;
+    private javax.swing.JMenuItem MnInfoLaborat3;
+    private javax.swing.JMenuItem MnInfoMobileJKN;
+    private javax.swing.JMenuItem MnKoleksiPenelitian;
+    private javax.swing.JMenuItem MnLogin;
+    private javax.swing.JMenuItem MnPengajuanCutiPegawai;
+    private javax.swing.JMenuItem MnRekapBulanan;
+    private javax.swing.JMenuItem MnRekapBulanan1;
+    private javax.swing.JMenuItem MnRekapBulanan2;
+    private javax.swing.JMenuItem MnRekapBulanan3;
+    private javax.swing.JMenuItem MnRekapBulanan4;
+    private javax.swing.JMenuItem MnRekapHadir;
+    private javax.swing.JMenuItem MnRekapHadir1;
+    private javax.swing.JMenuItem MnRekapHadir10;
+    private javax.swing.JMenuItem MnRekapHadir11;
+    private javax.swing.JMenuItem MnRekapHadir3;
+    private javax.swing.JMenuItem MnRekapHadir4;
+    private javax.swing.JMenuItem MnRekapHadir5;
+    private javax.swing.JMenuItem MnRekapHadir6;
+    private javax.swing.JMenuItem MnRekapHadir7;
+    private javax.swing.JMenuItem MnRekapHadir8;
+    private javax.swing.JMenuItem MnRekapHadir9;
+    private javax.swing.JMenuItem MnSudahPulang;
+    private javax.swing.JMenuItem MnSudahPulang1;
+    private javax.swing.JMenuItem MnSudahPulang2;
+    private javax.swing.JMenuItem MnSudahPulang3;
+    private javax.swing.JMenuItem MnSudahPulang4;
+    private javax.swing.JMenuItem MnSudahPulang5;
+    private javax.swing.JMenuItem MnSudahPulang6;
+    private javax.swing.JMenu MnTarif;
+    private javax.swing.JMenu MnTarif1;
     private javax.swing.JPanel PanelUtama;
     private usu.widget.glass.PanelGlass PanelWall;
     private widget.panelGlass Panelmenu;
@@ -24317,11 +25006,12 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private widget.Menu jMenu1;
-    private widget.Menu jMenu4;
-    private widget.Menu jMenu5;
-    private widget.Menu jMenu6;
-    private widget.Menu jMenu7;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenu jMenu5;
+    private javax.swing.JMenu jMenu6;
+    private javax.swing.JMenu jMenu7;
+    private javax.swing.JMenu jMenu8;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator10;
     private javax.swing.JPopupMenu.Separator jSeparator12;
@@ -24330,13 +25020,10 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private javax.swing.JPopupMenu.Separator jSeparator15;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
-    private javax.swing.JSeparator jSeparator4;
-    private javax.swing.JSeparator jSeparator5;
     private javax.swing.JSeparator jSeparator6;
-    private javax.swing.JSeparator jSeparator7;
-    private javax.swing.JSeparator jSeparator9;
     private widget.Label label35;
     private widget.Label label36;
+    private javax.swing.JLabel lblNamaUser;
     private javax.swing.JLabel lblStts;
     private javax.swing.JLabel lblTgl;
     private javax.swing.JLabel lblUser;
@@ -30685,8 +31372,8 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             if(akses.getset_resep_per_cara_bayar()==true){
                 Panelmenu.add(btnSetResepPerCaraBayar);
                 jmlmenu++;
-            }
         }    
+    }
     }
 
     private void isCariKosong() {
@@ -35143,7 +35830,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             Panelmenu.add(btnPenilaianUlangNyeri);
             jmlmenu++;
         }
-        
+
         if(akses.getintervensi_nyeri_farmakologi()==true){
             Panelmenu.add(btnIntervensiNyeriFarmakologi);
             jmlmenu++;
@@ -36227,7 +36914,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             Panelmenu.add(btnSuratSerahTerimaBarangAnggotaTubuh);
             jmlmenu++;
         }
-        
+
         if(akses.getpermintaan_binrohtal()==true){
             Panelmenu.add(btnSuratPermintaanBinrohtal);
             jmlmenu++;
@@ -36730,7 +37417,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         if(akses.getset_resep_per_cara_bayar()==true){
             Panelmenu.add(btnSetResepPerCaraBayar);
             jmlmenu++;
-        }
+    }
     }
     
     private void isCariIsi() {
@@ -43162,7 +43849,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
                 Panelmenu.add(btnSkriningFrailtySyndrome);
                 jmlmenu++;
             }                
-        }  
+        }       
         
         if(akses.getskrining_tolac()==true){
             if(btnSkriningTOLAC.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
@@ -45204,10 +45891,10 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             if(btnSetResepPerCaraBayar.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnSetResepPerCaraBayar);
                 jmlmenu++;
-            } 
+    }
         }
     }
-    
+
     private void sembunyikanDialog() {
         FlayMenu.setVisible(false);
         if (!dialogTersembunyi.isEmpty()) {

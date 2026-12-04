@@ -102,16 +102,8 @@
                     if ((isset($id))&&(isset($kode_evaluasi))) {
                         switch($action) {
                             case "TAMBAH":
-                                try {
-                                    Tambah(" evaluasi_kinerja_pegawai "," '$id','$kode_evaluasi','$tahun','$bulan','$keterangan' "," Evaluasi Kinerja ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatKinerja&action=TAMBAH&id=$id'>";
-                                } catch(mysqli_sql_exception $e) {
-                                    if($e->getCode()==1062){
-                                        echo "<b style='color:red'>Data evaluasi kinerja sudah ada..!!!</b>";
-                                    }else{
-                                        echo "<b style='color:red'>Gagal menyimpan</b>";
-                                    }
-                                }
+                                Tambah(" evaluasi_kinerja_pegawai "," '$id','$kode_evaluasi','$tahun','$bulan','$keterangan'", " Evaluasi Kinerja " );
+                                echo"<meta http-equiv='refresh' content='1;URL=?act=InputRiwayatKinerja&action=TAMBAH&id=$id'>";
                                 break;
                         }
                     }else{
@@ -168,11 +160,7 @@
         </form>
         <?php
             if ($action=="HAPUS") {
-                try {
-                    Hapus(" evaluasi_kinerja_pegawai "," id ='".validTeks($_GET['id'])."' and tahun ='".validTeks($_GET['tahun'])."' and bulan ='".validTeks($_GET['bulan'])."' and kode_evaluasi ='".validTeks($_GET['kode_evaluasi'])."'","?act=InputRiwayatKinerja&action=TAMBAH&id=$id");
-                } catch(mysqli_sql_exception $e) {
-                    echo "<b style='color:red'>Gagal menghapus</b>";
-                }
+                Hapus(" evaluasi_kinerja_pegawai "," id ='".validTeks($_GET['id'])."' and tahun ='".validTeks($_GET['tahun'])."' and bulan ='".validTeks($_GET['bulan'])."' and kode_evaluasi ='".validTeks($_GET['kode_evaluasi'])."'","?act=InputRiwayatKinerja&action=TAMBAH&id=$id");
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>

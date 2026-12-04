@@ -111,7 +111,7 @@ public class UTDStokDarah extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        ppCetak = new widget.MenuItem();
+        ppCetak = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         jPanel2 = new javax.swing.JPanel();
         scrollPane1 = new widget.ScrollPane();
@@ -1127,7 +1127,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private javax.swing.JPanel panelCariKategori;
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi2;
-    private widget.MenuItem ppCetak;
+    private javax.swing.JMenuItem ppCetak;
     private widget.ScrollPane scrollPane1;
     private widget.Table tbDokter;
     // End of variables declaration//GEN-END:variables

@@ -235,42 +235,39 @@ public final class DlgDkkSurveilansRalan extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            if(ceksukses==false){
-                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                Map<String, Object> param = new HashMap<>();
-                param.put("tanggal",Tgl2.getDate());
-                param.put("jmltotal",jmltotal+"");
-                for(int r=0;r<tabMode.getRowCount();r++){  
-                        Sequel.menyimpan("temporary","'"+r+"','"+
-                                        tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
-                                        tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,11).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,13).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,14).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,15).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,17).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,18).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
-                }
-
+            
+            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            Map<String, Object> param = new HashMap<>();
+            param.put("tanggal",Tgl2.getDate());
+            param.put("jmltotal",jmltotal+"");
+            for(int r=0;r<tabMode.getRowCount();r++){  
+                    Sequel.menyimpan("temporary","'"+r+"','"+
+                                    tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                    tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,11).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,12).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,13).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,14).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,15).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,16).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,17).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,18).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+            }
+              
                 param.put("namars",akses.getnamars());
                 param.put("alamatrs",akses.getalamatrs());
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
-                Valid.MyReportqry("rptSurveilansRalan.jasper","report","::[ Surveilans PD3I ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-            }else{
-                JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
-            } 
+            Valid.MyReportqry("rptSurveilansRalan.jasper","report","::[ Surveilans PD3I ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -337,7 +334,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.Table tbBangsal;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil(){        
+    public void tampil(){        
         try{   
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);    

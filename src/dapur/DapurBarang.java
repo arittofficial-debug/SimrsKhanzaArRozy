@@ -127,7 +127,7 @@ public final class DapurBarang extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        MnRestore = new widget.MenuItem();
+        MnRestore = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbJnsPerawatan = new widget.Table();
@@ -199,7 +199,7 @@ public final class DapurBarang extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbJnsPerawatan.setAutoCreateRowSorter(false);
+        tbJnsPerawatan.setAutoCreateRowSorter(true);
         tbJnsPerawatan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbJnsPerawatan.setComponentPopupMenu(Popup);
         tbJnsPerawatan.setName("tbJnsPerawatan"); // NOI18N
@@ -514,7 +514,7 @@ public final class DapurBarang extends javax.swing.JDialog {
         FormInput.add(jLabel9);
         jLabel9.setBounds(549, 10, 85, 23);
 
-        Jenis.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kering", "Basah" }));
+        Jenis.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kering", "Basah", "Non Makanan" }));
         Jenis.setName("Jenis"); // NOI18N
         Jenis.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -874,7 +874,7 @@ private void btnSatuanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private widget.TextBox KodeBarang;
     private widget.TextBox KodeSatuan;
     private widget.Label LCount;
-    private widget.MenuItem MnRestore;
+    private javax.swing.JMenuItem MnRestore;
     private widget.TextBox NamaBarang;
     private javax.swing.JPanel PanelInput;
     private javax.swing.JPopupMenu Popup;

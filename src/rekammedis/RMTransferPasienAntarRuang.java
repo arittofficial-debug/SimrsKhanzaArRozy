@@ -168,7 +168,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         DiagnosaSekunder.setDocument(new batasInput((int)100).getKata(DiagnosaSekunder));
         KeteranganIndikasiPindahRuang.setDocument(new batasInput((int)50).getKata(KeteranganIndikasiPindahRuang));
         ProsedurDilakukan.setDocument(new batasInput((int)800).getKata(ProsedurDilakukan));
-        ObatYangDiberikan.setDocument(new batasInput((int)800).getKata(ObatYangDiberikan));
+        ObatYangDiberikan.setDocument(new batasInput((int)1200).getKata(ObatYangDiberikan));
         KeteranganPeralatan.setDocument(new batasInput((int)50).getKata(KeteranganPeralatan));
         PemeriksaanPenunjang.setDocument(new batasInput((int)500).getKata(PemeriksaanPenunjang));
         NamaMenyetujui.setDocument(new batasInput((int)50).getKata(NamaMenyetujui));
@@ -229,7 +229,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
-        TabRawat = new widget.TabPane();
+        TabRawat = new javax.swing.JTabbedPane();
         internalFrame2 = new widget.InternalFrame();
         scrollInput = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
@@ -2259,7 +2259,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private widget.TabPane TabRawat;
+    private javax.swing.JTabbedPane TabRawat;
     private widget.Tanggal TanggalMasuk;
     private widget.Tanggal TanggalPindah;
     private widget.TextBox TglLahir;

@@ -160,8 +160,8 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnMonitoringSkorAldrette = new widget.MenuItem();
-        MnMonitoringSkorAldrette2 = new widget.MenuItem();
+        MnMonitoringSkorAldrette = new javax.swing.JMenuItem();
+        MnMonitoringSkorAldrette2 = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
@@ -1586,8 +1586,8 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     private widget.TextArea Keluar;
     private widget.Label LCount;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnMonitoringSkorAldrette;
-    private widget.MenuItem MnMonitoringSkorAldrette2;
+    private javax.swing.JMenuItem MnMonitoringSkorAldrette;
+    private javax.swing.JMenuItem MnMonitoringSkorAldrette2;
     private widget.TextBox NilaKriteria1;
     private widget.TextBox NilaKriteria2;
     private widget.TextBox NilaKriteria3;
@@ -1657,7 +1657,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            if(TCari.getText().trim().equals("")){
+            if(TCari.getText().toString().trim().equals("")){
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,skor_aldrette_pasca_anestesi.tanggal,"+
                     "skor_aldrette_pasca_anestesi.penilaian_skala1,skor_aldrette_pasca_anestesi.penilaian_nilai1,"+
@@ -1692,7 +1692,7 @@ public final class RMMonitoringAldrettePascaAnestesi extends javax.swing.JDialog
             }
                 
             try {
-                if(TCari.getText().trim().equals("")){
+                if(TCari.getText().toString().trim().equals("")){
                     ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
                     ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
                 }else{

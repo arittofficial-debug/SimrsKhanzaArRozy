@@ -1591,7 +1591,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
             }
                 
             try {
-                if(TCari.getText().trim().equals("")){
+                if(TCari.getText().toString().trim().equals("")){
                     ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
                     ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+"")+" 23:59:59");
                 }else{
@@ -1737,7 +1737,7 @@ public final class SuratPenolakanAnjuranMedis extends javax.swing.JDialog {
         BtnPrint.setEnabled(akses.getpenolakan_anjuran_medis()); 
         if(akses.getjml2()>=1){
             KodePetugas.setEditable(false);
-            btnPetugas.setEnabled(false);
+            btnPetugas.setEnabled(true);
             KodePetugas.setText(akses.getkode());
             NamaPetugas.setText(Sequel.CariPetugas(KodePetugas.getText()));
         }            

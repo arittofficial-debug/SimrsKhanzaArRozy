@@ -139,7 +139,7 @@ public final class PerpustakaanInventaris extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        ppBarcode = new widget.MenuItem();
+        ppBarcode = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbJnsPerawatan = new widget.Table();
@@ -231,7 +231,7 @@ public final class PerpustakaanInventaris extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbJnsPerawatan.setAutoCreateRowSorter(false);
+        tbJnsPerawatan.setAutoCreateRowSorter(true);
         tbJnsPerawatan.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbJnsPerawatan.setComponentPopupMenu(Popup);
         tbJnsPerawatan.setName("tbJnsPerawatan"); // NOI18N
@@ -1312,13 +1312,13 @@ private void ppBarcodeBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {/
     private widget.ComboBox no_rak;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
-    private widget.MenuItem ppBarcode;
+    private javax.swing.JMenuItem ppBarcode;
     private widget.ComboBox status_buku;
     private widget.Table tbJnsPerawatan;
     private widget.Tanggal tgl_pengadaan;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil() {
+    public void tampil() {
         try {
             Valid.tabelKosong(tabMode);
             if(TCari.getText().equals("")&&nm_ruangcari.getText().equals("")){

@@ -149,7 +149,7 @@ public final class KeuanganSetTarifOnline extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbObatPenyakit.setAutoCreateRowSorter(false);
+        tbObatPenyakit.setAutoCreateRowSorter(true);
         tbObatPenyakit.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbObatPenyakit.setName("tbObatPenyakit"); // NOI18N
         tbObatPenyakit.addMouseListener(new java.awt.event.MouseAdapter() {

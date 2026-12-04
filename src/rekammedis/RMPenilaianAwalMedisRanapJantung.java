@@ -231,7 +231,7 @@ public final class RMPenilaianAwalMedisRanapJantung extends javax.swing.JDialog 
 
         LoadHTML = new widget.editorpane();
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnPenilaianMedis = new widget.MenuItem();
+        MnPenilaianMedis = new javax.swing.JMenuItem();
         TanggalRegistrasi = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
@@ -242,7 +242,7 @@ public final class RMPenilaianAwalMedisRanapJantung extends javax.swing.JDialog 
         BtnPrint = new widget.Button();
         BtnAll = new widget.Button();
         BtnKeluar = new widget.Button();
-        TabRawat = new widget.TabPane();
+        TabRawat = new javax.swing.JTabbedPane();
         internalFrame2 = new widget.InternalFrame();
         scrollInput = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
@@ -2146,7 +2146,7 @@ public final class RMPenilaianAwalMedisRanapJantung extends javax.swing.JDialog 
     private widget.TextArea Lab;
     private widget.TextArea Lainnya;
     private widget.editorpane LoadHTML;
-    private widget.MenuItem MnPenilaianMedis;
+    private javax.swing.JMenuItem MnPenilaianMedis;
     private widget.TextBox Nadi;
     private widget.TextBox NmDokter;
     private widget.TextBox Nyeri;
@@ -2167,7 +2167,7 @@ public final class RMPenilaianAwalMedisRanapJantung extends javax.swing.JDialog 
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private widget.TabPane TabRawat;
+    private javax.swing.JTabbedPane TabRawat;
     private widget.TextBox TanggalRegistrasi;
     private widget.TextArea Terapi;
     private widget.Tanggal TglAsuhan;

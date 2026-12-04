@@ -187,7 +187,7 @@ public final class RMSkriningIndraPendengaran extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnSkriningIndraPendengaran = new widget.MenuItem();
+        MnSkriningIndraPendengaran = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
         Jk = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
@@ -1700,7 +1700,7 @@ public final class RMSkriningIndraPendengaran extends javax.swing.JDialog {
     private widget.ComboBox MendengarBisikanTelingaKanan;
     private widget.ComboBox MendengarBisikanTelingaKiri;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnSkriningIndraPendengaran;
+    private javax.swing.JMenuItem MnSkriningIndraPendengaran;
     private widget.TextBox NmPetugas;
     private javax.swing.JPanel PanelInput;
     private widget.ComboBox PenurunanPendengaranTelingaKanan;

@@ -144,7 +144,7 @@ public final class RMKonselingFarmasi extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnKonselingFarmasi = new widget.MenuItem();
+        MnKonselingFarmasi = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
@@ -1202,7 +1202,7 @@ public final class RMKonselingFarmasi extends javax.swing.JDialog {
     private widget.TextArea Keluhan;
     private widget.Label LCount;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnKonselingFarmasi;
+    private javax.swing.JMenuItem MnKonselingFarmasi;
     private widget.TextBox NmPetugas;
     private widget.TextArea ObatPemakaian;
     private javax.swing.JPanel PanelInput;

@@ -3,6 +3,10 @@
  * and open the template in the editor.
  */
 
+/*
+ * kontribusi dari dokter Salim Mulyana
+ */
+
 package surat;
 
 import fungsi.WarnaTable;
@@ -30,6 +34,11 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 
+
+/**
+ * 
+ * @author salimmulyana
+ */
 public final class SuratKeteranganLayakTerbang extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private Connection koneksi=koneksiDB.condb();
@@ -105,7 +114,7 @@ public final class SuratKeteranganLayakTerbang extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCetakSuratKeterangan = new widget.MenuItem();
+        MnCetakSuratKeterangan = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -856,7 +865,7 @@ public final class SuratKeteranganLayakTerbang extends javax.swing.JDialog {
     private widget.PanelBiasa FormInput;
     private widget.TextBox Kehamilan;
     private widget.Label LCount;
-    private widget.MenuItem MnCetakSuratKeterangan;
+    private javax.swing.JMenuItem MnCetakSuratKeterangan;
     private widget.TextBox NoSurat;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;

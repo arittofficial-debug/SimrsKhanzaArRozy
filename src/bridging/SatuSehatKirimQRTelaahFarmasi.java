@@ -181,8 +181,8 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        ppPilihSemua = new widget.MenuItem();
-        ppBersihkan = new widget.MenuItem();
+        ppPilihSemua = new javax.swing.JMenuItem();
+        ppBersihkan = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -610,7 +610,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                             "}," +
                                             "{" +
                                                 "\"linkId\": \"telaah-resep\"," +
-                                                "\"text\": \"Pengkajian Resep\"," +
+                                                "\"text\": \"Telaah Resep\"," +
                                                 "\"item\": [" +
                                                     "{" +
                                                         "\"linkId\": \"tr-1-tepat-identifikasi-pasien\"," +
@@ -696,7 +696,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                             "}," +
                                             "{" +
                                                 "\"linkId\": \"telaah-obat\"," +
-                                                "\"text\": \"Pengkajian Obat\"," +
+                                                "\"text\": \"Telaah Obat\"," +
                                                 "\"item\": [" +
                                                     "{" +
                                                         "\"linkId\": \"to-1-tepat-pasien\"," +
@@ -819,7 +819,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                             "}," +
                                             "{" +
                                                 "\"linkId\": \"telaah-resep\"," +
-                                                "\"text\": \"Pengkajian Resep\"," +
+                                                "\"text\": \"Telaah Resep\"," +
                                                 "\"item\": [" +
                                                     "{" +
                                                         "\"linkId\": \"tr-1-tepat-identifikasi-pasien\"," +
@@ -905,7 +905,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                             "}," +
                                             "{" +
                                                 "\"linkId\": \"telaah-obat\"," +
-                                                "\"text\": \"Pengkajian Obat\"," +
+                                                "\"text\": \"Telaah Obat\"," +
                                                 "\"item\": [" +
                                                     "{" +
                                                         "\"linkId\": \"to-1-tepat-pasien\"," +
@@ -1030,8 +1030,8 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
     private javax.swing.JPopupMenu jPopupMenu1;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
-    private widget.MenuItem ppBersihkan;
-    private widget.MenuItem ppPilihSemua;
+    private javax.swing.JMenuItem ppBersihkan;
+    private javax.swing.JMenuItem ppPilihSemua;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
     

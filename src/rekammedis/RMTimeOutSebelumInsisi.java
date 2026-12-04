@@ -199,7 +199,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnTimeOutSebelumInsisi = new widget.MenuItem();
+        MnTimeOutSebelumInsisi = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -1847,7 +1847,7 @@ public final class RMTimeOutSebelumInsisi extends javax.swing.JDialog {
     private widget.TextBox KdPetugas;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
-    private widget.MenuItem MnTimeOutSebelumInsisi;
+    private javax.swing.JMenuItem MnTimeOutSebelumInsisi;
     private widget.TextBox NamaAntibiotikDIberikan;
     private widget.TextBox NmDokter;
     private widget.TextBox NmDokter2;

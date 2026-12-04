@@ -105,10 +105,10 @@ public class DlgFrekuensiPenyakitRalan extends javax.swing.JDialog {
 
         Kd2 = new widget.TextBox();
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        ppGrafikTerbanyakBatang = new widget.MenuItem();
-        ppGrafikTerbanyakPie = new widget.MenuItem();
-        ppGrafikTerkecilBatang = new widget.MenuItem();
-        ppGrafikTerkecilPie = new widget.MenuItem();
+        ppGrafikTerbanyakBatang = new javax.swing.JMenuItem();
+        ppGrafikTerbanyakPie = new javax.swing.JMenuItem();
+        ppGrafikTerkecilBatang = new javax.swing.JMenuItem();
+        ppGrafikTerkecilPie = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
         tbDokter = new widget.Table();
@@ -235,7 +235,7 @@ public class DlgFrekuensiPenyakitRalan extends javax.swing.JDialog {
         scrollPane1.setName("scrollPane1"); // NOI18N
         scrollPane1.setOpaque(true);
 
-        tbDokter.setAutoCreateRowSorter(false);
+        tbDokter.setAutoCreateRowSorter(true);
         tbDokter.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {},
@@ -622,31 +622,27 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 */
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
-        if(ceksukses==false){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            if(tbDokter.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
-                //TCari.requestFocus();
-            }else if(tbDokter.getRowCount()!=0){
-                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                int row=tbDokter.getRowCount();
-                for(int r=0;r<row;r++){  
-                    Sequel.menyimpan("temporary","'"+r+"','"+
-                                    tbDokter.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
-                                    tbDokter.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
-                                    tbDokter.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
-                                    tbDokter.getValueAt(r,3).toString()+"','"+
-                                    tbDokter.getValueAt(r,4).toString()+"','"+
-                                    tbDokter.getValueAt(r,5).toString()+"','"+
-                                    tbDokter.getValueAt(r,6).toString()+"','"+
-                                    tbDokter.getValueAt(r,7).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Frekuensi Penyakit"); 
-                }
-                Valid.panggilUrl("billing/LaporanPenyakitRalan.php?tanggal1="+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"&tanggal2="+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"&alamatip="+akses.getalamatip()+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());                       
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tbDokter.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tbDokter.getRowCount()!=0){
+            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            int row=tbDokter.getRowCount();
+            for(int r=0;r<row;r++){  
+                Sequel.menyimpan("temporary","'"+r+"','"+
+                                tbDokter.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                tbDokter.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                tbDokter.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                tbDokter.getValueAt(r,3).toString()+"','"+
+                                tbDokter.getValueAt(r,4).toString()+"','"+
+                                tbDokter.getValueAt(r,5).toString()+"','"+
+                                tbDokter.getValueAt(r,6).toString()+"','"+
+                                tbDokter.getValueAt(r,7).toString()+"','','','','','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Frekuensi Penyakit"); 
             }
-            this.setCursor(Cursor.getDefaultCursor());
-        }else{
-            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
-        } 
+            Valid.panggilUrl("billing/LaporanPenyakitRalan.php?tanggal1="+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"&tanggal2="+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"&alamatip="+akses.getalamatip()+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());                       
+        }
+        this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
 
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
@@ -1886,10 +1882,10 @@ private void ppGrafikTerkecilPieActionPerformed(java.awt.event.ActionEvent evt) 
     private widget.TextBox nmpenjab;
     private widget.TextBox nmpoli;
     private widget.panelisi panelisi1;
-    private widget.MenuItem ppGrafikTerbanyakBatang;
-    private widget.MenuItem ppGrafikTerbanyakPie;
-    private widget.MenuItem ppGrafikTerkecilBatang;
-    private widget.MenuItem ppGrafikTerkecilPie;
+    private javax.swing.JMenuItem ppGrafikTerbanyakBatang;
+    private javax.swing.JMenuItem ppGrafikTerbanyakPie;
+    private javax.swing.JMenuItem ppGrafikTerkecilBatang;
+    private javax.swing.JMenuItem ppGrafikTerkecilPie;
     private widget.ScrollPane scrollPane1;
     private widget.Table tbDokter;
     // End of variables declaration//GEN-END:variables

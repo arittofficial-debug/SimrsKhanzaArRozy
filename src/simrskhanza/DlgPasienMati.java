@@ -136,9 +136,9 @@ public class DlgPasienMati extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCetakSuratMati = new widget.MenuItem();
-        MnCetakSuratMati1 = new widget.MenuItem();
-        MnAngkutJenazah = new widget.MenuItem();
+        MnCetakSuratMati = new javax.swing.JMenuItem();
+        MnCetakSuratMati1 = new javax.swing.JMenuItem();
+        MnAngkutJenazah = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbMati = new widget.Table();
@@ -248,7 +248,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbMati.setAutoCreateRowSorter(false);
+        tbMati.setAutoCreateRowSorter(true);
         tbMati.setComponentPopupMenu(jPopupMenu1);
         tbMati.setName("tbMati"); // NOI18N
         tbMati.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1131,9 +1131,9 @@ private void MnCetakSuratMatiActionPerformed(java.awt.event.ActionEvent evt) {//
     private widget.panelisi FormInput;
     private widget.TextBox KdDokter;
     private widget.Label LCount;
-    private widget.MenuItem MnAngkutJenazah;
-    private widget.MenuItem MnCetakSuratMati;
-    private widget.MenuItem MnCetakSuratMati1;
+    private javax.swing.JMenuItem MnAngkutJenazah;
+    private javax.swing.JMenuItem MnCetakSuratMati;
+    private javax.swing.JMenuItem MnCetakSuratMati1;
     private widget.TextBox NmDokter;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;

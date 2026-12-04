@@ -127,7 +127,7 @@ public class frmUtama extends javax.swing.JFrame {
 
         Scroll.setOpaque(true);
 
-        tbTemporary.setAutoCreateRowSorter(false);
+        tbTemporary.setAutoCreateRowSorter(true);
         tbTemporary.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         Scroll.setViewportView(tbTemporary);
 

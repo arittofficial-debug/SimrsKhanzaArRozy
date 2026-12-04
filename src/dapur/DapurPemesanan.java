@@ -137,7 +137,7 @@ public class DapurPemesanan extends javax.swing.JDialog {
 
         Kd2 = new widget.TextBox();
         Popup = new javax.swing.JPopupMenu();
-        ppBersihkan = new widget.MenuItem();
+        ppBersihkan = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         scrollPane1 = new widget.ScrollPane();
         tbDokter = new widget.Table();
@@ -679,7 +679,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(NoFaktur.getText().trim().equals("")){
-            Valid.textKosong(NoFaktur,"No.Faktur");
+            //autoNomor(); // kalau kosong baru auto
+            //Valid.textKosong(NoFaktur,"No.Faktur");
         }else if(nmsup.getText().trim().equals("")){
             Valid.textKosong(kdsup,"Supplier");
         }else if(nmptg.getText().trim().equals("")){
@@ -695,11 +696,23 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan pembelian...!!!!");
             tbDokter.requestFocus();
         }else{
+                // 🔴 VALIDASI DUPLICATE DI SINI
+    int cek = Sequel.cariInteger(
+        "select count(*) from dapurpemesanan where no_faktur='"+NoFaktur.getText()+"'"
+    );
+
+    if(cek > 0){
+        JOptionPane.showMessageDialog(null,"No Faktur sudah digunakan, silakan ganti!");
+        NoFaktur.requestFocus();
+        return;
+    }
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {
+                
+ 
                 Sequel.AutoComitFalse();
                 sukses=true;
-                if(Sequel.menyimpantf2("dapurpemesanan","?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Faktur",14,new String[]{
+                if(Sequel.menyimpantf2("dapurpemesanan","?,?,?,?,?,?,?,?,?,?,?,?,?,?","No. Faktur",14,new String[]{
                     NoFaktur.getText(),NoOrder.getText(),kdsup.getText(),kdptg.getText(),Valid.SetTgl(TglPesan.getSelectedItem()+""),
                     Valid.SetTgl(TglFaktur.getSelectedItem()+""),Valid.SetTgl(TglTempo.getSelectedItem()+""),""+sbttl,""+ttldisk,""+ttl,
                     ""+ppn,""+meterai,""+(ttl+ppn+meterai),"Belum Dibayar"
@@ -767,7 +780,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();  
-                autoNomor();
+                //autoNomor();
             }
         }        
     }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -1052,7 +1065,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
 
     private void TglPesanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_TglPesanItemStateChanged
         try {
-            autoNomor();
+          //  autoNomor();
         } catch (Exception e) {
         }
     }//GEN-LAST:event_TglPesanItemStateChanged
@@ -1147,7 +1160,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
     private widget.TextBox nmsup;
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
-    private widget.MenuItem ppBersihkan;
+    private javax.swing.JMenuItem ppBersihkan;
     private widget.ScrollPane scrollPane1;
     private widget.Table tbDokter;
     private widget.TextBox tppn;
@@ -1341,7 +1354,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
     }
     
     public void isCek(){
-        autoNomor();
+        //autoNomor();
         TCari.requestFocus();
         tppn.setText("11");
         Meterai.setText("0");
@@ -1355,9 +1368,9 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
         }        
     }
     
-    private void autoNomor() {
-        Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(dapurpemesanan.no_faktur,3),signed)),0) from dapurpemesanan where dapurpemesanan.tgl_pesan='"+Valid.SetTgl(TglPesan.getSelectedItem()+"")+"'","PD"+TglPesan.getSelectedItem().toString().substring(6,10)+TglPesan.getSelectedItem().toString().substring(3,5)+TglPesan.getSelectedItem().toString().substring(0,2),3,NoFaktur); 
-    }
+    //private void autoNomor() {
+    //    Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(dapurpemesanan.no_faktur,3),signed)),0) from dapurpemesanan where dapurpemesanan.tgl_pesan='"+Valid.SetTgl(TglPesan.getSelectedItem()+"")+"'","PD"+TglPesan.getSelectedItem().toString().substring(6,10)+TglPesan.getSelectedItem().toString().substring(3,5)+TglPesan.getSelectedItem().toString().substring(0,2),3,NoFaktur); 
+   // }
 
     public void tampil(String noorder) {
         NoOrder.setText(noorder);

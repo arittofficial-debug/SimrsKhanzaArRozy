@@ -121,24 +121,12 @@
                     if ((!empty($id))&&(!empty($koperasi))&&(!empty($jamsostek))&&(!empty($bpjs))) {
                         switch($action) {
                             case "TAMBAH":
-                                try {
-                                    Tambah(" keanggotaan "," '$id','$koperasi','$jamsostek','$bpjs' "," Keanggotaan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputKeanggotaan&id=$id'></head><body></body></html>";
-                                } catch(mysqli_sql_exception $e) {
-                                    if($e->getCode()==1062){
-                                        echo "<b style='color:red'>Data keanggotaan sudah ada..!!!</b>";
-                                    }else{
-                                        echo "<b style='color:red'>Gagal menyimpan</b>";
-                                    }
-                                }
+                                Tambah(" keanggotaan "," '$id','$koperasi','$jamsostek','$bpjs' ", " Keanggotaan " );
+                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputKeanggotaan&id=$id'></head><body></body></html>";
                                 break;
                             case "UBAH":
-                                try {
-                                    Ubah(" keanggotaan "," koperasi='$koperasi',jamsostek='$jamsostek',bpjs='$bpjs' WHERE id='".validTeks($_GET['id'])."' "," Keanggotaan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputKeanggotaan&id=$id'></head><body></body></html>";
-                                } catch(mysqli_sql_exception $e) {
-                                    echo "<b style='color:red'>Gagal mengubah</b>";
-                                }
+                                Ubah(" keanggotaan "," koperasi='$koperasi',jamsostek='$jamsostek',bpjs='$bpjs' WHERE id='".validTeks($_GET['id'])."' ", " Keanggotaan ");
+                                echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=InputKeanggotaan&id=$id'></head><body></body></html>";
                                 break;
                         }
                     }else if ((empty($id))||(empty($koperasi))||(empty($jamsostek))||(empty($bpjs))){

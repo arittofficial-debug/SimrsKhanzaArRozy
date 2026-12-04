@@ -76,24 +76,12 @@
                     if ((isset($id))&&(isset($persen))) {
                         switch($action) {
                             case "TAMBAH":
-                                try{
-                                    Tambah(" pembagian_akte ","'$id','$persen' ", " Porsi Akte " );
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPenerimaAkte&action=TAMBAH'></head><body></body></html>";
-                                } catch(mysqli_sql_exception $e) {
-                                    if($e->getCode()==1062){
-                                        echo "<b style='color:red'>Data akte sudah ada..!!!</b>";
-                                    }else{
-                                        echo "<b style='color:red'>Gagal menyimpan</b>";
-                                    }
-                                }
+                                Tambah(" pembagian_akte ","'$id','$persen' ", " Porsi Akte " );
+                                echo"<html><head><title></title><meta http-equiv='refresh' content='1;URL=?act=InputPenerimaAkte&action=TAMBAH'></head><body></body></html>";
                                 break;
                             case "UBAH":
-                                try{
-                                    Ubah(" pembagian_akte ","persen='$persen' WHERE id='$id'  ", " Porsi Akte  ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=ListAkte'></head><body></body></html>";
-                                } catch(mysqli_sql_exception $e) {
-                                    echo "<b style='color:red'>Gagal mengubah</b>";
-                                }
+                                Ubah(" pembagian_akte ","persen='$persen' WHERE id='$id'  ", " Porsi Akte  ");
+                                echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=ListAkte'></head><body></body></html>";
                                 break;
                         }
                     }else{

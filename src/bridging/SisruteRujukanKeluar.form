@@ -123,7 +123,7 @@
         <Property name="verticalGap" type="int" value="1"/>
       </Layout>
       <SubComponents>
-        <Container class="widget.TabPane" name="TabRawat">
+        <Container class="javax.swing.JTabbedPane" name="TabRawat">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="fe" green="ff" red="ff" type="rgb"/>
@@ -2105,7 +2105,7 @@
                     </Component>
                   </SubComponents>
                 </Container>
-                <Container class="widget.TabPane" name="TabRujukan">
+                <Container class="javax.swing.JTabbedPane" name="TabRujukan">
                   <Properties>
                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="fe" green="ff" red="ff" type="rgb"/>

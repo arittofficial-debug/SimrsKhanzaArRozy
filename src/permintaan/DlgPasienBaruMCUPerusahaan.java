@@ -176,8 +176,8 @@ public class DlgPasienBaruMCUPerusahaan extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        ppPilih = new widget.MenuItem();
-        ppBersihkan = new widget.MenuItem();
+        ppPilih = new javax.swing.JMenuItem();
+        ppBersihkan = new javax.swing.JMenuItem();
         DTPDaftar = new widget.Tanggal();
         NoRm = new widget.TextBox();
         TNo = new widget.TextBox();
@@ -712,8 +712,8 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private widget.Label jLabel7;
     private widget.Label label10;
     private widget.panelisi panelisi1;
-    private widget.MenuItem ppBersihkan;
-    private widget.MenuItem ppPilih;
+    private javax.swing.JMenuItem ppBersihkan;
+    private javax.swing.JMenuItem ppPilih;
     private widget.ScrollPane scrollPane1;
     private widget.Table tbDokter;
     // End of variables declaration//GEN-END:variables

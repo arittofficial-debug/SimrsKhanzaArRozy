@@ -28,5 +28,5 @@ public class cacheigd {
         TanggalAkhir = null;
         KeyWord = null;
         DataPasien.clear();
-    }
+}
 }

@@ -594,7 +594,7 @@ public final class validasi {
         }
         cmb.setSelectedItem(year);
     }
-    
+
     public void LoadTahun2(JComboBox cmb){        
         cmb.removeAllItems();
         cmb.addItem("");

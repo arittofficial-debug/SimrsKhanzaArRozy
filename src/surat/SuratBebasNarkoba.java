@@ -116,7 +116,7 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
         
         NoSurat.setDocument(new batasInput((byte)20).getKata(NoSurat));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));  
-        Keperluan.setDocument(new batasInput((byte)300).getKata(Keperluan));         
+        Keperluan.setDocument(new batasInput((byte)800).getKata(Keperluan));         
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));           
         ChkInput.setSelected(false);
         isForm();
@@ -136,10 +136,10 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCetakSuratSKBN = new widget.MenuItem();
-        MnCetakSuratSKBN1 = new widget.MenuItem();
-        MnCetakSuratSKBN2 = new widget.MenuItem();
-        MnCetakSuratSKBN3 = new widget.MenuItem();
+        MnCetakSuratSKBN = new javax.swing.JMenuItem();
+        MnCetakSuratSKBN1 = new javax.swing.JMenuItem();
+        MnCetakSuratSKBN2 = new javax.swing.JMenuItem();
+        MnCetakSuratSKBN3 = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -1322,10 +1322,10 @@ public final class SuratBebasNarkoba extends javax.swing.JDialog {
     private widget.TextBox KdDokter;
     private widget.TextBox Keperluan;
     private widget.Label LCount;
-    private widget.MenuItem MnCetakSuratSKBN;
-    private widget.MenuItem MnCetakSuratSKBN1;
-    private widget.MenuItem MnCetakSuratSKBN2;
-    private widget.MenuItem MnCetakSuratSKBN3;
+    private javax.swing.JMenuItem MnCetakSuratSKBN;
+    private javax.swing.JMenuItem MnCetakSuratSKBN1;
+    private javax.swing.JMenuItem MnCetakSuratSKBN2;
+    private javax.swing.JMenuItem MnCetakSuratSKBN3;
     private widget.TextBox NmDokter;
     private widget.TextBox NoSurat;
     private javax.swing.JPanel PanelInput;

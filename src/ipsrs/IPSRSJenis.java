@@ -108,10 +108,10 @@ public final class IPSRSJenis extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        ppSimpan = new widget.MenuItem();
-        ppGanti = new widget.MenuItem();
-        ppHapus = new widget.MenuItem();
-        ppCetak = new widget.MenuItem();
+        ppSimpan = new javax.swing.JMenuItem();
+        ppGanti = new javax.swing.JMenuItem();
+        ppHapus = new javax.swing.JMenuItem();
+        ppCetak = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbKamar = new widget.Table();
@@ -223,7 +223,7 @@ public final class IPSRSJenis extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
+        tbKamar.setAutoCreateRowSorter(true);
         tbKamar.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbKamar.setComponentPopupMenu(Popup);
         tbKamar.setName("tbKamar"); // NOI18N
@@ -707,10 +707,10 @@ private void NmKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmKeyP
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
     private widget.panelisi panelisi4;
-    private widget.MenuItem ppCetak;
-    private widget.MenuItem ppGanti;
-    private widget.MenuItem ppHapus;
-    private widget.MenuItem ppSimpan;
+    private javax.swing.JMenuItem ppCetak;
+    private javax.swing.JMenuItem ppGanti;
+    private javax.swing.JMenuItem ppHapus;
+    private javax.swing.JMenuItem ppSimpan;
     private widget.Table tbKamar;
     // End of variables declaration//GEN-END:variables
 

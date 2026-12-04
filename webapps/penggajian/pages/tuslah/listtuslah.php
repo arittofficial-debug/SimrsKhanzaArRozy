@@ -127,18 +127,10 @@
     <?php
         $aksi=isset($_GET['action'])?$_GET['action']:NULL;
         if ($aksi=="HAPUSAKTE") {
-            try {
-                Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka($_GET['bagian_kry'])."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
-            } catch(mysqli_sql_exception $e) {
-                echo "<b style='color:red'>Gagal menghapus</b>";
-            }
+            Hapus(" set_tuslah  "," pendapatan_tuslah ='".validangka($_GET['bagian_kry'])."' and tahun='$tahun' and bulan='$bulan' ","?act=ListTuslah");
         }
         if ($aksi=="HAPUSPENERIMA") {
-            try {
-                Hapus(" pembagian_tuslah "," id ='".validTeks($_GET['id'])."'","?act=ListTuslah");
-            } catch(mysqli_sql_exception $e) {
-                echo "<b style='color:red'>Gagal menghapus</b>";
-            }
+            Hapus(" pembagian_tuslah "," id ='".validTeks($_GET['id'])."'","?act=ListTuslah");
         }
         echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                 <tr class='head'>

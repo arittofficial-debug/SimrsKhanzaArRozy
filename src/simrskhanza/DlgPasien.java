@@ -171,7 +171,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }else if(z==3){
                 column.setPreferredWidth(100);
             }else if(z==4){
-                column.setPreferredWidth(30);
+                column.setPreferredWidth(25);
             }else if(z==5){
                 column.setPreferredWidth(100);
             }else if(z==6){
@@ -603,67 +603,67 @@ public class DlgPasien extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        KartuPasien = new widget.Menu();
-        MnKartu1 = new widget.MenuItem();
-        MnKartu2 = new widget.MenuItem();
-        MnKartu3 = new widget.MenuItem();
-        MnKartu4 = new widget.MenuItem();
-        MnKartu5 = new widget.MenuItem();
-        MnKartu6 = new widget.MenuItem();
-        Barcode = new widget.Menu();
-        MnBarcodeRM = new widget.MenuItem();
-        MnBarcodeRM1 = new widget.MenuItem();
-        MnBarcodeRM2 = new widget.MenuItem();
-        MnBarcodeRM3 = new widget.MenuItem();
-        MnBarcodeRM4 = new widget.MenuItem();
-        MnBarcodeRM5 = new widget.MenuItem();
-        MnBarcodeRM6 = new widget.MenuItem();
-        MnBarcodeRM7 = new widget.MenuItem();
-        MnBarcodeRM8 = new widget.MenuItem();
-        MnBarcodeRM9 = new widget.MenuItem();
-        MenuIdentitas = new widget.Menu();
-        MnIdentitas = new widget.MenuItem();
-        MnIdentitas2 = new widget.MenuItem();
-        MnIdentitas3 = new widget.MenuItem();
-        MnIdentitas4 = new widget.MenuItem();
-        MnKartuStatus = new widget.MenuItem();
-        MenuBPJS = new widget.Menu();
-        MnCekKepesertaan = new widget.MenuItem();
-        MnCekNIK = new widget.MenuItem();
-        MnCekKepesertaan1 = new widget.MenuItem();
-        MnCekNIK1 = new widget.MenuItem();
-        ppKelahiranBayi = new widget.MenuItem();
-        jMenu1 = new widget.Menu();
-        MnLaporanRM = new widget.MenuItem();
-        MnLaporanRM1 = new widget.MenuItem();
-        MnLaporanRM2 = new widget.MenuItem();
-        MnLaporanRM3 = new widget.MenuItem();
-        MnFormulirPendaftaran = new widget.MenuItem();
-        MnSCreening = new widget.MenuItem();
-        MnCopyResep = new widget.MenuItem();
-        MnLembarKeluarMasuk = new widget.MenuItem();
-        MnLembarKeluarMasuk2 = new widget.MenuItem();
-        MnLaporanIGD = new widget.MenuItem();
-        MnLembarAnamNesa = new widget.MenuItem();
-        MnLembarGrafik = new widget.MenuItem();
-        MnLembarCatatanPerkembangan = new widget.MenuItem();
-        MnLembarCatatanKeperawatan = new widget.MenuItem();
-        MnLaporanAnestesia = new widget.MenuItem();
-        MnPengantarHemodalisa = new widget.MenuItem();
-        MnCover = new widget.MenuItem();
-        MnCover1 = new widget.MenuItem();
-        jMenu2 = new widget.Menu();
-        ppGrafikPerAgama = new widget.MenuItem();
-        ppGrafikPerPekerjaan = new widget.MenuItem();
-        ppGrafikjkbayi = new widget.MenuItem();
-        ppGrafikDemografi = new widget.MenuItem();
-        ppRegistrasi = new widget.MenuItem();
-        ppRegistrasi1 = new widget.MenuItem();
-        ppRegistrasi2 = new widget.MenuItem();
-        ppRiwayat = new widget.MenuItem();
-        ppCatatanPasien = new widget.MenuItem();
-        ppGabungRM = new widget.MenuItem();
-        ppPasienCorona = new widget.MenuItem();
+        KartuPasien = new javax.swing.JMenu();
+        MnKartu1 = new javax.swing.JMenuItem();
+        MnKartu2 = new javax.swing.JMenuItem();
+        MnKartu3 = new javax.swing.JMenuItem();
+        MnKartu4 = new javax.swing.JMenuItem();
+        MnKartu5 = new javax.swing.JMenuItem();
+        MnKartu6 = new javax.swing.JMenuItem();
+        Barcode = new javax.swing.JMenu();
+        MnBarcodeRM = new javax.swing.JMenuItem();
+        MnBarcodeRM1 = new javax.swing.JMenuItem();
+        MnBarcodeRM2 = new javax.swing.JMenuItem();
+        MnBarcodeRM3 = new javax.swing.JMenuItem();
+        MnBarcodeRM4 = new javax.swing.JMenuItem();
+        MnBarcodeRM5 = new javax.swing.JMenuItem();
+        MnBarcodeRM6 = new javax.swing.JMenuItem();
+        MnBarcodeRM7 = new javax.swing.JMenuItem();
+        MnBarcodeRM8 = new javax.swing.JMenuItem();
+        MnBarcodeRM9 = new javax.swing.JMenuItem();
+        MenuIdentitas = new javax.swing.JMenu();
+        MnIdentitas = new javax.swing.JMenuItem();
+        MnIdentitas2 = new javax.swing.JMenuItem();
+        MnIdentitas3 = new javax.swing.JMenuItem();
+        MnIdentitas4 = new javax.swing.JMenuItem();
+        MnKartuStatus = new javax.swing.JMenuItem();
+        MenuBPJS = new javax.swing.JMenu();
+        MnCekKepesertaan = new javax.swing.JMenuItem();
+        MnCekNIK = new javax.swing.JMenuItem();
+        MnCekKepesertaan1 = new javax.swing.JMenuItem();
+        MnCekNIK1 = new javax.swing.JMenuItem();
+        ppKelahiranBayi = new javax.swing.JMenuItem();
+        jMenu1 = new javax.swing.JMenu();
+        MnLaporanRM = new javax.swing.JMenuItem();
+        MnLaporanRM1 = new javax.swing.JMenuItem();
+        MnLaporanRM2 = new javax.swing.JMenuItem();
+        MnLaporanRM3 = new javax.swing.JMenuItem();
+        MnFormulirPendaftaran = new javax.swing.JMenuItem();
+        MnSCreening = new javax.swing.JMenuItem();
+        MnCopyResep = new javax.swing.JMenuItem();
+        MnLembarKeluarMasuk = new javax.swing.JMenuItem();
+        MnLembarKeluarMasuk2 = new javax.swing.JMenuItem();
+        MnLaporanIGD = new javax.swing.JMenuItem();
+        MnLembarAnamNesa = new javax.swing.JMenuItem();
+        MnLembarGrafik = new javax.swing.JMenuItem();
+        MnLembarCatatanPerkembangan = new javax.swing.JMenuItem();
+        MnLembarCatatanKeperawatan = new javax.swing.JMenuItem();
+        MnLaporanAnestesia = new javax.swing.JMenuItem();
+        MnPengantarHemodalisa = new javax.swing.JMenuItem();
+        MnCover = new javax.swing.JMenuItem();
+        MnCover1 = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
+        ppGrafikPerAgama = new javax.swing.JMenuItem();
+        ppGrafikPerPekerjaan = new javax.swing.JMenuItem();
+        ppGrafikjkbayi = new javax.swing.JMenuItem();
+        ppGrafikDemografi = new javax.swing.JMenuItem();
+        ppRegistrasi = new javax.swing.JMenuItem();
+        ppRegistrasi1 = new javax.swing.JMenuItem();
+        ppRegistrasi2 = new javax.swing.JMenuItem();
+        ppRiwayat = new javax.swing.JMenuItem();
+        ppCatatanPasien = new javax.swing.JMenuItem();
+        ppGabungRM = new javax.swing.JMenuItem();
+        ppPasienCorona = new javax.swing.JMenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
         Kd2 = new widget.TextBox();
         DlgDemografi = new javax.swing.JDialog();
@@ -686,11 +686,11 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel41 = new widget.Label();
         NoRm = new widget.TextBox();
         jPopupMenu2 = new javax.swing.JPopupMenu();
-        MnViaBPJSNik = new widget.MenuItem();
-        MnViaBPJSNoKartu = new widget.MenuItem();
-        MnViaDukcapilNikDKI = new widget.MenuItem();
-        MnViaDukcapilNikAceh = new widget.MenuItem();
-        MnViaSatuSehatNik = new widget.MenuItem();
+        MnViaBPJSNik = new javax.swing.JMenuItem();
+        MnViaBPJSNoKartu = new javax.swing.JMenuItem();
+        MnViaDukcapilNikDKI = new javax.swing.JMenuItem();
+        MnViaDukcapilNikAceh = new javax.swing.JMenuItem();
+        MnViaSatuSehatNik = new javax.swing.JMenuItem();
         WindowGabungRM = new javax.swing.JDialog();
         internalFrame8 = new widget.InternalFrame();
         BtnCloseIn6 = new widget.Button();
@@ -716,6 +716,14 @@ public class DlgPasien extends javax.swing.JDialog {
         KdProp = new widget.TextBox();
         KdKel = new widget.TextBox();
         KdKab = new widget.TextBox();
+        BtnKelurahan = new widget.Button();
+        BtnKecamatan = new widget.Button();
+        BtnKabupaten = new widget.Button();
+        BtnKecamatanPj = new widget.Button();
+        BtnKabupatenPj = new widget.Button();
+        BtnKelurahanPj = new widget.Button();
+        BtnPropinsi = new widget.Button();
+        btnPropinsiPj = new widget.Button();
         internalFrame1 = new widget.InternalFrame();
         jPanel3 = new javax.swing.JPanel();
         panelGlass8 = new widget.panelisi();
@@ -737,7 +745,7 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnCari = new widget.Button();
         jLabel6 = new widget.Label();
         cmbHlm = new widget.ComboBox();
-        TabRawat = new widget.TabPane();
+        TabRawat = new javax.swing.JTabbedPane();
         internalFrame2 = new widget.InternalFrame();
         Scroll1 = new widget.ScrollPane();
         FormInput = new widget.PanelBiasa();
@@ -755,7 +763,6 @@ public class DlgPasien extends javax.swing.JDialog {
         cmbAgama = new widget.ComboBox();
         jLabel19 = new widget.Label();
         CmbStts = new widget.ComboBox();
-        jLabel20 = new widget.Label();
         jLabel21 = new widget.Label();
         Pekerjaan = new widget.TextBox();
         jLabel12 = new widget.Label();
@@ -777,9 +784,6 @@ public class DlgPasien extends javax.swing.JDialog {
         Kelurahan = new widget.TextBox();
         Kecamatan = new widget.TextBox();
         Kabupaten = new widget.TextBox();
-        BtnKelurahan = new widget.Button();
-        BtnKecamatan = new widget.Button();
-        BtnKabupaten = new widget.Button();
         ChkDaftar = new widget.CekBox();
         jLabel14 = new widget.Label();
         NmIbu = new widget.TextBox();
@@ -790,10 +794,7 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel27 = new widget.Label();
         AlamatPj = new widget.TextBox();
         KecamatanPj = new widget.TextBox();
-        BtnKecamatanPj = new widget.Button();
         KabupatenPj = new widget.TextBox();
-        BtnKabupatenPj = new widget.Button();
-        BtnKelurahanPj = new widget.Button();
         KelurahanPj = new widget.TextBox();
         jLabel28 = new widget.Label();
         TNoPeserta = new widget.TextBox();
@@ -839,10 +840,8 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnJabatanPolri = new widget.Button();
         nmjabatanpolri = new widget.TextBox();
         LabelJabatanPolri = new widget.Label();
-        BtnPropinsi = new widget.Button();
         Propinsi = new widget.TextBox();
         PropinsiPj = new widget.TextBox();
-        btnPropinsiPj = new widget.Button();
         jLabel38 = new widget.Label();
         nmcacat = new widget.TextBox();
         BtnCacat = new widget.Button();
@@ -852,6 +851,10 @@ public class DlgPasien extends javax.swing.JDialog {
         NIP = new widget.TextBox();
         ChkAlamatPJ = new widget.CekBox();
         CmbKeluarga = new widget.ComboBox();
+        jLabel44 = new widget.Label();
+        jLabel45 = new widget.Label();
+        jLabel46 = new widget.Label();
+        jLabel47 = new widget.Label();
         internalFrame4 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbPasien = new widget.Table();
@@ -2095,6 +2098,91 @@ public class DlgPasien extends javax.swing.JDialog {
         KdKab.setHighlighter(null);
         KdKab.setName("KdKab"); // NOI18N
 
+        BtnKelurahan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnKelurahan.setMnemonic('2');
+        BtnKelurahan.setToolTipText("ALt+2");
+        BtnKelurahan.setEnabled(false);
+        BtnKelurahan.setName("BtnKelurahan"); // NOI18N
+        BtnKelurahan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKelurahanActionPerformed(evt);
+            }
+        });
+
+        BtnKecamatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnKecamatan.setMnemonic('3');
+        BtnKecamatan.setToolTipText("ALt+3");
+        BtnKecamatan.setEnabled(false);
+        BtnKecamatan.setName("BtnKecamatan"); // NOI18N
+        BtnKecamatan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKecamatanActionPerformed(evt);
+            }
+        });
+
+        BtnKabupaten.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnKabupaten.setMnemonic('4');
+        BtnKabupaten.setToolTipText("ALt+4");
+        BtnKabupaten.setName("BtnKabupaten"); // NOI18N
+        BtnKabupaten.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKabupatenActionPerformed(evt);
+            }
+        });
+
+        BtnKecamatanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnKecamatanPj.setMnemonic('3');
+        BtnKecamatanPj.setToolTipText("ALt+3");
+        BtnKecamatanPj.setName("BtnKecamatanPj"); // NOI18N
+        BtnKecamatanPj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKecamatanPjActionPerformed(evt);
+            }
+        });
+
+        BtnKabupatenPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnKabupatenPj.setMnemonic('4');
+        BtnKabupatenPj.setToolTipText("ALt+4");
+        BtnKabupatenPj.setName("BtnKabupatenPj"); // NOI18N
+        BtnKabupatenPj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKabupatenPjActionPerformed(evt);
+            }
+        });
+
+        BtnKelurahanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnKelurahanPj.setMnemonic('2');
+        BtnKelurahanPj.setToolTipText("ALt+2");
+        BtnKelurahanPj.setName("BtnKelurahanPj"); // NOI18N
+        BtnKelurahanPj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKelurahanPjActionPerformed(evt);
+            }
+        });
+
+        BtnPropinsi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnPropinsi.setMnemonic('4');
+        BtnPropinsi.setToolTipText("ALt+4");
+        BtnPropinsi.setDisabledIcon(null);
+        BtnPropinsi.setEnabled(false);
+        BtnPropinsi.setFocusCycleRoot(true);
+        BtnPropinsi.setName("BtnPropinsi"); // NOI18N
+        BtnPropinsi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPropinsiActionPerformed(evt);
+            }
+        });
+
+        btnPropinsiPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnPropinsiPj.setMnemonic('4');
+        btnPropinsiPj.setToolTipText("ALt+4");
+        btnPropinsiPj.setName("btnPropinsiPj"); // NOI18N
+        btnPropinsiPj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPropinsiPjActionPerformed(evt);
+            }
+        });
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
@@ -2332,7 +2420,6 @@ public class DlgPasien extends javax.swing.JDialog {
 
         TabRawat.setBackground(new java.awt.Color(255, 255, 254));
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
-        TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -2357,7 +2444,7 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel3.setText("No.Rekam Medis :");
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
-        jLabel3.setBounds(4, 12, 95, 23);
+        jLabel3.setBounds(190, 10, 95, 23);
 
         jLabel4.setText("Nama Pasien :");
         jLabel4.setName("jLabel4"); // NOI18N
@@ -2418,9 +2505,10 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel13);
         jLabel13.setBounds(4, 102, 95, 23);
 
-        DTPLahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-09-2026" }));
+        DTPLahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-04-2026" }));
         DTPLahir.setDisplayFormat("dd-MM-yyyy");
         DTPLahir.setName("DTPLahir"); // NOI18N
+        DTPLahir.setOpaque(false);
         DTPLahir.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 DTPLahirItemStateChanged(evt);
@@ -2437,7 +2525,7 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel18.setText("Agama :");
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
-        jLabel18.setBounds(402, 12, 90, 23);
+        jLabel18.setBounds(440, 10, 50, 23);
 
         cmbAgama.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "ISLAM", "KRISTEN", "KATOLIK", "HINDU", "BUDHA", "KONG HU CHU", "-" }));
         cmbAgama.setLightWeightPopupEnabled(false);
@@ -2466,11 +2554,6 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(CmbStts);
         CmbStts.setBounds(733, 12, 140, 23);
 
-        jLabel20.setText("Alamat Pasien :");
-        jLabel20.setName("jLabel20"); // NOI18N
-        FormInput.add(jLabel20);
-        jLabel20.setBounds(402, 162, 90, 23);
-
         jLabel21.setText("No.Telp :");
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
@@ -2490,7 +2573,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(jLabel12);
         jLabel12.setBounds(402, 132, 90, 23);
 
-        Alamat.setText("ALAMAT");
+        Alamat.setText("ALAMAT DETAIL");
         Alamat.setHighlighter(null);
         Alamat.setName("Alamat"); // NOI18N
         Alamat.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -2509,7 +2592,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Alamat);
-        Alamat.setBounds(496, 162, 377, 23);
+        Alamat.setBounds(500, 220, 377, 23);
 
         TTlp.setHighlighter(null);
         TTlp.setName("TTlp"); // NOI18N
@@ -2532,26 +2615,30 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNo);
-        TNo.setBounds(102, 12, 160, 23);
+        TNo.setBounds(290, 10, 100, 23);
 
-        jLabel15.setText("No.KTP/SIM :");
+        jLabel15.setText("NIK :");
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
-        jLabel15.setBounds(659, 132, 80, 23);
+        jLabel15.setBounds(10, 10, 30, 23);
 
+        TKtp.setBackground(new java.awt.Color(0, 0, 0));
+        TKtp.setForeground(new java.awt.Color(0, 0, 0));
         TKtp.setComponentPopupMenu(jPopupMenu2);
         TKtp.setName("TKtp"); // NOI18N
+        TKtp.setSelectedTextColor(new java.awt.Color(0, 0, 0));
         TKtp.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TKtpKeyPressed(evt);
             }
         });
         FormInput.add(TKtp);
-        TKtp.setBounds(743, 132, 130, 23);
+        TKtp.setBounds(50, 10, 140, 23);
 
-        DTPDaftar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "27-09-2026" }));
+        DTPDaftar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-04-2026" }));
         DTPDaftar.setDisplayFormat("dd-MM-yyyy");
         DTPDaftar.setName("DTPDaftar"); // NOI18N
+        DTPDaftar.setOpaque(false);
         DTPDaftar.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 DTPDaftarKeyPressed(evt);
@@ -2628,6 +2715,7 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(BtnPenjab);
         BtnPenjab.setBounds(845, 42, 28, 23);
 
+        Kelurahan.setEditable(false);
         Kelurahan.setText("KELURAHAN");
         Kelurahan.setHighlighter(null);
         Kelurahan.setName("Kelurahan"); // NOI18N
@@ -2647,9 +2735,10 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kelurahan);
-        Kelurahan.setBounds(496, 192, 152, 23);
+        Kelurahan.setBounds(690, 190, 190, 23);
 
-        Kecamatan.setText("KECAMATAN");
+        Kecamatan.setEditable(false);
+        Kecamatan.setText("KECAMATAN ");
         Kecamatan.setHighlighter(null);
         Kecamatan.setName("Kecamatan"); // NOI18N
         Kecamatan.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -2668,9 +2757,10 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kecamatan);
-        Kecamatan.setBounds(690, 192, 152, 23);
+        Kecamatan.setBounds(500, 190, 180, 23);
 
-        Kabupaten.setText("KABUPATEN");
+        Kabupaten.setEditable(false);
+        Kabupaten.setText("KABUPATEN ");
         Kabupaten.setHighlighter(null);
         Kabupaten.setName("Kabupaten"); // NOI18N
         Kabupaten.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -2689,43 +2779,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kabupaten);
-        Kabupaten.setBounds(496, 222, 152, 23);
-
-        BtnKelurahan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKelurahan.setMnemonic('2');
-        BtnKelurahan.setToolTipText("ALt+2");
-        BtnKelurahan.setName("BtnKelurahan"); // NOI18N
-        BtnKelurahan.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnKelurahanActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnKelurahan);
-        BtnKelurahan.setBounds(651, 192, 28, 23);
-
-        BtnKecamatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKecamatan.setMnemonic('3');
-        BtnKecamatan.setToolTipText("ALt+3");
-        BtnKecamatan.setName("BtnKecamatan"); // NOI18N
-        BtnKecamatan.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnKecamatanActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnKecamatan);
-        BtnKecamatan.setBounds(845, 192, 28, 23);
-
-        BtnKabupaten.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKabupaten.setMnemonic('4');
-        BtnKabupaten.setToolTipText("ALt+4");
-        BtnKabupaten.setName("BtnKabupaten"); // NOI18N
-        BtnKabupaten.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnKabupatenActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnKabupaten);
-        BtnKabupaten.setBounds(651, 222, 28, 23);
+        Kabupaten.setBounds(690, 160, 190, 23);
 
         ChkDaftar.setBorder(null);
         ChkDaftar.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
@@ -2781,9 +2835,9 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel27.setText("Alamat P.J. :");
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
-        jLabel27.setBounds(402, 252, 90, 23);
+        jLabel27.setBounds(400, 250, 70, 23);
 
-        AlamatPj.setText("ALAMAT");
+        AlamatPj.setText("ALAMAT DETAIL");
         AlamatPj.setHighlighter(null);
         AlamatPj.setName("AlamatPj"); // NOI18N
         AlamatPj.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -2802,9 +2856,9 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(AlamatPj);
-        AlamatPj.setBounds(496, 252, 346, 23);
+        AlamatPj.setBounds(500, 310, 380, 23);
 
-        KecamatanPj.setText("KECAMATAN");
+        KecamatanPj.setText("KECAMATAN ");
         KecamatanPj.setHighlighter(null);
         KecamatanPj.setName("KecamatanPj"); // NOI18N
         KecamatanPj.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -2823,19 +2877,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(KecamatanPj);
-        KecamatanPj.setBounds(690, 282, 152, 23);
-
-        BtnKecamatanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKecamatanPj.setMnemonic('3');
-        BtnKecamatanPj.setToolTipText("ALt+3");
-        BtnKecamatanPj.setName("BtnKecamatanPj"); // NOI18N
-        BtnKecamatanPj.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnKecamatanPjActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnKecamatanPj);
-        BtnKecamatanPj.setBounds(845, 282, 28, 23);
+        KecamatanPj.setBounds(500, 280, 180, 23);
 
         KabupatenPj.setText("KABUPATEN");
         KabupatenPj.setHighlighter(null);
@@ -2856,33 +2898,9 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(KabupatenPj);
-        KabupatenPj.setBounds(496, 312, 152, 23);
+        KabupatenPj.setBounds(690, 250, 190, 23);
 
-        BtnKabupatenPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKabupatenPj.setMnemonic('4');
-        BtnKabupatenPj.setToolTipText("ALt+4");
-        BtnKabupatenPj.setName("BtnKabupatenPj"); // NOI18N
-        BtnKabupatenPj.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnKabupatenPjActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnKabupatenPj);
-        BtnKabupatenPj.setBounds(651, 312, 28, 23);
-
-        BtnKelurahanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKelurahanPj.setMnemonic('2');
-        BtnKelurahanPj.setToolTipText("ALt+2");
-        BtnKelurahanPj.setName("BtnKelurahanPj"); // NOI18N
-        BtnKelurahanPj.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnKelurahanPjActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnKelurahanPj);
-        BtnKelurahanPj.setBounds(651, 282, 28, 23);
-
-        KelurahanPj.setText("KELURAHAN");
+        KelurahanPj.setText("KELURAHAN ");
         KelurahanPj.setHighlighter(null);
         KelurahanPj.setName("KelurahanPj"); // NOI18N
         KelurahanPj.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -2901,7 +2919,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(KelurahanPj);
-        KelurahanPj.setBounds(496, 282, 152, 23);
+        KelurahanPj.setBounds(690, 280, 190, 23);
 
         jLabel28.setText("No.Peserta :");
         jLabel28.setName("jLabel28"); // NOI18N
@@ -2931,7 +2949,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(ChkRM);
-        ChkRM.setBounds(266, 12, 23, 23);
+        ChkRM.setBounds(390, 10, 23, 23);
 
         TUmurTh.setName("TUmurTh"); // NOI18N
         TUmurTh.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3059,6 +3077,7 @@ public class DlgPasien extends javax.swing.JDialog {
         chkTNI.setText("Anggota TNI :");
         chkTNI.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkTNI.setName("chkTNI"); // NOI18N
+        chkTNI.setOpaque(false);
         chkTNI.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkTNIActionPerformed(evt);
@@ -3162,6 +3181,7 @@ public class DlgPasien extends javax.swing.JDialog {
         chkPolri.setText("Anggota POLRI :");
         chkPolri.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         chkPolri.setName("chkPolri"); // NOI18N
+        chkPolri.setOpaque(false);
         chkPolri.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 chkPolriActionPerformed(evt);
@@ -3262,19 +3282,8 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.add(LabelJabatanPolri);
         LabelJabatanPolri.setBounds(433, 492, 133, 23);
 
-        BtnPropinsi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnPropinsi.setMnemonic('4');
-        BtnPropinsi.setToolTipText("ALt+4");
-        BtnPropinsi.setName("BtnPropinsi"); // NOI18N
-        BtnPropinsi.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnPropinsiActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnPropinsi);
-        BtnPropinsi.setBounds(845, 222, 28, 23);
-
-        Propinsi.setText("PROPINSI");
+        Propinsi.setEditable(false);
+        Propinsi.setText("PROPINSI ");
         Propinsi.setHighlighter(null);
         Propinsi.setName("Propinsi"); // NOI18N
         Propinsi.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -3287,15 +3296,20 @@ public class DlgPasien extends javax.swing.JDialog {
                 PropinsiMouseExited(evt);
             }
         });
+        Propinsi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PropinsiActionPerformed(evt);
+            }
+        });
         Propinsi.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 PropinsiKeyPressed(evt);
             }
         });
         FormInput.add(Propinsi);
-        Propinsi.setBounds(690, 222, 152, 23);
+        Propinsi.setBounds(500, 160, 180, 23);
 
-        PropinsiPj.setText("PROPINSI");
+        PropinsiPj.setText("PROPINSI ");
         PropinsiPj.setHighlighter(null);
         PropinsiPj.setName("PropinsiPj"); // NOI18N
         PropinsiPj.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
@@ -3314,19 +3328,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(PropinsiPj);
-        PropinsiPj.setBounds(690, 312, 152, 23);
-
-        btnPropinsiPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        btnPropinsiPj.setMnemonic('4');
-        btnPropinsiPj.setToolTipText("ALt+4");
-        btnPropinsiPj.setName("btnPropinsiPj"); // NOI18N
-        btnPropinsiPj.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPropinsiPjActionPerformed(evt);
-            }
-        });
-        FormInput.add(btnPropinsiPj);
-        btnPropinsiPj.setBounds(845, 312, 28, 23);
+        PropinsiPj.setBounds(500, 250, 180, 23);
 
         jLabel38.setText("Cacat Fisik :");
         jLabel38.setName("jLabel38"); // NOI18N
@@ -3395,8 +3397,13 @@ public class DlgPasien extends javax.swing.JDialog {
                 ChkAlamatPJItemStateChanged(evt);
             }
         });
+        ChkAlamatPJ.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkAlamatPJActionPerformed(evt);
+            }
+        });
         FormInput.add(ChkAlamatPJ);
-        ChkAlamatPJ.setBounds(845, 252, 28, 23);
+        ChkAlamatPJ.setBounds(470, 250, 28, 23);
 
         CmbKeluarga.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "AYAH", "IBU", "ISTRI", "SUAMI", "SAUDARA", "ANAK", "DIRI SENDIRI", "LAIN-LAIN" }));
         CmbKeluarga.setName("CmbKeluarga"); // NOI18N
@@ -3407,6 +3414,33 @@ public class DlgPasien extends javax.swing.JDialog {
         });
         FormInput.add(CmbKeluarga);
         CmbKeluarga.setBounds(102, 192, 290, 23);
+
+        jLabel44.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel44.setText("Tekan Enter kolom NIK untuk Cek Data Pasien");
+        jLabel44.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jLabel44.setFont(new java.awt.Font("Tahoma", 3, 8)); // NOI18N
+        jLabel44.setName("jLabel44"); // NOI18N
+        FormInput.add(jLabel44);
+        jLabel44.setBounds(50, 33, 210, 20);
+
+        jLabel45.setText("Alamat Pasien :");
+        jLabel45.setName("jLabel45"); // NOI18N
+        FormInput.add(jLabel45);
+        jLabel45.setBounds(402, 162, 90, 23);
+
+        jLabel46.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel46.setText("Pada Inputan Wilayah, Tekan Panah Atas untuk menampilkan");
+        jLabel46.setFont(new java.awt.Font("Tahoma", 3, 8)); // NOI18N
+        jLabel46.setName("jLabel46"); // NOI18N
+        FormInput.add(jLabel46);
+        jLabel46.setBounds(650, 130, 250, 23);
+
+        jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel47.setText("Data Propinsi, Kabupaten, Kecamatan dan Kelurahan");
+        jLabel47.setFont(new java.awt.Font("Tahoma", 3, 8)); // NOI18N
+        jLabel47.setName("jLabel47"); // NOI18N
+        FormInput.add(jLabel47);
+        jLabel47.setBounds(650, 140, 220, 23);
 
         Scroll1.setViewportView(FormInput);
 
@@ -4796,14 +4830,62 @@ private void TNoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoKe
 }//GEN-LAST:event_TNoKeyPressed
 
 private void TKtpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKtpKeyPressed
-        if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            if(Alamat.getText().equals("ALAMAT")){
-                Alamat.setText("");
+                               
+    if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+
+        String nik = TKtp.getText().trim();
+        boolean sudahAda = false;
+
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+
+        try {
+            ps = koneksi.prepareStatement(
+                "SELECT COUNT(*) FROM pasien WHERE no_ktp = ?"
+            );
+            ps.setString(1, nik); // parameter ke-1 = NIK
+
+            rs = ps.executeQuery();
+
+            if(rs.next()){
+                sudahAda = rs.getInt(1) > 0;
             }
-            Alamat.requestFocus();
-        }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            Pekerjaan.requestFocus();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error: "+e);
+        } finally {
+            try {
+                if(rs != null) rs.close();
+                if(ps != null) ps.close();
+            } catch (Exception e) {}
         }
+
+// Jika data sudah ada → tampilkan YES / NO
+        if(sudahAda){
+            int jawab = JOptionPane.showConfirmDialog(
+                null,
+                "Data pasien dengan NIK tersebut sudah ada!\nTetap lanjut input?",
+                "Konfirmasi",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            if(jawab == JOptionPane.NO_OPTION){
+                TKtp.requestFocus();
+                TKtp.selectAll();
+                return;
+            }
+        }
+
+        // Lanjut ke field berikutnya
+        if(Alamat.getText().equals("ALAMAT")){
+            Alamat.setText("");
+        }
+        TNm.requestFocus();
+
+    } else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
+        Pekerjaan.requestFocus();
+    }
+
 }//GEN-LAST:event_TKtpKeyPressed
 
 private void DTPDaftarKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DTPDaftarKeyPressed
@@ -6999,19 +7081,19 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             Sequel.mengedit("diagnosa_corona","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
-            Sequel.mengedit4("pasien_bayi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+            Sequel.mengedit("pasien_bayi","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
-            Sequel.mengedit4("pasien_corona","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+            Sequel.mengedit("pasien_corona","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
-            Sequel.mengedit4("pasien_mati","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+            Sequel.mengedit("pasien_mati","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
-            Sequel.mengedit4("pasien_polri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+            Sequel.mengedit("pasien_polri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
-            Sequel.mengedit4("pasien_tni","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+            Sequel.mengedit("pasien_tni","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
             Sequel.mengedit("pcare_peserta_kegiatan_kelompok","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
@@ -7026,7 +7108,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             Sequel.mengedit("penjualan","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
-            Sequel.mengedit4("personal_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
+            Sequel.mengedit("personal_pasien","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
             Sequel.mengedit("piutang","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
@@ -7069,9 +7151,6 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                 NoRmTujuan.getText(),TNo.getText()
             });
             Sequel.mengedit("tagihan_bpd_jateng","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
-                NoRmTujuan.getText(),TNo.getText()
-            });
-            Sequel.mengedit("tagihan_mandiri","no_rkm_medis=?","no_rkm_medis=?",2,new String[]{
                 NoRmTujuan.getText(),TNo.getText()
             });
             if(Sequel.meghapustf("pasien","no_rkm_medis",TNo.getText())==true){
@@ -8571,14 +8650,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             try {
                 rs=ps.executeQuery();
                 if(rs.next()){
-                    Kelurahan.setEditable(rs.getBoolean("kelurahan"));
-                    KelurahanPj.setEditable(rs.getBoolean("kelurahan"));
-                    Kecamatan.setEditable(rs.getBoolean("kecamatan"));
-                    KecamatanPj.setEditable(rs.getBoolean("kecamatan"));                    
-                    Kabupaten.setEditable(rs.getBoolean("kabupaten"));
-                    KabupatenPj.setEditable(rs.getBoolean("kabupaten"));                    
-                    Propinsi.setEditable(rs.getBoolean("propinsi"));
-                    PropinsiPj.setEditable(rs.getBoolean("propinsi"));
+                    Kelurahan.setEditable(false);
+                    KelurahanPj.setEditable(false);
+                    Kecamatan.setEditable(false);
+                    KecamatanPj.setEditable(false);                    
+                    Kabupaten.setEditable(false);
+                    KabupatenPj.setEditable(false);                    
+                    Propinsi.setEditable(false);
+                    PropinsiPj.setEditable(false);
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -8672,6 +8751,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         } 
     }//GEN-LAST:event_formWindowOpened
 
+    private void ChkAlamatPJActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAlamatPJActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ChkAlamatPJActionPerformed
+
+    private void PropinsiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PropinsiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PropinsiActionPerformed
+
     /**
      * @data args the command line arguments
      */
@@ -8716,7 +8803,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox Alamat;
     private widget.TextBox AlamatPj;
-    private widget.Menu Barcode;
+    private javax.swing.JMenu Barcode;
     private widget.Button BtnAll;
     private widget.Button BtnBahasa;
     private widget.Button BtnBatal;
@@ -8780,7 +8867,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.TextBox Kabupaten;
     private widget.TextBox Kabupaten2;
     private widget.TextBox KabupatenPj;
-    private widget.Menu KartuPasien;
+    private javax.swing.JMenu KartuPasien;
     private widget.TextBox Kd2;
     private widget.TextBox KdKab;
     private widget.TextBox KdKec;
@@ -8803,56 +8890,56 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.Label LabelSatuanPolri;
     private widget.Label LabelSatuanTNI;
     private widget.editorpane LoadHTML;
-    private widget.Menu MenuBPJS;
-    private widget.Menu MenuIdentitas;
-    private widget.MenuItem MnBarcodeRM;
-    private widget.MenuItem MnBarcodeRM1;
-    private widget.MenuItem MnBarcodeRM2;
-    private widget.MenuItem MnBarcodeRM3;
-    private widget.MenuItem MnBarcodeRM4;
-    private widget.MenuItem MnBarcodeRM5;
-    private widget.MenuItem MnBarcodeRM6;
-    private widget.MenuItem MnBarcodeRM7;
-    private widget.MenuItem MnBarcodeRM8;
-    private widget.MenuItem MnBarcodeRM9;
-    private widget.MenuItem MnCekKepesertaan;
-    private widget.MenuItem MnCekKepesertaan1;
-    private widget.MenuItem MnCekNIK;
-    private widget.MenuItem MnCekNIK1;
-    private widget.MenuItem MnCopyResep;
-    private widget.MenuItem MnCover;
-    private widget.MenuItem MnCover1;
-    private widget.MenuItem MnFormulirPendaftaran;
-    private widget.MenuItem MnIdentitas;
-    private widget.MenuItem MnIdentitas2;
-    private widget.MenuItem MnIdentitas3;
-    private widget.MenuItem MnIdentitas4;
-    private widget.MenuItem MnKartu1;
-    private widget.MenuItem MnKartu2;
-    private widget.MenuItem MnKartu3;
-    private widget.MenuItem MnKartu4;
-    private widget.MenuItem MnKartu5;
-    private widget.MenuItem MnKartu6;
-    private widget.MenuItem MnKartuStatus;
-    private widget.MenuItem MnLaporanAnestesia;
-    private widget.MenuItem MnLaporanIGD;
-    private widget.MenuItem MnLaporanRM;
-    private widget.MenuItem MnLaporanRM1;
-    private widget.MenuItem MnLaporanRM2;
-    private widget.MenuItem MnLaporanRM3;
-    private widget.MenuItem MnLembarAnamNesa;
-    private widget.MenuItem MnLembarCatatanKeperawatan;
-    private widget.MenuItem MnLembarCatatanPerkembangan;
-    private widget.MenuItem MnLembarGrafik;
-    private widget.MenuItem MnLembarKeluarMasuk;
-    private widget.MenuItem MnLembarKeluarMasuk2;
-    private widget.MenuItem MnPengantarHemodalisa;
-    private widget.MenuItem MnSCreening;
-    private widget.MenuItem MnViaBPJSNik;
-    private widget.MenuItem MnViaBPJSNoKartu;
-    private widget.MenuItem MnViaDukcapilNikAceh;
-    private widget.MenuItem MnViaDukcapilNikDKI;
-    private widget.MenuItem MnViaSatuSehatNik;
+    private javax.swing.JMenu MenuBPJS;
+    private javax.swing.JMenu MenuIdentitas;
+    private javax.swing.JMenuItem MnBarcodeRM;
+    private javax.swing.JMenuItem MnBarcodeRM1;
+    private javax.swing.JMenuItem MnBarcodeRM2;
+    private javax.swing.JMenuItem MnBarcodeRM3;
+    private javax.swing.JMenuItem MnBarcodeRM4;
+    private javax.swing.JMenuItem MnBarcodeRM5;
+    private javax.swing.JMenuItem MnBarcodeRM6;
+    private javax.swing.JMenuItem MnBarcodeRM7;
+    private javax.swing.JMenuItem MnBarcodeRM8;
+    private javax.swing.JMenuItem MnBarcodeRM9;
+    private javax.swing.JMenuItem MnCekKepesertaan;
+    private javax.swing.JMenuItem MnCekKepesertaan1;
+    private javax.swing.JMenuItem MnCekNIK;
+    private javax.swing.JMenuItem MnCekNIK1;
+    private javax.swing.JMenuItem MnCopyResep;
+    private javax.swing.JMenuItem MnCover;
+    private javax.swing.JMenuItem MnCover1;
+    private javax.swing.JMenuItem MnFormulirPendaftaran;
+    private javax.swing.JMenuItem MnIdentitas;
+    private javax.swing.JMenuItem MnIdentitas2;
+    private javax.swing.JMenuItem MnIdentitas3;
+    private javax.swing.JMenuItem MnIdentitas4;
+    private javax.swing.JMenuItem MnKartu1;
+    private javax.swing.JMenuItem MnKartu2;
+    private javax.swing.JMenuItem MnKartu3;
+    private javax.swing.JMenuItem MnKartu4;
+    private javax.swing.JMenuItem MnKartu5;
+    private javax.swing.JMenuItem MnKartu6;
+    private javax.swing.JMenuItem MnKartuStatus;
+    private javax.swing.JMenuItem MnLaporanAnestesia;
+    private javax.swing.JMenuItem MnLaporanIGD;
+    private javax.swing.JMenuItem MnLaporanRM;
+    private javax.swing.JMenuItem MnLaporanRM1;
+    private javax.swing.JMenuItem MnLaporanRM2;
+    private javax.swing.JMenuItem MnLaporanRM3;
+    private javax.swing.JMenuItem MnLembarAnamNesa;
+    private javax.swing.JMenuItem MnLembarCatatanKeperawatan;
+    private javax.swing.JMenuItem MnLembarCatatanPerkembangan;
+    private javax.swing.JMenuItem MnLembarGrafik;
+    private javax.swing.JMenuItem MnLembarKeluarMasuk;
+    private javax.swing.JMenuItem MnLembarKeluarMasuk2;
+    private javax.swing.JMenuItem MnPengantarHemodalisa;
+    private javax.swing.JMenuItem MnSCreening;
+    private javax.swing.JMenuItem MnViaBPJSNik;
+    private javax.swing.JMenuItem MnViaBPJSNoKartu;
+    private javax.swing.JMenuItem MnViaDukcapilNikAceh;
+    private javax.swing.JMenuItem MnViaDukcapilNikDKI;
+    private javax.swing.JMenuItem MnViaSatuSehatNik;
     private widget.TextBox NIP;
     private widget.TextBox NamaPasienDipilih;
     private widget.TextBox NmIbu;
@@ -8883,7 +8970,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.TextBox TUmurBl;
     private widget.TextBox TUmurHr;
     private widget.TextBox TUmurTh;
-    private widget.TabPane TabRawat;
+    private javax.swing.JTabbedPane TabRawat;
     private javax.swing.JDialog WindowGabungRM;
     private widget.Button btnAmbilPhoto;
     private widget.Button btnPropinsiPj;
@@ -8910,7 +8997,6 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.Label jLabel17;
     private widget.Label jLabel18;
     private widget.Label jLabel19;
-    private widget.Label jLabel20;
     private widget.Label jLabel21;
     private widget.Label jLabel22;
     private widget.Label jLabel23;
@@ -8935,12 +9021,16 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.Label jLabel40;
     private widget.Label jLabel41;
     private widget.Label jLabel42;
+    private widget.Label jLabel44;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
+    private widget.Label jLabel47;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
     private widget.Label jLabel9;
-    private widget.Menu jMenu1;
-    private widget.Menu jMenu2;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPopupMenu jPopupMenu1;
     private javax.swing.JPopupMenu jPopupMenu2;
@@ -8975,18 +9065,18 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.PanelBiasa panelBiasa2;
     private widget.panelisi panelGlass8;
     private widget.panelisi panelGlass9;
-    private widget.MenuItem ppCatatanPasien;
-    private widget.MenuItem ppGabungRM;
-    private widget.MenuItem ppGrafikDemografi;
-    private widget.MenuItem ppGrafikPerAgama;
-    private widget.MenuItem ppGrafikPerPekerjaan;
-    private widget.MenuItem ppGrafikjkbayi;
-    private widget.MenuItem ppKelahiranBayi;
-    private widget.MenuItem ppPasienCorona;
-    private widget.MenuItem ppRegistrasi;
-    private widget.MenuItem ppRegistrasi1;
-    private widget.MenuItem ppRegistrasi2;
-    private widget.MenuItem ppRiwayat;
+    private javax.swing.JMenuItem ppCatatanPasien;
+    private javax.swing.JMenuItem ppGabungRM;
+    private javax.swing.JMenuItem ppGrafikDemografi;
+    private javax.swing.JMenuItem ppGrafikPerAgama;
+    private javax.swing.JMenuItem ppGrafikPerPekerjaan;
+    private javax.swing.JMenuItem ppGrafikjkbayi;
+    private javax.swing.JMenuItem ppKelahiranBayi;
+    private javax.swing.JMenuItem ppPasienCorona;
+    private javax.swing.JMenuItem ppRegistrasi;
+    private javax.swing.JMenuItem ppRegistrasi1;
+    private javax.swing.JMenuItem ppRegistrasi2;
+    private javax.swing.JMenuItem ppRiwayat;
     private widget.Table tbPasien;
     private widget.Table tbPasien2;
     private widget.Table tbPasien3;

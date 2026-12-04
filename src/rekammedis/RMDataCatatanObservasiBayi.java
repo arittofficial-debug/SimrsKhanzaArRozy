@@ -173,7 +173,7 @@ public final class RMDataCatatanObservasiBayi extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCatatanObservasiIBayi = new widget.MenuItem();
+        MnCatatanObservasiIBayi = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         Umur = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
@@ -1396,7 +1396,7 @@ public final class RMDataCatatanObservasiBayi extends javax.swing.JDialog {
     private widget.TextBox KdPetugas;
     private widget.Label LCount;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnCatatanObservasiIBayi;
+    private javax.swing.JMenuItem MnCatatanObservasiIBayi;
     private widget.TextBox NCH;
     private widget.TextBox NmPetugas;
     private widget.TextBox OGTResidu;

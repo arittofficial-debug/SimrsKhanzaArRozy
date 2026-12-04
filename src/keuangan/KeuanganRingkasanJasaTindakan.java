@@ -116,7 +116,7 @@ public class KeuanganRingkasanJasaTindakan extends javax.swing.JDialog {
         CmbDetik2 = new widget.ComboBox();
         cmbStatus = new widget.ComboBox();
         jLabel12 = new widget.Label();
-        TabRawat = new widget.TabPane();
+        TabRawat = new javax.swing.JTabbedPane();
         scrollPane2 = new widget.ScrollPane();
         LoadHTML = new widget.editorpane();
         scrollPane3 = new widget.ScrollPane();
@@ -790,7 +790,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.TextBox NmCaraBayar;
     private widget.TextBox NmDokter;
     private javax.swing.JPanel PanelInput;
-    private widget.TabPane TabRawat;
+    private javax.swing.JTabbedPane TabRawat;
     private widget.Tanggal Tgl1;
     private widget.Tanggal Tgl2;
     private widget.Button btnDokter;

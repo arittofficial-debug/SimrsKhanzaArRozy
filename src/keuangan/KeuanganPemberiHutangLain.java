@@ -112,7 +112,7 @@ public final class KeuanganPemberiHutangLain extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        MnRestore = new widget.MenuItem();
+        MnRestore = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbKamar = new widget.Table();
@@ -181,7 +181,7 @@ public final class KeuanganPemberiHutangLain extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
+        tbKamar.setAutoCreateRowSorter(true);
         tbKamar.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbKamar.setComponentPopupMenu(Popup);
         tbKamar.setName("tbKamar"); // NOI18N
@@ -893,7 +893,7 @@ private void NmPemberiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private widget.TextBox KdPemberi;
     private widget.TextBox KodeRekening;
     private widget.Label LCount;
-    private widget.MenuItem MnRestore;
+    private javax.swing.JMenuItem MnRestore;
     private widget.TextBox NamaRekening;
     private widget.TextBox NmPemberi;
     private widget.TextBox NoTelp;

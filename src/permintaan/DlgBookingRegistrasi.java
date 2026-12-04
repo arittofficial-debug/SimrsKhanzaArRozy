@@ -1,5 +1,9 @@
 package permintaan;
 
+import javax.swing.JEditorPane;
+import javax.swing.JScrollPane;
+import javax.swing.JOptionPane;
+import java.awt.Dimension;
 import fungsi.WarnaTable;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
@@ -277,9 +281,9 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
 
         buttonGroup1 = new javax.swing.ButtonGroup();
         Popup = new javax.swing.JPopupMenu();
-        ppBersihkan = new widget.MenuItem();
-        ppSemua = new widget.MenuItem();
-        ppCSVWARocket = new widget.MenuItem();
+        ppBersihkan = new javax.swing.JMenuItem();
+        ppSemua = new javax.swing.JMenuItem();
+        ppCSVWARocket = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -402,7 +406,7 @@ public class DlgBookingRegistrasi extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbObat.setAutoCreateRowSorter(false);
+        tbObat.setAutoCreateRowSorter(true);
         tbObat.setComponentPopupMenu(Popup);
         tbObat.setName("tbObat"); // NOI18N
         tbObat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1611,6 +1615,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }
     }//GEN-LAST:event_ppCSVWARocketActionPerformed
 
+   
     /**
     * @param args the command line arguments
     */
@@ -1683,9 +1688,9 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.panelisi panelCari;
     private widget.panelisi panelGlass10;
     private widget.panelisi panelGlass8;
-    private widget.MenuItem ppBersihkan;
-    private widget.MenuItem ppCSVWARocket;
-    private widget.MenuItem ppSemua;
+    private javax.swing.JMenuItem ppBersihkan;
+    private javax.swing.JMenuItem ppCSVWARocket;
+    private javax.swing.JMenuItem ppSemua;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 

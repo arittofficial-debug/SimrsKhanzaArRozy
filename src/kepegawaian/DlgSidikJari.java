@@ -124,7 +124,7 @@ public final class DlgSidikJari extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbBangsal.setAutoCreateRowSorter(false);
+        tbBangsal.setAutoCreateRowSorter(true);
         tbBangsal.setName("tbBangsal"); // NOI18N
         Scroll.setViewportView(tbBangsal);
 
@@ -411,7 +411,7 @@ public final class DlgSidikJari extends javax.swing.JDialog {
     private widget.Table tbBangsal;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil() {
+    public void tampil() {
         Valid.tabelKosong(tabMode);
         try{  
             ps=koneksi.prepareStatement(

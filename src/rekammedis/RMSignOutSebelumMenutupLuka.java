@@ -179,7 +179,7 @@ public final class RMSignOutSebelumMenutupLuka extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnSignOutSebelumMenutupLuka = new widget.MenuItem();
+        MnSignOutSebelumMenutupLuka = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -1607,7 +1607,7 @@ public final class RMSignOutSebelumMenutupLuka extends javax.swing.JDialog {
     private widget.TextBox KodeDokterBedah;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
-    private widget.MenuItem MnSignOutSebelumMenutupLuka;
+    private javax.swing.JMenuItem MnSignOutSebelumMenutupLuka;
     private widget.TextBox NamaDokterAnestesi;
     private widget.TextBox NamaDokterBedah;
     private widget.TextBox NmPetugasOK;

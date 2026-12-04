@@ -53,24 +53,12 @@
                     if ((isset($nama))&&(isset($jm))) {
                         switch($action) {
                             case "TAMBAH":
-                                try {
-                                    Tambah(" master_tindakan ","'0','$nama','$jm','$jns' "," Master Tindakan ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakanRj&action=TAMBAH&nama='$nama'>";
-                                } catch(mysqli_sql_exception $e) {
-                                    if($e->getCode()==1062){
-                                        echo "<b style='color:red'>Data tindakan sudah ada..!!!</b>";
-                                    }else{
-                                        echo "<b style='color:red'>Gagal menyimpan</b>";
-                                    }
-                                }
+                                Tambah(" master_tindakan ","'0','$nama','$jm','$jns'", " Master Tindakan " );
+                                echo"<meta http-equiv='refresh' content='1;URL=?act=DetailTindakanRj&action=TAMBAH&nama='$nama'>";
                                 break;
-                            case "UBAH":
-                                try {
-                                    Ubah(" master_tindakan ","nama='$nama',jm='$jm',jns='$jns' WHERE id='$id'  "," Master Tindakan ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakanRj&action=TAMBAH&nama='$nama'></head><body></body></html>";
-                                } catch(mysqli_sql_exception $e) {
-                                    echo "<b style='color:red'>Gagal mengubah</b>";
-                                }
+			    case "UBAH":
+                                Ubah(" master_tindakan ","nama='$nama',jm='$jm',jns='$jns' WHERE id='$id'  ", " Master Tindakan  ");
+                                echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailTindakanRj&action=TAMBAH&nama='$nama'></head><body></body></html>";
                                 break;
                         }
                     }else {
@@ -121,11 +109,7 @@
         </form>
         <?php
             if ($action=="HAPUS") {
-                try {
-                    Hapus(" master_tindakan "," id ='".validTeks($_GET['id'])."' ","?act=DetailTindakanRj&action=TAMBAH&nama=$nama");
-                } catch(mysqli_sql_exception $e) {
-                    echo "<b style='color:red'>Gagal menghapus</b>";
-                }
+                Hapus(" master_tindakan "," id ='".validTeks($_GET['id'])."' ","?act=DetailTindakanRj&action=TAMBAH&nama=$nama");
             }
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>
                     <tr class='head'>

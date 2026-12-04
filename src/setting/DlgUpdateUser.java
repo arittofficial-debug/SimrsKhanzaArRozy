@@ -291,10 +291,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
 
         TKd = new widget.TextBox();
         Popup = new javax.swing.JPopupMenu();
-        ppBersihkan = new widget.MenuItem();
-        ppSemua = new widget.MenuItem();
-        ppBersihkan1 = new widget.MenuItem();
-        ppSemua1 = new widget.MenuItem();
+        ppBersihkan = new javax.swing.JMenuItem();
+        ppSemua = new javax.swing.JMenuItem();
+        ppBersihkan1 = new javax.swing.JMenuItem();
+        ppSemua1 = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbUser = new widget.Table();
@@ -721,10 +721,10 @@ public class DlgUpdateUser extends javax.swing.JDialog {
     private widget.Label jLabel9;
     private widget.panelisi panelGlass5;
     private widget.panelisi panelGlass8;
-    private widget.MenuItem ppBersihkan;
-    private widget.MenuItem ppBersihkan1;
-    private widget.MenuItem ppSemua;
-    private widget.MenuItem ppSemua1;
+    private javax.swing.JMenuItem ppBersihkan;
+    private javax.swing.JMenuItem ppBersihkan1;
+    private javax.swing.JMenuItem ppSemua;
+    private javax.swing.JMenuItem ppSemua1;
     private widget.Table tbUser;
     // End of variables declaration//GEN-END:variables
 
@@ -3427,8 +3427,8 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         
         if("[K]Ringkasan Hutang Vendor Aset/Inventaris".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[K]Ringkasan Hutang Vendor Aset/Inventaris",ringkasan_hutang_vendor_inventaris});
-        }
-        
+    }
+    
         if("[K]Ringkasan Beban Hutang Lain".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[K]Ringkasan Beban Hutang Lain",ringkasan_beban_hutang_lain});
         }
@@ -4126,7 +4126,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         if("[L]Kirim Allergy Intolerance Satu Sehat".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[L]Kirim Allergy Intolerance Satu Sehat",satu_sehat_kirim_allergy_intolerance});
         }
-        
+
         if("[L]Kirim FHIR Smart Klaim BPJS".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[L]Kirim FHIR Smart Klaim BPJS",bridging_smart_klaim_bpjs});
         }
@@ -5154,7 +5154,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         if("[M]Jawaban Konsultasi Perawat".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[M]Jawaban Konsultasi Perawat",jawaban_konsultasi_perawat});
         }
-        
+                
         if("[M]Catatan Observasi Ruang Operasi".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[M]Catatan Observasi Ruang Operasi",catatan_observasi_ruang_ok});
         }
@@ -6217,7 +6217,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
         
         if("[U]Set Resep Per Cara Bayar".toLowerCase().contains(TCari.getText().toLowerCase())){
             tabMode.addRow(new Object[]{false,"[U]Set Resep Per Cara Bayar",set_resep_per_cara_bayar});
-        }
+    }
     }
     
     public void isUser(String User,String Nama, String Password){
@@ -8312,11 +8312,11 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             
             if("[K]Ringkasan Hutang Vendor Aset/Inventaris".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","ringkasan_hutang_vendor_inventaris='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
+        }
             
             if("[K]Ringkasan Beban Hutang Lain".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","ringkasan_beban_hutang_lain='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
+    }
         }
     }
     
@@ -9013,7 +9013,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             if("[L]Kirim Allergy Intolerance Satu Sehat".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","satu_sehat_kirim_allergy_intolerance='"+tbUser.getValueAt(i,2).toString()+"'");
             }
-            
+                    
             if("[L]Kirim FHIR Smart Klaim BPJS".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","bridging_smart_klaim_bpjs='"+tbUser.getValueAt(i,2).toString()+"'");
             }
@@ -10725,7 +10725,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             if("[P]Serah Terima Anggota Tubuh/Barang".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","serah_terima_anggota_tubuh_barang='"+tbUser.getValueAt(i,2).toString()+"'");
             }
-            
+
             if("[P]Persetujuan Bimbingan Rohani & Mental".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","permintaan_binrohtal='"+tbUser.getValueAt(i,2).toString()+"'");
             }
@@ -11108,7 +11108,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
             
             if("[U]Set Resep Per Cara Bayar".equals(tbUser.getValueAt(i,1).toString())){
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","set_resep_per_cara_bayar='"+tbUser.getValueAt(i,2).toString()+"'");
-            }
+        }
         }
         JOptionPane.showMessageDialog(null,"Proses update hak akses selesai..!!");
     }

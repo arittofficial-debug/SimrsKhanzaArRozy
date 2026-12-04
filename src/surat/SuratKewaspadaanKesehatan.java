@@ -116,7 +116,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCetakSuratKewaspadaanKesehatan = new widget.MenuItem();
+        MnCetakSuratKewaspadaanKesehatan = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -888,7 +888,7 @@ public final class SuratKewaspadaanKesehatan extends javax.swing.JDialog {
     private widget.TextBox Keluhan;
     private widget.TextBox Keperluan;
     private widget.Label LCount;
-    private widget.MenuItem MnCetakSuratKewaspadaanKesehatan;
+    private javax.swing.JMenuItem MnCetakSuratKewaspadaanKesehatan;
     private widget.TextBox NoSurat;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;

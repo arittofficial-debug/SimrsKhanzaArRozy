@@ -396,7 +396,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }else if(i==16){
                 column.setPreferredWidth(50);
             }else if(i==17){
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(150);
             }else if(i==18){
                 column.setPreferredWidth(70);
             }else if(i==19){
@@ -407,6 +407,19 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         }
         tbPetugas.setDefaultRenderer(Object.class, new WarnaTable());
+        
+        
+        // Badge SEP pada kolom Jenis Bayar
+tbPetugas.getColumnModel()
+    .getColumn(17)
+    .setCellRenderer(
+        new RendererJenisBayar(
+            koneksi,
+            new WarnaTable(),
+                2,
+    "2"
+        )
+    );
 
         TNoReg.setDocument(new batasInput((byte)8).getKata(TNoReg));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));

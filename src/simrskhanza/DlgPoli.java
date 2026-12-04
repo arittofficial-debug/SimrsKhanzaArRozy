@@ -119,11 +119,11 @@ public final class DlgPoli extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        ppOrder = new widget.Menu();
-        ppOrderKode = new widget.MenuItem();
-        ppOrderNama = new widget.MenuItem();
-        ppOrderKtg = new widget.MenuItem();
-        MnRestore = new widget.MenuItem();
+        ppOrder = new javax.swing.JMenu();
+        ppOrderKode = new javax.swing.JMenuItem();
+        ppOrderNama = new javax.swing.JMenuItem();
+        ppOrderKtg = new javax.swing.JMenuItem();
+        MnRestore = new javax.swing.JMenuItem();
         Kd2 = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -252,7 +252,7 @@ public final class DlgPoli extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
+        tbKamar.setAutoCreateRowSorter(true);
         tbKamar.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbKamar.setComponentPopupMenu(Popup);
         tbKamar.setName("tbKamar"); // NOI18N
@@ -808,7 +808,7 @@ private void NmKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmKeyP
     private widget.TextBox Kd;
     private widget.TextBox Kd2;
     private widget.Label LCount;
-    private widget.MenuItem MnRestore;
+    private javax.swing.JMenuItem MnRestore;
     private widget.TextBox Nm;
     private javax.swing.JPopupMenu Popup;
     private widget.ScrollPane Scroll;
@@ -824,25 +824,29 @@ private void NmKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NmKeyP
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi3;
     private widget.panelisi panelisi4;
-    private widget.Menu ppOrder;
-    private widget.MenuItem ppOrderKode;
-    private widget.MenuItem ppOrderKtg;
-    private widget.MenuItem ppOrderNama;
+    private javax.swing.JMenu ppOrder;
+    private javax.swing.JMenuItem ppOrderKode;
+    private javax.swing.JMenuItem ppOrderKtg;
+    private javax.swing.JMenuItem ppOrderNama;
     private widget.Table tbKamar;
     // End of variables declaration//GEN-END:variables
 
     private void tampil(String order) {
+        String sql="";
+        if(TCari.getText().equals("")){
+            sql="select poliklinik.kd_poli,poliklinik.nm_poli,poliklinik.registrasi,poliklinik.registrasilama "+
+                "from poliklinik where poliklinik.status='1' "+order;
+        }else if(!TCari.getText().equals("")){
+            sql="select poliklinik.kd_poli,poliklinik.nm_poli,poliklinik.registrasi,poliklinik.registrasilama "+
+                "from poliklinik where poliklinik.status='1' and poliklinik.kd_poli like '%"+TCari.getText().trim()+"%' or "+
+                "poliklinik.status='1' and poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' "+order;
+        } 
+        prosesCari(sql);
+    }
+
+    private void prosesCari(String sql) {
         Valid.tabelKosong(tabMode);
         try {
-            String sql="";
-            if(TCari.getText().equals("")){
-                sql="select poliklinik.kd_poli,poliklinik.nm_poli,poliklinik.registrasi,poliklinik.registrasilama "+
-                    "from poliklinik where poliklinik.status='1' "+order;
-            }else if(!TCari.getText().equals("")){
-                sql="select poliklinik.kd_poli,poliklinik.nm_poli,poliklinik.registrasi,poliklinik.registrasilama "+
-                    "from poliklinik where poliklinik.status='1' and poliklinik.kd_poli like '%"+TCari.getText().trim()+"%' or "+
-                    "poliklinik.status='1' and poliklinik.nm_poli like '%"+TCari.getText().trim()+"%' "+order;
-            } 
             stat=koneksi.prepareStatement(sql);
             try{
                 rs=stat.executeQuery();

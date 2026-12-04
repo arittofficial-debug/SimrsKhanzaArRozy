@@ -162,7 +162,7 @@ public class DlgPilihPoli extends javax.swing.JDialog {
 
         jScrollPane1.setDebugGraphicsOptions(javax.swing.DebugGraphics.NONE_OPTION);
 
-        tbAdmin.setAutoCreateRowSorter(false);
+        tbAdmin.setAutoCreateRowSorter(true);
         tbAdmin.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {},

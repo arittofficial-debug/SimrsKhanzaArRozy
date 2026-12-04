@@ -150,7 +150,7 @@ public final class DlgPenanggungJawab extends javax.swing.JDialog {
 
         Kd2 = new widget.TextBox();
         Popup = new javax.swing.JPopupMenu();
-        MnRestore = new widget.MenuItem();
+        MnRestore = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbKamar = new widget.Table();
@@ -236,7 +236,7 @@ public final class DlgPenanggungJawab extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbKamar.setAutoCreateRowSorter(false);
+        tbKamar.setAutoCreateRowSorter(true);
         tbKamar.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbKamar.setComponentPopupMenu(Popup);
         tbKamar.setName("tbKamar"); // NOI18N
@@ -969,7 +969,7 @@ private void NmAsuransiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     private widget.TextBox KdAsuransi;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
-    private widget.MenuItem MnRestore;
+    private javax.swing.JMenuItem MnRestore;
     private widget.TextBox NmAsuransi;
     private widget.TextBox NoTelp;
     private widget.PanelBiasa PanelAccor;

@@ -42,24 +42,12 @@
                     if ((isset($stts))&&(isset($biaya))) {
                         switch($action) {
                             case "TAMBAH":
-                                try {
-                                    Tambah(" jamsostek "," '$stts','$biaya' "," Status Keanggotaan Jamsostek ");
-                                    echo"<meta http-equiv='refresh' content='1;URL=?act=DetailJamsostek&action=TAMBAH&stts='$stts'>";
-                                } catch(mysqli_sql_exception $e) {
-                                    if($e->getCode()==1062){
-                                        echo "<b style='color:red'>Status keanggotaan sudah ada..!!!</b>";
-                                    }else{
-                                        echo "<b style='color:red'>Gagal menyimpan</b>";
-                                    }
-                                }
+                                Tambah(" jamsostek "," '$stts','$biaya'", " Status Keanggotaan Jamsostek " );
+                                echo"<meta http-equiv='refresh' content='1;URL=?act=DetailJamsostek&action=TAMBAH&stts='$stts'>";
                                 break;
 			    case "UBAH":
-                                try {
-                                    Ubah(" jamsostek ","biaya='$biaya' WHERE stts='$stts'  "," Status Keanggotaan Jamsostek ");
-                                    echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailJamsostek&action=TAMBAH&stts='$stts'></head><body></body></html>";
-                                } catch(mysqli_sql_exception $e) {
-                                    echo "<b style='color:red'>Gagal mengubah</b>";
-                                }
+                                Ubah(" jamsostek ","biaya='$biaya' WHERE stts='$stts'  ", " Status Keanggotaan Jamsostek   ");
+                                echo"<html><head><title></title><meta http-equiv='refresh' content='2;URL=?act=DetailJamsostek&action=TAMBAH&stts='$stts'></head><body></body></html>";
                                 break;
                         }
                     }else{
@@ -83,7 +71,7 @@
                       echo "<tr class='isi'>
                                 <td>
                                     <center>
-			    <a href=?act=DetailJamsostek&action=UBAH&stts=".str_replace(" ","_",$baris[0])."&biaya=".$baris[1].">[edit]</a>";?>
+				    <a href=?act=DetailJamsostek&action=UBAH&stts=".str_replace(" ","_",$baris[0])."&biaya=".$baris[1].">[edit]</a>";?>
                                     <a href="?act=DetailJamsostek&action=HAPUS&stts=<?php print $baris[0] ?>" >[hapus]</a>
                             <?php
                             echo "</center>
@@ -108,11 +96,7 @@
         </form>
         <?php
             if ($action=="HAPUS") {
-                try {
-                    Hapus(" jamsostek "," stts ='".$stts."' ","?act=DetailJamsostek&action=TAMBAH&stts=$stts");
-                } catch(mysqli_sql_exception $e) {
-                    echo "<b style='color:red'>Gagal menghapus</b>";
-                }
+                Hapus(" jamsostek "," stts ='".$stts."' ","?act=DetailJamsostek&action=TAMBAH&stts=$stts");
             }
 
             if($jumlah!=0) {

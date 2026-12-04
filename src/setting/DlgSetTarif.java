@@ -54,13 +54,13 @@ public class DlgSetTarif extends javax.swing.JDialog {
         this.setLocation(10,10);
         setSize(457,249);
 
-        tabMode=new DefaultTableModel(null,new Object[]{
-                "Per Poli Ralan","Per Jenis Bayar Ralan","Per Ruang Ranap",
-                "Per Jenis Bayar Ranap","Per Jenis Bayar Laborat",
-                "Per Jenis Bayar Radiologi","Per Jenis Bayar Operasi",
-                "Per Kelas Ranap","Per Kelas Laborat","Per Kelas Radiologi",
-                "Per Kelas Operasi","Per Jenis Bayar Resep"
-            }){
+        Object[] row={"Per Poli Ralan","Per Jenis Bayar Ralan","Per Ruang Ranap",
+                      "Per Jenis Bayar Ranap","Per Jenis Bayar Laborat",
+                      "Per Jenis Bayar Radiologi","Per Jenis Bayar Operasi",
+                      "Per Kelas Ranap","Per Kelas Laborat",
+                      "Per Kelas Radiologi","Per Kelas Operasi"
+        };
+        tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
 
@@ -68,7 +68,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         tbAdmin.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAdmin.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < 11; i++) {
             TableColumn column = tbAdmin.getColumnModel().getColumn(i);
             column.setPreferredWidth(130);
         }
@@ -112,8 +112,6 @@ public class DlgSetTarif extends javax.swing.JDialog {
         label44 = new widget.Label();
         YesNo11 = new widget.ComboBox();
         label45 = new widget.Label();
-        label46 = new widget.Label();
-        YesNo12 = new widget.ComboBox();
         panelisi1 = new widget.panelisi();
         BtnSimpan = new widget.Button();
         BtnBatal = new widget.Button();
@@ -130,7 +128,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Setup Penggunaan Tarif Ranap, Ralan & Operasi ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Setup Penggunaan Tarif Ranap, Ralan & Operasi ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50,50,50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
 
@@ -344,23 +342,6 @@ public class DlgSetTarif extends javax.swing.JDialog {
         panelisi2.add(label45);
         label45.setBounds(325, 40, 215, 23);
 
-        label46.setText("Aktifkan Per Cara Bayar di Resep Dokter : ");
-        label46.setName("label46"); // NOI18N
-        label46.setPreferredSize(new java.awt.Dimension(82, 23));
-        panelisi2.add(label46);
-        label46.setBounds(325, 160, 215, 23);
-
-        YesNo12.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Yes", "No" }));
-        YesNo12.setName("YesNo12"); // NOI18N
-        YesNo12.setPreferredSize(new java.awt.Dimension(50, 23));
-        YesNo12.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                YesNo12KeyPressed(evt);
-            }
-        });
-        panelisi2.add(YesNo12);
-        YesNo12.setBounds(540, 160, 100, 23);
-
         internalFrame1.add(panelisi2, java.awt.BorderLayout.PAGE_START);
 
         panelisi1.setName("panelisi1"); // NOI18N
@@ -466,11 +447,11 @@ public class DlgSetTarif extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(tabMode.getRowCount()==0){
-            Sequel.menyimpan("set_tarif","?,?,?,?,?,?,?,?,?,?,?,?","Set Tarif",12,new String[]{
+            Sequel.menyimpan("set_tarif","?,?,?,?,?,?,?,?,?,?,?","Set Tarif",11,new String[]{
                 YesNo1.getSelectedItem().toString(),YesNo2.getSelectedItem().toString(),YesNo3.getSelectedItem().toString(),
                 YesNo4.getSelectedItem().toString(),YesNo5.getSelectedItem().toString(),YesNo6.getSelectedItem().toString(),
                 YesNo7.getSelectedItem().toString(),YesNo8.getSelectedItem().toString(),YesNo9.getSelectedItem().toString(),
-                YesNo10.getSelectedItem().toString(),YesNo11.getSelectedItem().toString(),YesNo12.getSelectedItem().toString()
+                YesNo10.getSelectedItem().toString(),YesNo11.getSelectedItem().toString()
             });
             runBackground(() ->tampil());
             emptTeks();
@@ -484,7 +465,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
             BtnSimpanActionPerformed(null);
         }else{
-            Valid.pindah(evt,YesNo12,BtnBatal);
+            Valid.pindah(evt,YesNo7,BtnBatal);
         }
 }//GEN-LAST:event_BtnSimpanKeyPressed
 
@@ -514,11 +495,11 @@ public class DlgSetTarif extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         Sequel.queryu("delete from set_tarif");
-        Sequel.menyimpan("set_tarif","?,?,?,?,?,?,?,?,?,?,?,?","Set Tarif",12,new String[]{
+        Sequel.menyimpan("set_tarif","?,?,?,?,?,?,?,?,?,?,?","Set Tarif",11,new String[]{
                 YesNo1.getSelectedItem().toString(),YesNo2.getSelectedItem().toString(),YesNo3.getSelectedItem().toString(),
                 YesNo4.getSelectedItem().toString(),YesNo5.getSelectedItem().toString(),YesNo6.getSelectedItem().toString(),
                 YesNo7.getSelectedItem().toString(),YesNo8.getSelectedItem().toString(),YesNo9.getSelectedItem().toString(),
-                YesNo10.getSelectedItem().toString(),YesNo11.getSelectedItem().toString(),YesNo12.getSelectedItem().toString()
+                YesNo10.getSelectedItem().toString(),YesNo11.getSelectedItem().toString()
         });
         runBackground(() ->tampil());
         emptTeks();
@@ -596,28 +577,24 @@ public class DlgSetTarif extends javax.swing.JDialog {
     }//GEN-LAST:event_YesNo6KeyPressed
 
     private void YesNo7KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_YesNo7KeyPressed
-        Valid.pindah(evt, YesNo6,YesNo8);
+        Valid.pindah(evt, YesNo6,BtnSimpan);
     }//GEN-LAST:event_YesNo7KeyPressed
 
     private void YesNo8KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_YesNo8KeyPressed
-        Valid.pindah(evt, YesNo7,YesNo9);
+        // TODO add your handling code here:
     }//GEN-LAST:event_YesNo8KeyPressed
 
     private void YesNo9KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_YesNo9KeyPressed
-        Valid.pindah(evt, YesNo8,YesNo10);
+        // TODO add your handling code here:
     }//GEN-LAST:event_YesNo9KeyPressed
 
     private void YesNo10KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_YesNo10KeyPressed
-        Valid.pindah(evt, YesNo9,YesNo11);
+        // TODO add your handling code here:
     }//GEN-LAST:event_YesNo10KeyPressed
 
     private void YesNo11KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_YesNo11KeyPressed
-        Valid.pindah(evt, YesNo10,YesNo12);
+        // TODO add your handling code here:
     }//GEN-LAST:event_YesNo11KeyPressed
-
-    private void YesNo12KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_YesNo12KeyPressed
-        Valid.pindah(evt, YesNo11,BtnSimpan);
-    }//GEN-LAST:event_YesNo12KeyPressed
 
     /**
     * @param args the command line arguments
@@ -645,7 +622,6 @@ public class DlgSetTarif extends javax.swing.JDialog {
     private widget.ComboBox YesNo1;
     private widget.ComboBox YesNo10;
     private widget.ComboBox YesNo11;
-    private widget.ComboBox YesNo12;
     private widget.ComboBox YesNo2;
     private widget.ComboBox YesNo3;
     private widget.ComboBox YesNo4;
@@ -666,13 +642,12 @@ public class DlgSetTarif extends javax.swing.JDialog {
     private widget.Label label43;
     private widget.Label label44;
     private widget.Label label45;
-    private widget.Label label46;
     private widget.panelisi panelisi1;
     private widget.panelisi panelisi2;
     private widget.Table tbAdmin;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil() {
+    public void tampil() {
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement("select * from set_tarif");
@@ -683,7 +658,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
                         rs.getString(1),rs.getString(2),rs.getString(3),
                         rs.getString(4),rs.getString(5),rs.getString(6),
                         rs.getString(7),rs.getString(8),rs.getString(9),
-                        rs.getString(10),rs.getString(11),rs.getString(12)
+                        rs.getString(10),rs.getString(11)
                     });
                 }
             } catch (Exception e) {
@@ -716,7 +691,6 @@ public class DlgSetTarif extends javax.swing.JDialog {
             YesNo9.setSelectedItem(tbAdmin.getValueAt(row,8).toString());
             YesNo10.setSelectedItem(tbAdmin.getValueAt(row,9).toString());
             YesNo11.setSelectedItem(tbAdmin.getValueAt(row,10).toString());
-            YesNo12.setSelectedItem(tbAdmin.getValueAt(row,11).toString());
         }
     }
 
@@ -732,7 +706,6 @@ public class DlgSetTarif extends javax.swing.JDialog {
         YesNo9.setSelectedIndex(0);
         YesNo10.setSelectedIndex(0);
         YesNo11.setSelectedIndex(0);
-        YesNo12.setSelectedIndex(0);
     }
     
     private void runBackground(Runnable task) {

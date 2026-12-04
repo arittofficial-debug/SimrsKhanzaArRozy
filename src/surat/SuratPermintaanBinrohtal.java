@@ -1740,7 +1740,7 @@ public final class SuratPermintaanBinrohtal extends javax.swing.JDialog {
         BtnSimpan.setEnabled(akses.getpermintaan_binrohtal());
         BtnHapus.setEnabled(akses.getpermintaan_binrohtal());
         BtnEdit.setEnabled(akses.getpermintaan_binrohtal());
-        BtnPrint.setEnabled(akses.getpermintaan_binrohtal()); 
+        BtnPrint.setEnabled(akses.getpermintaan_binrohtal());       
         if(akses.getjml2()>=1){
             NIK.setEditable(false);
             BtnPegawai.setEnabled(false);

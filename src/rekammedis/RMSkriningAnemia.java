@@ -217,7 +217,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnSkriningAnemia = new widget.MenuItem();
+        MnSkriningAnemia = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
         Jk = new widget.TextBox();
         TanggalRegistrasi = new widget.TextBox();
@@ -1797,7 +1797,7 @@ public final class RMSkriningAnemia extends javax.swing.JDialog {
     private widget.editorpane LoadHTML;
     private widget.ComboBox MasalahPubertas;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnSkriningAnemia;
+    private javax.swing.JMenuItem MnSkriningAnemia;
     private widget.ComboBox MudahLelah;
     private widget.TextBox NmPetugas;
     private javax.swing.JPanel PanelInput;

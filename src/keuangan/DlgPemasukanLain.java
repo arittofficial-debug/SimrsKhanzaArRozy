@@ -132,7 +132,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
     private void initComponents() {
 
         Popup = new javax.swing.JPopupMenu();
-        cetakkwitansi = new widget.MenuItem();
+        cetakkwitansi = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbResep = new widget.Table();
@@ -208,7 +208,7 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
         Scroll.setName("Scroll"); // NOI18N
         Scroll.setOpaque(true);
 
-        tbResep.setAutoCreateRowSorter(false);
+        tbResep.setAutoCreateRowSorter(true);
         tbResep.setToolTipText("Silahkan klik untuk memilih data yang mau diedit ataupun dihapus");
         tbResep.setComponentPopupMenu(Popup);
         tbResep.setName("tbResep"); // NOI18N
@@ -785,8 +785,6 @@ public final class DlgPemasukanLain extends javax.swing.JDialog {
                     emptTeks();
                     hitung();
                 }
-            }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }                
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
@@ -1115,7 +1113,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.Tanggal Tanggal;
     private widget.Button btnKategori;
     private widget.Button btnPetugas;
-    private widget.MenuItem cetakkwitansi;
+    private javax.swing.JMenuItem cetakkwitansi;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel11;
     private widget.Label jLabel12;

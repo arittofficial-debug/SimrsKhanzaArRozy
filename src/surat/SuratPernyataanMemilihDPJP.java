@@ -198,7 +198,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
         btnAmbil = new widget.Button();
         BtnRefreshPhoto1 = new widget.Button();
         BtnPrint1 = new widget.Button();
-        TabData = new widget.TabPane();
+        TabData = new javax.swing.JTabbedPane();
         Scroll5 = new widget.ScrollPane();
         LoadHTML2 = new widget.editorpane();
         Scroll6 = new widget.ScrollPane();
@@ -1632,7 +1632,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     private widget.TextBox TNoRM;
     private widget.TextBox TNoRw;
     private widget.TextBox TPasien;
-    private widget.TabPane TabData;
+    private javax.swing.JTabbedPane TabData;
     private widget.Tanggal TanggalLahir;
     private widget.TextBox TglLahir;
     private widget.Tanggal TglPernyataan;
@@ -1666,7 +1666,7 @@ public final class SuratPernyataanMemilihDPJP extends javax.swing.JDialog {
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil() {
+    public void tampil() {
         Valid.tabelKosong(tabMode);
         try{
             if(TCari.getText().trim().equals("")){

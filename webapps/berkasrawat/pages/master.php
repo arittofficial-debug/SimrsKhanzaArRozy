@@ -18,8 +18,6 @@
                 }
                 
                 $kode = validTeks4($kode,10);
-
-                $urlDetail = "?act=MasterBerkas&action=TAMBAH";
                 
                 echo "<input type=hidden name=kode  value=$kode><input type=hidden name=action value=$action>";
                 echo "<div align='center' class='link'>
@@ -53,15 +51,8 @@
                     if ((!empty($kode))&&(!empty($nama))) {
                         switch($action) {
                             case "TAMBAH":
-                                try {
-                                    Tambah3(" master_berkas_digital "," '$kode','$nama' "," Master Berkas Digital ");
-                                    echo "<meta http-equiv='refresh' content='1;URL=$urlDetail'>";
-                                } catch(mysqli_sql_exception $e) {
-                                    if($e->getCode()==1062)
-                                        echo "<b style='color:red'>Kode berkas digital sudah ada..!!!</b>";
-                                    else
-                                        echo "<b style='color:red'>Gagal menyimpan</b>";
-                                }
+                                Tambah(" master_berkas_digital "," '$kode','$nama'", " Master Berkas Digital " );
+                                echo"<meta http-equiv='refresh' content='1;URL=?act=MasterBerkas&action=TAMBAH'>";
                                 break;
                         }
                     }else if ((empty($kode))||(empty($nama))){
@@ -110,11 +101,7 @@
         </form>
         <?php
             if ($action=="HAPUS") {
-                try {
-                    Hapus(" master_berkas_digital "," kode ='$kode' ",$urlDetail);
-                } catch(mysqli_sql_exception $e) {
-                    echo "<b style='color:red'>Gagal menghapus</b>";
-                }
+                Hapus(" master_berkas_digital "," kode ='$kode' ","?act=MasterBerkas&action=TAMBAH");
             }
             
             echo("<table width='99.6%' border='0' align='center' cellpadding='0' cellspacing='0' class='tbl_form'>

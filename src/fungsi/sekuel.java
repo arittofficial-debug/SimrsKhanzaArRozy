@@ -762,8 +762,7 @@ public final class sekuel {
         }
         return bool;
     }
-    
-    public boolean meghapustf(String table,String field,String field2,String nilai_field,String nilai_field2) {
+        public boolean meghapustf(String table,String field,String field2,String nilai_field,String nilai_field2) {
         bool=true;
         try {
             ps=connect.prepareStatement("delete from "+table+" where "+field+"=? and "+field2+"=?");
@@ -967,35 +966,6 @@ public final class sekuel {
                     ps.close();
                 }
             }
-            if(AKTIFKANTRACKSQL.equals("yes")){
-                dicari="";
-                for(angka=1;angka<=i;angka++){
-                    dicari=dicari+"|"+a[angka-1];
-                }
-            }
-            SimpanTrack("update "+table+" set "+update+" "+dicari+" where "+acuan_field);
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }    
-    }
-    
-    public void mengedit4(String table,String acuan_field,String update,int i,String[] a){
-        try {
-            ps=connect.prepareStatement("update ignore "+table+" set "+update+" where "+acuan_field);
-            try{
-                for(angka=1;angka<=i;angka++){
-                    ps.setString(angka,a[angka-1]);
-                } 
-                ps.executeUpdate();       
-             }catch(Exception e){
-                System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal Mengedit. Periksa kembali data...!!!!");
-             }finally{
-                if(ps != null){
-                    ps.close();
-                }
-            }
-            
             if(AKTIFKANTRACKSQL.equals("yes")){
                 dicari="";
                 for(angka=1;angka<=i;angka++){

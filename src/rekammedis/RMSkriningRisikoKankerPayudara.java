@@ -317,7 +317,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnSkriningRisikoKankerPayudara = new widget.MenuItem();
+        MnSkriningRisikoKankerPayudara = new javax.swing.JMenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
         LoadHTML = new widget.editorpane();
         Umur = new widget.TextBox();
@@ -3678,7 +3678,7 @@ public final class RMSkriningRisikoKankerPayudara extends javax.swing.JDialog {
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.ComboBox Menit;
-    private widget.MenuItem MnSkriningRisikoKankerPayudara;
+    private javax.swing.JMenuItem MnSkriningRisikoKankerPayudara;
     private widget.TextBox NilaiFaktorAwal1;
     private widget.TextBox NilaiFaktorAwal10;
     private widget.TextBox NilaiFaktorAwal11;

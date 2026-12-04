@@ -247,39 +247,35 @@ public final class DlgDkkSurveilansPD3I extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
-        if(ceksukses==false){
-            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
-                //TCari.requestFocus();
-            }else if(tabMode.getRowCount()!=0){
-
-                Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                for(int r=0;r<tabMode.getRowCount();r++){  
-                        Sequel.menyimpan("temporary","'"+r+"','"+
-                                        tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
-                                        tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
-                                        tabMode.getValueAt(r,11).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
-                }
-
-                Map<String, Object> param = new HashMap<>(); 
-                    param.put("namars",akses.getnamars());
-                    param.put("kotars",akses.getkabupatenrs());
-                Valid.MyReportqry("rptSurveilansPD3I.jasper","report","::[ Surveilans PD3I ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            //TCari.requestFocus();
+        }else if(tabMode.getRowCount()!=0){
+            
+            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            for(int r=0;r<tabMode.getRowCount();r++){  
+                    Sequel.menyimpan("temporary","'"+r+"','"+
+                                    tabMode.getValueAt(r,0).toString().replaceAll("'","`") +"','"+
+                                    tabMode.getValueAt(r,1).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,2).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,3).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,4).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,5).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,6).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,7).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,8).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,9).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,10).toString().replaceAll("'","`")+"','"+
+                                    tabMode.getValueAt(r,11).toString().replaceAll("'","`")+"','','','','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
             }
-            this.setCursor(Cursor.getDefaultCursor());
-        }else{
-            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
-        } 
+            
+            Map<String, Object> param = new HashMap<>(); 
+                param.put("namars",akses.getnamars());
+                param.put("kotars",akses.getkabupatenrs());
+            Valid.MyReportqry("rptSurveilansPD3I.jasper","report","::[ Surveilans PD3I ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
 
     private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPrintKeyPressed
@@ -367,7 +363,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.Table tbBangsal;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil(){        
+    public void tampil(){        
         try{   
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 
             Valid.tabelKosong(tabMode);            
