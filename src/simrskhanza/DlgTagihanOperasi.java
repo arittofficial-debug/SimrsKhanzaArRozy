@@ -93,6 +93,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
              }
         };
         tbtindakan.setModel(tabMode);
+        tbtindakan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbtindakan.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbtindakan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -145,6 +146,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
         };
 
         tbObat.setModel(tabMode2);
+        tbObat.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tampil();
 
         //tbBangsal.setDefaultRenderer(Object.class, new WarnaTable(jPanel2.getBackground(),tbBangsal.getBackground()));
@@ -219,7 +221,7 @@ public class DlgTagihanOperasi extends javax.swing.JDialog {
     private void initComponents() {
 
         Kd2 = new widget.TextBox();
-        Popup = new javax.swing.JPopupMenu();
+        Popup = new widget.PopupMenu();
         ppBersihkan = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         jPanel1 = new javax.swing.JPanel();
@@ -3439,7 +3441,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.TextArea Laporan;
     private widget.TextBox NomorImplant;
     private javax.swing.JPanel PanelInput;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.TextBox PostOp;
     private widget.TextBox PreOp;
     private widget.ScrollPane Scroll;

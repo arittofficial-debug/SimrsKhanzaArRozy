@@ -258,6 +258,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
              }
         };
         tbBilling.setModel(tabModeRwJlDr);
+        tbBilling.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         //tbPetugas.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbPetugas.getBackground()));
         tbBilling.setPreferredScrollableViewportSize(new Dimension(800,800));
@@ -303,6 +304,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
              }
         };
         tbTambahan.setModel(tabModeTambahan);
+        tbTambahan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbTambahan.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbTambahan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -331,6 +333,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
              }
         };
         tbPotongan.setModel(tabModePotongan);
+        tbPotongan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbPotongan.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbPotongan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -366,6 +369,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
              }
         };
         tbUbahLama.setModel(tabModeKamIn);
+        tbUbahLama.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbUbahLama.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbUbahLama.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -404,6 +408,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
              }
         };
         tbAkunBayar.setModel(tabModeAkunBayar);
+        tbAkunBayar.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbAkunBayar.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbAkunBayar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -445,6 +450,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
              }
         };
         tbAkunPiutang.setModel(tabModeAkunPiutang);
+        tbAkunPiutang.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbAkunPiutang.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbAkunPiutang.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -568,7 +574,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPopupMenu1 = new javax.swing.JPopupMenu();
+        jPopupMenu1 = new widget.PopupMenu();
         MnRawatJalan = new widget.MenuItem();
         MnRawatInap = new widget.MenuItem();
         MnInputObat = new widget.MenuItem();
@@ -654,9 +660,9 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         nmpenjab = new widget.TextBox();
         btnPenjab = new widget.Button();
         panelGlass8 = new widget.panelisi();
-        PopupPiutang = new javax.swing.JPopupMenu();
+        PopupPiutang = new widget.PopupMenu();
         ppBersihkanPiutang = new widget.MenuItem();
-        PopupBayar = new javax.swing.JPopupMenu();
+        PopupBayar = new widget.PopupMenu();
         ppBersihkanBayar = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
         panelGlass1 = new widget.panelisi();
@@ -4789,8 +4795,8 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.MenuItem MnTambahan;
     private widget.MenuItem MnTambahan1;
     private widget.MenuItem MnUbahLamaInap;
-    private javax.swing.JPopupMenu PopupBayar;
-    private javax.swing.JPopupMenu PopupPiutang;
+    private widget.PopupMenu PopupBayar;
+    private widget.PopupMenu PopupPiutang;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
     private widget.TextBox TCari1;
@@ -4826,7 +4832,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel8;
-    private javax.swing.JPopupMenu jPopupMenu1;
+    private widget.PopupMenu jPopupMenu1;
     private widget.TextBox kdpenjab;
     private widget.Label label15;
     private widget.Label label16;

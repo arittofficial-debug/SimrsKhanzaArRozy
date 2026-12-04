@@ -49,6 +49,7 @@ import keuangan.Jurnal;
  * @author dosen
  */
 public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode,tabModeAkunBayar;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -129,6 +130,7 @@ public final class LabKeslingBayarTagihanPengujianSampel extends javax.swing.JDi
              }
         };
         tbAkunBayar.setModel(tabModeAkunBayar);
+        tbAkunBayar.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbAkunBayar.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbAkunBayar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -1102,7 +1104,8 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     public void isCek(){        
@@ -1361,7 +1364,18 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

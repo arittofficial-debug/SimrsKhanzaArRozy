@@ -92,6 +92,7 @@ public final class DlgUbahPeriksaLab extends javax.swing.JDialog {
         };
         
         tbPemeriksaan.setModel(tabMode);
+        tbPemeriksaan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tampilPr();
 
         tbPemeriksaan.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -144,6 +145,7 @@ public final class DlgUbahPeriksaLab extends javax.swing.JDialog {
              }
         };
         tbTarif.setModel(tabMode2);
+        tbTarif.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
         tbTarif.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -186,7 +188,7 @@ public final class DlgUbahPeriksaLab extends javax.swing.JDialog {
         buttonGroup1 = new javax.swing.ButtonGroup();
         Jk = new widget.TextBox();
         Penjab = new widget.TextBox();
-        Popup = new javax.swing.JPopupMenu();
+        Popup = new widget.PopupMenu();
         ppBersihkan = new widget.MenuItem();
         ppSemua = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
@@ -1279,7 +1281,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.PanelBiasa PanelInput;
     private widget.TextBox Pemeriksaan;
     private widget.TextBox Penjab;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.ScrollPane Scroll;
     private widget.ScrollPane Scroll1;
     private widget.TextBox TCari;

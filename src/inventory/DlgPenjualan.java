@@ -101,6 +101,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
             }
         };
         tbObat.setModel(tabMode);
+        tbObat.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbObat.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -173,6 +174,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
         };
 
         tbObatRacikan.setModel(tabModeObatRacikan);
+        tbObatRacikan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbObatRacikan.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObatRacikan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);        
         
@@ -228,6 +230,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
             }
         };
         tbDetailObatRacikan.setModel(tabModeDetailRacikan);
+        tbDetailObatRacikan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
 
         tbDetailObatRacikan.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbDetailObatRacikan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -357,7 +360,7 @@ public class DlgPenjualan extends javax.swing.JDialog {
     private void initComponents() {
 
         Kd2 = new widget.TextBox();
-        Popup = new javax.swing.JPopupMenu();
+        Popup = new widget.PopupMenu();
         ppBersihkan = new widget.MenuItem();
         ppStok = new widget.MenuItem();
         ppStok1 = new widget.MenuItem();
@@ -2467,7 +2470,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private widget.TextBox Ongkir;
     private widget.TextBox Persenppn;
     private widget.TextBox PersenppnObat;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.ScrollPane Scroll2;
     private widget.ScrollPane Scroll3;
     private widget.TextBox TCari;
