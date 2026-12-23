@@ -103,7 +103,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         LoadHTML.setDocument(doc);
 
         tabMode=new DefaultTableModel(null,new Object[]{
-                "No.","No.Rawat","Nama Pasien","Umur","J.K.","Tanggal","Mulai",
+                "No.","No.Rawat","No. RM","Nama Pasien","Umur","J.K.","Tanggal","Mulai",
                 "Selesai","Status","Rujukan Dari","Diagnosa","Kode Operasi","Operasi",
                 "Kode Operator","Operator","Order","Kode OK","Nama Ruang Operasi"
             }){
@@ -115,46 +115,48 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 18; i++) {
+        for (i = 0; i < 19; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(28);
             }else if(i==1){
                 column.setPreferredWidth(105);
             }else if(i==2){
+                            }else if(i==3){
                 column.setPreferredWidth(170);
-            }else if(i==3){
-                column.setPreferredWidth(50);
+                column.setPreferredWidth(170);
             }else if(i==4){
-                column.setPreferredWidth(30);
-            }else if(i==5){
-                column.setPreferredWidth(65);
-            }else if(i==6){
                 column.setPreferredWidth(50);
+            }else if(i==5){
+                column.setPreferredWidth(30);
+            }else if(i==6){
+                column.setPreferredWidth(65);
             }else if(i==7){
                 column.setPreferredWidth(50);
             }else if(i==8){
-                column.setPreferredWidth(60);
-            }else if(i==9){
-                column.setPreferredWidth(120);
-            }else if(i==10){
-                column.setPreferredWidth(150);
-            }else if(i==11){
-                column.setMinWidth(0);
-                column.setMaxWidth(0);
-            }else if(i==12){
-                column.setPreferredWidth(150);
-            }else if(i==13){
-                column.setMinWidth(0);
-                column.setMaxWidth(0);
-            }else if(i==14){
-                column.setPreferredWidth(150);
-            }else if(i==15){
-                column.setMinWidth(0);
-                column.setMaxWidth(0);
-            }else if(i==16){
                 column.setPreferredWidth(50);
+            }else if(i==9){
+                column.setPreferredWidth(60);
+            }else if(i==10){
+                column.setPreferredWidth(120);
+            }else if(i==11){
+                column.setPreferredWidth(150);
+            }else if(i==12){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            }else if(i==13){
+                column.setPreferredWidth(150);
+            }else if(i==14){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+            }else if(i==15){
+                column.setPreferredWidth(150);
+            }else if(i==16){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==17){
+                column.setPreferredWidth(50);
+            }else if(i==18){
                 column.setPreferredWidth(130);
             }
         }
@@ -387,6 +389,9 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
         BtnEdit.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 BtnEditKeyPressed(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                BtnEditKeyReleased(evt);
             }
         });
         panelGlass8.add(BtnEdit);
@@ -1402,6 +1407,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
@@ -1441,6 +1447,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1477,6 +1484,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
@@ -1516,6 +1524,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1552,6 +1561,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                             "<tr class='isi'>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Umur</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>J.K.</b></td>"+
@@ -1591,6 +1601,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,15).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1624,11 +1635,11 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.\";\"No.Rawat\";\"Nama Pasien\";\"Umur\";\"J.K.\";\"Tanggal\";\"Mulai\";\"Selesai\";\"Status\";\"Rujukan Dari\";\"Diagnosa\";\"Kode Operasi\";\"Operasi\";\"Kode Operator\";\"Operator\";\"Order\";\"Kode OK\";\"Nama Ruang Operasi\"\n"
+                            "\"No.\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Umur\";\"J.K.\";\"Tanggal\";\"Mulai\";\"Selesai\";\"Status\";\"Rujukan Dari\";\"Diagnosa\";\"Kode Operasi\";\"Operasi\";\"Kode Operator\";\"Operator\";\"Order\";\"Kode OK\";\"Nama Ruang Operasi\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\"\n"
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\";\""+tbObat.getValueAt(i,14).toString()+"\";\""+tbObat.getValueAt(i,15).toString()+"\";\""+tbObat.getValueAt(i,16).toString()+"\";\""+tbObat.getValueAt(i,17).toString()+"\";\""+tbObat.getValueAt(i,18).toString()+"\"\n"
                             );
                         }
                         f = new File("LaporanDaftarJadwalOperasi.csv");
@@ -1653,7 +1664,6 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                             Sequel.menyimpan("temporary","'"+i+"','"+
                                 tabMode.getValueAt(i,0).toString()+"','"+
                                 tabMode.getValueAt(i,1).toString()+"','"+
-                                tabMode.getValueAt(i,2).toString()+"','"+
                                 tabMode.getValueAt(i,3).toString()+"','"+
                                 tabMode.getValueAt(i,4).toString()+"','"+
                                 tabMode.getValueAt(i,5).toString()+"','"+
@@ -1668,7 +1678,8 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                                 tabMode.getValueAt(i,14).toString()+"','"+
                                 tabMode.getValueAt(i,15).toString()+"','"+
                                 tabMode.getValueAt(i,16).toString()+"','"+
-                                tabMode.getValueAt(i,17).toString()+"','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
+                                tabMode.getValueAt(i,17).toString()+"','"+
+                                tabMode.getValueAt(i,18).toString()+"','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Nota Pembayaran");
                         }
              
                         Valid.MyReportqry("rptJadwalOperasi.jasper","report","::[ Laporan Daftar Jadwal Operasi ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
@@ -1822,11 +1833,15 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         TNoRw.getText(),KdOperasi.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+""),
                         JamMulai.getSelectedItem()+":"+MenitMulai.getSelectedItem()+":"+DetikMulai.getSelectedItem(),
                         JamSelesai.getSelectedItem()+":"+MenitSelesai.getSelectedItem()+":"+DetikSelesai.getSelectedItem(),
-                        Status.getSelectedItem().toString(),KdDokter.getText(),KdRuangOperasi.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),
-                        tbObat.getValueAt(tbObat.getSelectedRow(),11).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),
-                        tbObat.getValueAt(tbObat.getSelectedRow(),6).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),
-                        tbObat.getValueAt(tbObat.getSelectedRow(),8).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),13).toString(),
-                        tbObat.getValueAt(tbObat.getSelectedRow(),16).toString()
+                        Status.getSelectedItem().toString(),KdDokter.getText(),KdRuangOperasi.getText(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),12).toString(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),6).toString(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),8).toString(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),9).toString(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),14).toString(),
+                        tbObat.getValueAt(tbObat.getSelectedRow(),17).toString()
                      })==true){
                     runBackground(() ->tampil());
                     emptTeks();
@@ -2459,6 +2474,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }
     }//GEN-LAST:event_BtnCatatanObservasiRuangOperasiActionPerformed
 
+    private void BtnEditKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnEditKeyReleased
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnEditKeyReleased
+
     /**
     * @param args the command line arguments
     */
@@ -2615,7 +2634,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     diagnosa=Sequel.cariIsi("select concat(diagnosa_pasien.kd_penyakit,' ',penyakit.nm_penyakit) from diagnosa_pasien inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit where diagnosa_pasien.no_rawat=? limit 1",rs.getString("no_rawat"));
                     
                     tabMode.addRow(new Object[]{
-                        i+".",rs.getString("no_rawat"),rs.getString("nm_pasien"),rs.getString("umur"),
+                        i+".",rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getString("umur"),
                         rs.getString("jk"),rs.getString("tanggal"),rs.getString("jam_mulai"),rs.getString("jam_selesai"),
                         rs.getString("status"),kamar,diagnosa,rs.getString("kode_paket"),rs.getString("nm_perawatan"),
                         rs.getString("kd_dokter"),rs.getString("nm_dokter"),order,rs.getString("kd_ruang_ok"),
@@ -2660,22 +2679,22 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString()); 
-            TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
+            TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
             JamMulai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(0,2));
             MenitMulai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(3,5));
             DetikMulai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(6,8));
             JamSelesai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(0,2));
             DetikSelesai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(3,5));
             DetikSelesai.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(6,8));
-            Status.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            Kamar.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            KdOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            NmOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
-            KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
-            NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
-            KdRuangOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
-            NmRuangOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
-            Valid.SetTgl(DTPTgl,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+            Status.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            Kamar.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+            KdOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+            NmOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
+            KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
+            NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
+            KdRuangOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString());
+            NmRuangOperasi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),18).toString());
+            Valid.SetTgl(DTPTgl,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
         }
     }
     

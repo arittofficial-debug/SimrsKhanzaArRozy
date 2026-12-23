@@ -83,7 +83,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     private validasi Valid=new validasi();    
     private final sekuel Sequel=new sekuel();
     private final DefaultTableModel tabModeRegistrasi;
-    private PreparedStatement ps,ps2;
+    private PreparedStatement ps,ps2,ps3;
     private ResultSet rs,rs2,rs3,rs4;
     private Connection koneksi=koneksiDB.condb();
     private int i=0,urut=0,w=0,s=0,urutdpjp=0;
@@ -156,6 +156,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTMLRiwayatPerawatan.setEditorKit(kit);
         LoadHTMLSOAPI.setEditorKit(kit);
+        LoadHTMLSOAPI1.setEditorKit(kit);
         LoadHTMLPembelian.setEditorKit(kit);
         LoadHTMLPiutang.setEditorKit(kit);
         LoadHTMLRetensi.setEditorKit(kit);
@@ -178,6 +179,18 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         LoadHTMLSOAPI.setDocument(kit.createDefaultDocument());
         LoadHTMLSOAPI.setEditable(false);
         LoadHTMLSOAPI.addHyperlinkListener(e -> {
+            if (HyperlinkEvent.EventType.ACTIVATED.equals(e.getEventType())) {
+                Desktop desktop = Desktop.getDesktop();
+                try {
+                   desktop.browse(e.getURL().toURI());
+                } catch (Exception ex) {
+                  ex.printStackTrace();
+                }
+            }
+        });
+        LoadHTMLSOAPI1.setDocument(kit.createDefaultDocument());
+        LoadHTMLSOAPI1.setEditable(false);
+        LoadHTMLSOAPI1.addHyperlinkListener(e -> {
             if (HyperlinkEvent.EventType.ACTIVATED.equals(e.getEventType())) {
                 Desktop desktop = Desktop.getDesktop();
                 try {
@@ -275,6 +288,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         BtnSimpanTandaTangan = new widget.Button();
         jLabel39 = new widget.Label();
         Phrase = new widget.PasswordBox();
+        ChkTampilPhrase = new widget.CekBox();
         Tanggal = new widget.Tanggal();
         WindowURLSertisign = new javax.swing.JDialog();
         internalFrame9 = new widget.InternalFrame();
@@ -305,6 +319,8 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         tbRegistrasi = new widget.Table();
         Scroll2 = new widget.ScrollPane();
         LoadHTMLSOAPI = new widget.editorpane();
+        ScrollSOAPIRanap = new widget.ScrollPane();
+        LoadHTMLSOAPI1 = new widget.editorpane();
         internalFrame2 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         LoadHTMLRiwayatPerawatan = new widget.editorpane();
@@ -664,7 +680,23 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         Phrase.setName("Phrase"); // NOI18N
         Phrase.setOpaque(true);
         panelisi5.add(Phrase);
-        Phrase.setBounds(129, 10, 166, 23);
+        Phrase.setBounds(129, 10, 146, 23);
+
+        ChkTampilPhrase.setBorder(null);
+        ChkTampilPhrase.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/matatutup.png"))); // NOI18N
+        ChkTampilPhrase.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        ChkTampilPhrase.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ChkTampilPhrase.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        ChkTampilPhrase.setIconTextGap(1);
+        ChkTampilPhrase.setName("ChkTampilPhrase"); // NOI18N
+        ChkTampilPhrase.setSelectedIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/matabuka.png"))); // NOI18N
+        ChkTampilPhrase.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkTampilPhraseActionPerformed(evt);
+            }
+        });
+        panelisi5.add(ChkTampilPhrase);
+        ChkTampilPhrase.setBounds(275, 10, 23, 23);
 
         internalFrame8.add(panelisi5, java.awt.BorderLayout.CENTER);
 
@@ -930,7 +962,17 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         LoadHTMLSOAPI.setName("LoadHTMLSOAPI"); // NOI18N
         Scroll2.setViewportView(LoadHTMLSOAPI);
 
-        TabRawat.addTab("Riwayat S.O.A.P.I.E", Scroll2);
+        TabRawat.addTab("Riwayat SOAPIE Ralan", Scroll2);
+
+        ScrollSOAPIRanap.setBorder(null);
+        ScrollSOAPIRanap.setName("ScrollSOAPIRanap"); // NOI18N
+        ScrollSOAPIRanap.setOpaque(true);
+
+        LoadHTMLSOAPI1.setBorder(null);
+        LoadHTMLSOAPI1.setName("LoadHTMLSOAPI1"); // NOI18N
+        ScrollSOAPIRanap.setViewportView(LoadHTMLSOAPI1);
+
+        TabRawat.addTab("Riwayat SOAPIE Ranap", ScrollSOAPIRanap);
 
         internalFrame2.setBackground(new java.awt.Color(235, 255, 235));
         internalFrame2.setBorder(null);
@@ -3154,21 +3196,24 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     panggilLaporan(LoadHTMLSOAPI.getText()); 
                     break;
                 case 2:
-                    panggilLaporan(LoadHTMLRiwayatPerawatan.getText()); 
+                    panggilLaporan(LoadHTMLSOAPI1.getText()); 
                     break;
                 case 3:
-                    panggilLaporan(LoadHTMLPembelian.getText()); 
+                    panggilLaporan(LoadHTMLRiwayatPerawatan.getText()); 
                     break;
                 case 4:
-                    panggilLaporan(LoadHTMLPiutang.getText()); 
+                    panggilLaporan(LoadHTMLPembelian.getText()); 
                     break;
                 case 5:
-                    panggilLaporan(LoadHTMLRetensi.getText()); 
+                    panggilLaporan(LoadHTMLPiutang.getText()); 
                     break;
                 case 6:
+                    panggilLaporan(LoadHTMLRetensi.getText()); 
+                    break;
+                case 7:
                     panggilLaporan(LoadHTMLWearable.getText()); 
                     break;
-                case 8:
+                case 9:
                     panggilLaporan(LoadHTMLProfilRingkasRalan.getText()); 
                     break;
                 default:
@@ -3197,29 +3242,32 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                 runBackground(() -> tampilKunjungan());
                 break;
             case 1:
-                runBackground(() -> tampilSoapi());
+                runBackground(() -> tampilSoapiRalan());
                 break;
             case 2:
+                runBackground(() -> tampilSoapiRanap());
+                break;   
+            case 3:
                 esign = false;
                 sertisign = false;
                 runBackground(() -> tampilPerawatan());
                 break;
-            case 3:
+            case 4:
                 runBackground(() -> tampilPembelian());
                 break;
-            case 4:
+            case 5:
                 runBackground(() -> tampilPiutang());
                 break;
-            case 5:
+            case 6:
                 runBackground(() -> tampilRetensi());
                 break;
-            case 6:
+            case 7:
                 runBackground(() -> tampilWearable());
                 break;
-            case 7:
+            case 8:
                 runBackground(() -> tampilSatuSehat());
                 break;
-            case 8:
+            case 9:
                 runBackground(() -> tampilProfilRingkasRalan());
                 break;
             default:
@@ -3813,6 +3861,14 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
         WindowPhrase.dispose();
     }//GEN-LAST:event_BtnClosePhraseActionPerformed
 
+    private void ChkTampilPhraseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkTampilPhraseActionPerformed
+        if(ChkTampilPhrase.isSelected()){
+            Phrase.setEchoChar((char) 0);
+        }else{
+            Phrase.setEchoChar('\u2022');
+        }
+    }//GEN-LAST:event_ChkTampilPhraseActionPerformed
+
     private void BtnSimpanTandaTanganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanTandaTanganActionPerformed
         R4.setSelected(true);
         if(Phrase.getText().equals("")){
@@ -4248,6 +4304,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private widget.MenuItem MnGeneratePDF;
     private widget.MenuItem MnGeneratePDFESign;
     private widget.MenuItem MnGeneratePDFSertiSign;
+    private widget.editorpane LoadHTMLSOAPI1;
+    private widget.ScrollPane ScrollSOAPIRanap;
     private widget.TextBox NmPasien;
     private widget.TextBox NoRM;
     private widget.TextBox NoRawat;
@@ -4257,6 +4315,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private widget.TextBox Pekerjaan;
     private widget.TextBox Pendidikan;
     private widget.PasswordBox Phrase;
+    private widget.CekBox ChkTampilPhrase;
     private widget.RadioButton R1;
     private widget.RadioButton R2;
     private widget.RadioButton R3;
@@ -4691,13 +4750,13 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                             dpjp=rs.getString("nm_dokter");
                         }
                     }                        
-                    ps2=koneksi.prepareStatement(
+                    ps3=koneksi.prepareStatement(
                             "select kamar_inap.tgl_masuk,kamar_inap.jam_masuk,kamar_inap.kd_kamar,bangsal.nm_bangsal "+
                             "from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar inner join bangsal  "+
                             "on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.no_rawat=?");
                     try {
-                        ps2.setString(1,rs.getString("no_rawat"));
-                        rs2=ps2.executeQuery();
+                        ps3.setString(1,rs.getString("no_rawat"));
+                        rs2=ps3.executeQuery();
                         while(rs2.next()){                            
                             baris.add(new Object[]{
                                 "",rs.getString("no_rawat"),rs2.getString("tgl_masuk"),rs2.getString("jam_masuk"),
@@ -4711,8 +4770,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         if(rs2!=null){
                             rs2.close();
                         }
-                        if(ps2!=null){
-                            ps2.close();
+                        if(ps3!=null){
+                            ps3.close();
                         }
                     } 
                 }
@@ -6864,7 +6923,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
         }
     }
 
-    private void tampilSoapi() {
+    private void tampilSoapiRalan() {
         try {
             htmlContent = new StringBuilder();
             htmlContent.append("<tr class='isi'>").
@@ -6876,20 +6935,20 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(R1.isSelected()==true){
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
-                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? order by reg_periksa.tgl_registrasi desc limit 5");
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ralan' order by reg_periksa.tgl_registrasi desc limit 5");
             }else if(R2.isSelected()==true){
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
-                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? order by reg_periksa.tgl_registrasi");
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ralan' order by reg_periksa.tgl_registrasi");
             }else if(R3.isSelected()==true){
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
-                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and "+
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ralan' and "+
                     "reg_periksa.tgl_registrasi between ? and ? order by reg_periksa.tgl_registrasi");
             }else if(R4.isSelected()==true){
                 ps=koneksi.prepareStatement(
                     "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
-                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.no_rawat=?");
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ralan' and reg_periksa.no_rawat=?");
             }
             try {
                 if(R1.isSelected()==true){
@@ -6918,7 +6977,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 "pemeriksaan_ralan.tinggi,pemeriksaan_ralan.berat,pemeriksaan_ralan.gcs,pemeriksaan_ralan.spo2,pemeriksaan_ralan.kesadaran,pemeriksaan_ralan.keluhan, "+
                                 "pemeriksaan_ralan.pemeriksaan,pemeriksaan_ralan.alergi,pemeriksaan_ralan.lingkar_perut,pemeriksaan_ralan.rtl,pemeriksaan_ralan.penilaian,"+
                                 "pemeriksaan_ralan.instruksi,pemeriksaan_ralan.evaluasi,pemeriksaan_ralan.nip,pegawai.nama,pegawai.jbtn from pemeriksaan_ralan inner join pegawai on pemeriksaan_ralan.nip=pegawai.nik where "+
-                                "pemeriksaan_ralan.no_rawat=? order by pemeriksaan_ralan.tgl_perawatan,pemeriksaan_ralan.jam_rawat");
+                                "pemeriksaan_ralan.no_rawat=? order by pemeriksaan_ralan.tgl_perawatan DESC, pemeriksaan_ralan.jam_rawat DESC");
                     try {
                         ps2.setString(1,rs.getString("no_rawat"));
                         rs2=ps2.executeQuery();
@@ -6957,7 +7016,87 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         }
                     }
                     
-                    ps2=koneksi.prepareStatement(
+                    
+                    
+                    htmlContent.append("</table>").
+                               append("</td>").
+                            append("</tr>");
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+            
+            LoadHTMLSOAPI.setText(
+                    "<html>"+
+                      "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                       htmlContent.toString()+
+                      "</table>"+
+                    "</html>");
+            htmlContent=null;
+        } catch (Exception e) {
+            System.out.println("Notif SOAPI : "+e);
+        } 
+    }
+    
+        private void tampilSoapiRanap() {
+        try {
+            htmlContent = new StringBuilder();
+            htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='5%'>Tgl.Reg</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='8%'>No.Rawat</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='3%'>Status</td>").
+                            append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='84%'>S.O.A.P.I.E</td>").
+                        append("</tr>");     
+            if(R1.isSelected()==true){
+                ps=koneksi.prepareStatement(
+                    "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ranap' order by reg_periksa.tgl_registrasi desc limit 5");
+            }else if(R2.isSelected()==true){
+                ps=koneksi.prepareStatement(
+                    "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ranap' order by reg_periksa.tgl_registrasi desc");
+            }else if(R3.isSelected()==true){
+                ps=koneksi.prepareStatement(
+                    "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ranap' and "+
+                    "reg_periksa.tgl_registrasi between ? and ? order by reg_periksa.tgl_registrasi desc");
+            }else if(R4.isSelected()==true){
+                ps=koneksi.prepareStatement(
+                    "select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.status_lanjut "+
+                    "from reg_periksa where reg_periksa.stts<>'Batal' and reg_periksa.no_rkm_medis=? and reg_periksa.status_lanjut='Ranap' and reg_periksa.no_rawat=?");
+            }
+            try {
+                if(R1.isSelected()==true){
+                    ps.setString(1,NoRM.getText().trim());
+                }else if(R2.isSelected()==true){
+                    ps.setString(1,NoRM.getText().trim());
+                }else if(R3.isSelected()==true){
+                    ps.setString(1,NoRM.getText().trim());
+                    ps.setString(2,Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                    ps.setString(3,Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                }else if(R4.isSelected()==true){
+                    ps.setString(1,NoRM.getText().trim());
+                    ps.setString(2,NoRawat.getText().trim());
+                }  
+                rs=ps.executeQuery();
+                while(rs.next()){
+                    htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top' align='center'>").append(rs.getString("tgl_registrasi")).append("</td>").
+                                    append("<td valign='top' align='center'>").append(rs.getString("no_rawat")).append("</td>").
+                                    append("<td valign='top' align='center'>").append(rs.getString("status_lanjut")).append("</td>").
+                                    append("<td valign='top' align='center'>").
+                                        append("<table width='100%' border='0' align='center' cellpadding='2px' cellspacing='0'>");
+                    
+           
+                    
+                    ps3=koneksi.prepareStatement(
                                 "select pemeriksaan_ranap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
                                 "pemeriksaan_ranap.tgl_perawatan,pemeriksaan_ranap.jam_rawat,pemeriksaan_ranap.suhu_tubuh,pemeriksaan_ranap.tensi, " +
                                 "pemeriksaan_ranap.nadi,pemeriksaan_ranap.respirasi,pemeriksaan_ranap.tinggi, " +
@@ -6967,10 +7106,10 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                 "inner join pemeriksaan_ranap on pemeriksaan_ranap.no_rawat=reg_periksa.no_rawat "+
                                 "inner join pegawai on pemeriksaan_ranap.nip=pegawai.nik where pemeriksaan_ranap.no_rawat=? "+
-                                "order by pemeriksaan_ranap.tgl_perawatan,pemeriksaan_ranap.jam_rawat");
+                                "order by pemeriksaan_ranap.tgl_perawatan DESC, pemeriksaan_ranap.jam_rawat DESC");
                     try {
-                        ps2.setString(1,rs.getString("no_rawat"));
-                        rs2=ps2.executeQuery();
+                        ps3.setString(1,rs.getString("no_rawat"));
+                        rs2=ps3.executeQuery();
                         if(rs2.next()){
                             htmlContent.append("<tr class='isi'>").
                                             append("<td valign='middle' bgcolor='#FFFFF8' align='center' width='7%'>Tanggal</td>").
@@ -7001,8 +7140,8 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                         if(rs2!=null){
                             rs2.close();
                         }
-                        if(ps2!=null){
-                            ps2.close();
+                        if(ps3!=null){
+                            ps3.close();
                         }
                     }
                     htmlContent.append("</table>").
@@ -7020,7 +7159,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                 }
             }
             
-            isiHtml(LoadHTMLSOAPI, 
+            isiHtml(LoadHTMLSOAPI1, 
                     "<html>"+
                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                        htmlContent.toString()+
@@ -39956,10 +40095,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private void isiHtml(final javax.swing.text.JTextComponent pane, final String html) {
         if (SwingUtilities.isEventDispatchThread()) {
             pane.setText(html);
+            pane.setCaretPosition(0);
         } else {
             SwingUtilities.invokeLater(() -> {
                 if (isDisplayable()) {
                     pane.setText(html);
+                    pane.setCaretPosition(0);
                 }
             });
         }

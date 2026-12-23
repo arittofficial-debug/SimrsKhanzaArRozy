@@ -1,5 +1,7 @@
 package bridging;
 
+import javax.swing.JEditorPane;
+import javax.swing.JScrollPane;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import fungsi.WarnaTable;
@@ -17,6 +19,10 @@ import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.HeadlessException;
+import java.awt.Insets;
+import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
@@ -31,6 +37,7 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -38,7 +45,9 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.X509TrustManager;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+import javax.swing.JTextArea;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -110,7 +119,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                 "Nyeri Dada 3 Bulan","Sesak Napas Aktivitas","Nyeri Dada Aktivitas","Terkontrol","Gejala 2x Minggu",
                 "Bangun Malam","Keterbatasan Fisik","Fungsi Paru","Skor MMRC","Eksaserbasi 1 Tahun","Mampu Aktivitas",
                 "Epileptik 6 Bulan","Efek Samping OAB","Hamil Menyusui","Remisi","Terapi Rumatan","Usia","Asam Urat",
-                "Remisi SLE","Hamil"
+                "Remisi SLE","Hamil","No.HP"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -293,6 +302,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         buttonGroup1 = new javax.swing.ButtonGroup();
         jPopupMenu1 = new widget.PopupMenu();
         MnSurat = new widget.MenuItem();
+        MnWA = new widget.MenuItem();
         NoKartu = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -455,6 +465,21 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(MnSurat);
+
+        MnWA.setBackground(new java.awt.Color(255, 255, 254));
+        MnWA.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnWA.setForeground(new java.awt.Color(50, 50, 50));
+        MnWA.setText("Kirim WA");
+        MnWA.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnWA.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnWA.setName("MnWA"); // NOI18N
+        MnWA.setPreferredSize(new java.awt.Dimension(160, 26));
+        MnWA.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnWAActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnWA);
 
         NoKartu.setEditable(false);
         NoKartu.setHighlighter(null);
@@ -1121,30 +1146,35 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
 
         RerataTDDiastolik.setHighlighter(null);
         RerataTDDiastolik.setName("RerataTDDiastolik"); // NOI18N
+        RerataTDDiastolik.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RerataTDDiastolikActionPerformed(evt);
+            }
+        });
         FormInput.add(RerataTDDiastolik);
-        RerataTDDiastolik.setBounds(329, 210, 50, 23);
+        RerataTDDiastolik.setBounds(360, 210, 50, 23);
 
         jLabel33.setText("Jantung Koroner :");
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
-        jLabel33.setBounds(385, 210, 99, 23);
+        jLabel33.setBounds(410, 210, 99, 23);
 
         JantungKoroner.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "0. Tidak", "1. Ya" }));
         JantungKoroner.setName("JantungKoroner"); // NOI18N
         JantungKoroner.setPreferredSize(new java.awt.Dimension(62, 23));
         FormInput.add(JantungKoroner);
-        JantungKoroner.setBounds(488, 210, 90, 23);
+        JantungKoroner.setBounds(530, 210, 70, 23);
 
         jLabel34.setText("Stroke :");
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
-        jLabel34.setBounds(583, 210, 50, 23);
+        jLabel34.setBounds(600, 210, 50, 23);
 
         Stroke.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "0. Tidak", "1. Ya" }));
         Stroke.setName("Stroke"); // NOI18N
         Stroke.setPreferredSize(new java.awt.Dimension(62, 23));
         FormInput.add(Stroke);
-        Stroke.setBounds(637, 210, 90, 23);
+        Stroke.setBounds(657, 210, 70, 23);
 
         jLabel35.setText("RR Istirahat :");
         jLabel35.setName("jLabel35"); // NOI18N
@@ -1171,7 +1201,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         VaskularPerifer.setName("VaskularPerifer"); // NOI18N
         VaskularPerifer.setPreferredSize(new java.awt.Dimension(62, 23));
         FormInput.add(VaskularPerifer);
-        VaskularPerifer.setBounds(149, 240, 90, 23);
+        VaskularPerifer.setBounds(160, 240, 90, 23);
 
         jLabel38.setText("Aritmia :");
         jLabel38.setName("jLabel38"); // NOI18N
@@ -2517,6 +2547,83 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }  
     }//GEN-LAST:event_MnSuratActionPerformed
 
+    private void MnWAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnWAActionPerformed
+        int selectedRow = tbObat.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Silakan pilih satu data surat kontrol terlebih dahulu.");
+            return;
+        }
+
+        int modelRow = tbObat.convertRowIndexToModel(selectedRow);
+        String noRM = Objects.toString(tabMode.getValueAt(modelRow, 3), "").trim();
+        String rawPhone;
+        try (PreparedStatement psNomor = koneksi.prepareStatement(
+                "select no_tlp from pasien where no_rkm_medis=?")) {
+            psNomor.setString(1, noRM);
+            try (ResultSet rsNomor = psNomor.executeQuery()) {
+                if (!rsNomor.next()) {
+                    JOptionPane.showMessageDialog(this, "Data pasien tidak ditemukan untuk No. RM " + noRM + ".");
+                    return;
+                }
+                rawPhone = Objects.toString(rsNomor.getString("no_tlp"), "").trim();
+            }
+        } catch (java.sql.SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal mengambil nomor telepon pasien: " + e.getMessage(),
+                    "Kesalahan", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        String nohp = rawPhone.replaceAll("\\D", "");
+        if (nohp.startsWith("0")) {
+            nohp = "62" + nohp.substring(1);
+        } else if (nohp.startsWith("8")) {
+            nohp = "62" + nohp;
+        }
+        if (nohp.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nomor telepon pasien belum tersedia.");
+            return;
+        }
+
+        String waContent = nohp + "\n\n"
+                + "Salam Sehat! Kami " + akses.getnamars() + "\n"
+                + "mengingatkan kepada Bapak/Ibu/Sdr\n"
+                + "Nama : *" + Objects.toString(tabMode.getValueAt(modelRow, 4), "") + "*\n"
+                + "No.RM : *" + noRM + "*\n"
+                + "untuk kontrol kembali ke:\n"
+                + "Klinik " + Objects.toString(tabMode.getValueAt(modelRow, 14), "") + "\n"
+                + "pada tanggal *" + Objects.toString(tabMode.getValueAt(modelRow, 10), "") + "*\n\n"
+                + "Sebagai kemudahan layanan, bagi peserta BPJS Kesehatan dimohon:\n"
+                + "1. Kontrol sesuai jadwal yang telah ditentukan.\n"
+                + "2. Melakukan pendaftaran melalui aplikasi M-JKN.\n"
+                + "3. Apabila ada kendala dalam pendaftaran online, diharap pada saat ke Rumah Sakit membawa HP Android dengan nomor aktif dan terisi pulsa.\n"
+                + "4. Proses download serta pendaftaran online akan dibantu oleh petugas pendaftaran di Loket 3.\n"
+                + "5. Diharapkan untuk datang sesuai jam buka praktik dokter.\n\n"
+                + "_(Apabila Anda ingin menunda kontrol, segera hubungi nomor ini pada jam kerja 08:00-14:00 WIB. "
+                + "Selambat-lambatnya H-1 sebelum tanggal kontrol.)_\n\n"
+                + "Salam Sehat Insani " + akses.getnamars();
+
+        JTextArea textArea = new JTextArea(waContent);
+        textArea.setEditable(false);
+        textArea.setFont(new Font("Arial", Font.PLAIN, 14));
+        textArea.setMargin(new Insets(10, 10, 10, 10));
+        JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane.setPreferredSize(new Dimension(500, 350));
+
+        boolean copied = false;
+        try {
+            Toolkit.getDefaultToolkit().getSystemClipboard().setContents(
+                    new java.awt.datatransfer.StringSelection(waContent), null);
+            copied = true;
+        } catch (HeadlessException | IllegalStateException | SecurityException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Pesan tidak dapat disalin otomatis. Silakan salin dari pratinjau yang ditampilkan.",
+                    "Clipboard tidak tersedia", JOptionPane.WARNING_MESSAGE);
+        }
+        JOptionPane.showMessageDialog(this, scrollPane,
+                copied ? "Pratinjau Pesan (sudah disalin; kirim secara manual)" : "Pratinjau Pesan WhatsApp",
+                JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_MnWAActionPerformed
+
     private void tbObatKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyReleased
         if(tabMode.getRowCount()!=0){
             if((evt.getKeyCode()==KeyEvent.VK_ENTER)||(evt.getKeyCode()==KeyEvent.VK_UP)||(evt.getKeyCode()==KeyEvent.VK_DOWN)){
@@ -2564,6 +2671,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             });
         } 
     }//GEN-LAST:event_formWindowOpened
+
+    private void RerataTDDiastolikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RerataTDDiastolikActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RerataTDDiastolikActionPerformed
 
     /**
     * @param args the command line arguments
@@ -2623,6 +2734,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.Label LCount1;
     private widget.TextBox LDL;
     private widget.ComboBox MampuAktivitas;
+    private widget.MenuItem MnWA;
     private widget.MenuItem MnSurat;
     private widget.TextBox NmDokter;
     private widget.TextBox NmPasien;
@@ -2751,7 +2863,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     "bridging_surat_kontrol_bpjs.SkorMMRC,bridging_surat_kontrol_bpjs.Eksaserbasi1Tahun,bridging_surat_kontrol_bpjs.MampuAktivitas,"+
                     "bridging_surat_kontrol_bpjs.Epileptik6Bulan,bridging_surat_kontrol_bpjs.EfekSampingOAB,bridging_surat_kontrol_bpjs.HamilMenyusui,"+
                     "bridging_surat_kontrol_bpjs.Remisi,bridging_surat_kontrol_bpjs.TerapiRumatan,bridging_surat_kontrol_bpjs.Usia,bridging_surat_kontrol_bpjs.AsamUrat,"+
-                    "bridging_surat_kontrol_bpjs.RemisiSLE,bridging_surat_kontrol_bpjs.Hamil from bridging_sep inner join bridging_surat_kontrol_bpjs "+
+                    "bridging_surat_kontrol_bpjs.RemisiSLE,bridging_surat_kontrol_bpjs.Hamil,bridging_sep.notelep from bridging_sep inner join bridging_surat_kontrol_bpjs "+
                     "on bridging_surat_kontrol_bpjs.no_sep=bridging_sep.no_sep where bridging_surat_kontrol_bpjs.tgl_surat between ? and ? "+
                     (TCari.getText().trim().equals("")?"":"and (bridging_sep.no_rawat like ? or bridging_sep.no_sep like ? or bridging_sep.no_kartu like ? or "+
                     "bridging_sep.nomr like ? or bridging_sep.nama_pasien like ? or bridging_surat_kontrol_bpjs.no_surat like ? or "+
@@ -2783,7 +2895,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             rs.getString("SesakNapasAktivitas"),rs.getString("NyeriDadaAktivitas"),rs.getString("Terkontrol"),rs.getString("Gejala2xMinggu"),rs.getString("BangunMalam"),
                             rs.getString("KeterbatasanFisik"),rs.getString("FungsiParu"),rs.getString("SkorMMRC"),rs.getString("Eksaserbasi1Tahun"),rs.getString("MampuAktivitas"),
                             rs.getString("Epileptik6Bulan"),rs.getString("EfekSampingOAB"),rs.getString("HamilMenyusui"),rs.getString("Remisi"),rs.getString("TerapiRumatan"),
-                            rs.getString("Usia"),rs.getString("AsamUrat"),rs.getString("RemisiSLE"),rs.getString("Hamil")
+                            rs.getString("Usia"),rs.getString("AsamUrat"),rs.getString("RemisiSLE"),rs.getString("Hamil"),rs.getString("notelep")
                         });                    
                     }
                 } catch (Exception e) {
@@ -2812,7 +2924,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     "bridging_surat_kontrol_bpjs.SkorMMRC,bridging_surat_kontrol_bpjs.Eksaserbasi1Tahun,bridging_surat_kontrol_bpjs.MampuAktivitas,"+
                     "bridging_surat_kontrol_bpjs.Epileptik6Bulan,bridging_surat_kontrol_bpjs.EfekSampingOAB,bridging_surat_kontrol_bpjs.HamilMenyusui,"+
                     "bridging_surat_kontrol_bpjs.Remisi,bridging_surat_kontrol_bpjs.TerapiRumatan,bridging_surat_kontrol_bpjs.Usia,bridging_surat_kontrol_bpjs.AsamUrat,"+
-                    "bridging_surat_kontrol_bpjs.RemisiSLE,bridging_surat_kontrol_bpjs.Hamil from bridging_sep inner join bridging_surat_kontrol_bpjs "+
+                    "bridging_surat_kontrol_bpjs.RemisiSLE,bridging_surat_kontrol_bpjs.Hamil,bridging_sep.notelep from bridging_sep inner join bridging_surat_kontrol_bpjs "+
                     "on bridging_surat_kontrol_bpjs.no_sep=bridging_sep.no_sep where bridging_surat_kontrol_bpjs.tgl_rencana between ? and ? "+
                     (TCari.getText().trim().equals("")?"":"and (bridging_sep.no_rawat like ? or bridging_sep.no_sep like ? or bridging_sep.no_kartu like ? or "+
                     "bridging_sep.nomr like ? or bridging_sep.nama_pasien like ? or bridging_surat_kontrol_bpjs.no_surat like ? or "+
@@ -2844,7 +2956,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             rs.getString("SesakNapasAktivitas"),rs.getString("NyeriDadaAktivitas"),rs.getString("Terkontrol"),rs.getString("Gejala2xMinggu"),rs.getString("BangunMalam"),
                             rs.getString("KeterbatasanFisik"),rs.getString("FungsiParu"),rs.getString("SkorMMRC"),rs.getString("Eksaserbasi1Tahun"),rs.getString("MampuAktivitas"),
                             rs.getString("Epileptik6Bulan"),rs.getString("EfekSampingOAB"),rs.getString("HamilMenyusui"),rs.getString("Remisi"),rs.getString("TerapiRumatan"),
-                            rs.getString("Usia"),rs.getString("AsamUrat"),rs.getString("RemisiSLE"),rs.getString("Hamil")
+                            rs.getString("Usia"),rs.getString("AsamUrat"),rs.getString("RemisiSLE"),rs.getString("Hamil"),rs.getString("notelep")
                         });                    
                     }
                 } catch (Exception e) {

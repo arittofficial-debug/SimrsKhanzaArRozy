@@ -3,7 +3,11 @@
     
   </head>
   <body>
+<<<<<<< HEAD
     <table width="100%" border="0" align="left" cellpadding="3px" cellspacing="0" class="tbl_form">
+=======
+    <table width="1870px" border="0" align="left" cellpadding="3px" cellspacing="0" class="tbl_form">
+>>>>>>> user-old
       <tr class="head">
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="27px">
           No.
@@ -11,23 +15,73 @@
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="110px">
           Tanggal
         </td>
+<<<<<<< HEAD
+=======
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="50px">
+          Shift
+        </td>
+>>>>>>> user-old
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="100px">
           No.Rawat/No.Nota
         </td>
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="220px">
           Nama Pasien
         </td>
+<<<<<<< HEAD
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="100px">
           Jenis/Cara Bayar
         </td>
+=======
+>>>>>>> user-old
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="80px">
           Pembayaran
         </td>
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
           Petugas
         </td>
+<<<<<<< HEAD
         <td valign="middle" bgcolor="#FFFAFA" align="center" width="400px">
           Akun Bayar
+=======
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK BCA
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK BJB
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK BNI
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK BRI
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK CENTRAL ASIA
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK DKI
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK JATENG
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK MANDIRI
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BANK NAGARI
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          BRI VIRTUAL ACCOUNT
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          KAS BENDAHARA
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          KAS KASIR
+        </td>
+        <td valign="middle" bgcolor="#FFFAFA" align="center" width="130px">
+          KAS KECIL
+>>>>>>> user-old
         </td>
       </tr>
       <tr class="isi">
@@ -35,6 +89,7 @@
           1
         </td>
         <td valign="middle" align="center">
+<<<<<<< HEAD
           2025-04-28 09:50:50.0
         </td>
         <td valign="middle" align="center">
@@ -984,10 +1039,20 @@
         </td>
         <td valign="middle" align="center">
           PJ20260107001
+=======
+          2025-05-06 19:47:05.0
+        </td>
+        <td valign="middle" align="center">
+          Malam
+        </td>
+        <td valign="middle" align="center">
+          2025/05/06/RI0001
+>>>>>>> user-old
         </td>
         <td valign="middle" align="left">
           RIDWAN HALIM
         </td>
+<<<<<<< HEAD
         <td valign="middle" align="center">
           Penjualan Apotek
         </td>
@@ -3028,10 +3093,15 @@
         </td>
         <td valign="middle" align="right">
           630.766
+=======
+        <td valign="middle" align="right">
+          7,183,000
+>>>>>>> user-old
         </td>
         <td valign="middle" align="left">
           Admin Utama
         </td>
+<<<<<<< HEAD
         <td>
           <table width="100%" border="0" align="left" cellpadding="3px" cellspacing="0" class="tbl_form">
             <tr class="isi">
@@ -3522,12 +3592,53 @@
               </td>
             </tr>
           </table>
+=======
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          7,183,000
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+>>>>>>> user-old
         </td>
       </tr>
       <tr class="isi">
         <td valign="middle" align="center">
           
         </td>
+<<<<<<< HEAD
         <td valign="middle" align="left" colspan="6">
           Total BANK CENTRAL ASIA
         </td>
@@ -3599,6 +3710,64 @@
         </td>
         <td valign="middle" align="right">
           <b>251.770.471</b>
+=======
+        <td valign="middle" align="right">
+          Total :
+        </td>
+        <td valign="middle" align="center">
+          
+        </td>
+        <td valign="middle" align="center">
+          
+        </td>
+        <td valign="middle" align="left">
+          
+        </td>
+        <td valign="middle" align="right">
+          7,183,000
+        </td>
+        <td valign="middle" align="left">
+          
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          7,183,000
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+        </td>
+        <td valign="middle" align="right">
+          0
+>>>>>>> user-old
         </td>
       </tr>
     </table>

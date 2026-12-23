@@ -2943,6 +2943,10 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                 public void windowClosing(WindowEvent e) {}
                 @Override
                 public void windowClosed(WindowEvent e) {
+                    //kotak kode ICD di form ikut diperbarui setelah input diagnosa, agar kode lama tidak tersimpan lagi saat Edit
+                    if(!TNoRw.getText().trim().equals("")){
+                        isiKodeDariRiwayat();
+                    }
                     runBackground(() ->tampil());
                 }
                 @Override
@@ -3945,6 +3949,69 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             KdPj.setText(tbObat.getValueAt(tbObat.getSelectedRow(),52).toString());     
             CaraBayar.setText(tbObat.getValueAt(tbObat.getSelectedRow(),53).toString());  
             Valid.SetTgl2(Kontrol,tbObat.getValueAt(tbObat.getSelectedRow(),50).toString());
+            //kode ICD diambil dari riwayat diagnosa & prosedur supaya tidak memakai kode lama yang tersimpan di resume
+            isiKodeDariRiwayat();
+        }
+    }
+    
+    //mengisi kotak kode ICD 10 & ICD 9 sesuai urut (prioritas) di riwayat diagnosa & prosedur pasien (status Ranap)
+    //hanya diisi bila riwayatnya ada, teks diagnosa/prosedur dari dokter tidak diubah
+    private void isiKodeDariRiwayat() {
+        String[] kddiagnosa={"","","","",""},kdprosedur={"","","",""};
+        boolean adadiagnosa=false,adaprosedur=false;
+        try {
+            PreparedStatement psriwayat=koneksi.prepareStatement(
+                    "select diagnosa_pasien.kd_penyakit,diagnosa_pasien.prioritas from diagnosa_pasien "+
+                    "where diagnosa_pasien.no_rawat=? and diagnosa_pasien.status='Ranap' order by diagnosa_pasien.prioritas,diagnosa_pasien.kd_penyakit");
+            try {
+                psriwayat.setString(1,TNoRw.getText());
+                ResultSet rsriwayat=psriwayat.executeQuery();
+                int posisi=0;
+                while(rsriwayat.next()){
+                    adadiagnosa=true;
+                    if(posisi<5){
+                        kddiagnosa[posisi]=rsriwayat.getString("kd_penyakit");
+                        posisi++;
+                    }
+                }
+                rsriwayat.close();
+            } finally{
+                psriwayat.close();
+            }
+            psriwayat=koneksi.prepareStatement(
+                    "select prosedur_pasien.kode,prosedur_pasien.prioritas from prosedur_pasien "+
+                    "where prosedur_pasien.no_rawat=? and prosedur_pasien.status='Ranap' order by prosedur_pasien.prioritas,prosedur_pasien.kode");
+            try {
+                psriwayat.setString(1,TNoRw.getText());
+                ResultSet rsriwayat=psriwayat.executeQuery();
+                int posisi=0;
+                while(rsriwayat.next()){
+                    adaprosedur=true;
+                    if(posisi<4){
+                        kdprosedur[posisi]=rsriwayat.getString("kode");
+                        posisi++;
+                    }
+                }
+                rsriwayat.close();
+            } finally{
+                psriwayat.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Kode Riwayat : "+e);
+            return;
+        }
+        if(adadiagnosa){
+            KodeDiagnosaUtama.setText(kddiagnosa[0]);
+            KodeDiagnosaSekunder1.setText(kddiagnosa[1]);
+            KodeDiagnosaSekunder2.setText(kddiagnosa[2]);
+            KodeDiagnosaSekunder3.setText(kddiagnosa[3]);
+            KodeDiagnosaSekunder4.setText(kddiagnosa[4]);
+        }
+        if(adaprosedur){
+            KodeProsedurUtama.setText(kdprosedur[0]);
+            KodeProsedurSekunder1.setText(kdprosedur[1]);
+            KodeProsedurSekunder2.setText(kdprosedur[2]);
+            KodeProsedurSekunder3.setText(kdprosedur[3]);
         }
     }
     

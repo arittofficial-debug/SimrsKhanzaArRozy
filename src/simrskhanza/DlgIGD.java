@@ -358,7 +358,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         setSize(885,674);
 
         Object[] row={"P","No.Reg","No.Rawat","Tanggal","Jam","Kd.Dokter","Dokter Dituju","Nomer RM",
-            "Pasien","J.K.","Umur","Poliklinik","Penanggung Jawab","Alamat P.J.","Hubungan dg P.J.",
+            "Pasien","J.K.","Umur","Poli","Penanggung Jawab","Alamat P.J.","Hubungan dg P.J.",
             "Biaya Regristrasi","Status","Jenis Bayar","Stts Rawat","Kd PJ","Status Bayar"};
         tabMode=new DefaultTableModel(null,row){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
@@ -403,15 +403,15 @@ public final class DlgIGD extends javax.swing.JDialog {
             }else if(i==6){
                 column.setPreferredWidth(200);
             }else if(i==7){
-                column.setPreferredWidth(70);
+                column.setPreferredWidth(60);
             }else if(i==8){
                 column.setPreferredWidth(200);
             }else if(i==9){
                 column.setPreferredWidth(30);
             }else if(i==10){
-                column.setPreferredWidth(50);
+                column.setPreferredWidth(30);
             }else if(i==11){
-                column.setPreferredWidth(140);
+                column.setPreferredWidth(30);
             }else if(i==12){
                 column.setPreferredWidth(140);
             }else if(i==13){
@@ -423,7 +423,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }else if(i==16){
                 column.setPreferredWidth(50);
             }else if(i==17){
-                column.setPreferredWidth(80);
+                column.setPreferredWidth(150);
             }else if(i==18){
                 column.setPreferredWidth(70);
             }else if(i==19){
@@ -434,6 +434,10 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         }
         tbPetugas.setDefaultRenderer(Object.class, new WarnaTable());
+        tbPetugas.getColumnModel().getColumn(17).setPreferredWidth(150);
+        tbPetugas.getColumnModel().getColumn(17).setCellRenderer(
+                new RendererJenisBayar(koneksi, new WarnaTable(), 2, "2")
+        );
 
         TNoReg.setDocument(new batasInput((byte)8).getKata(TNoReg));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));

@@ -26,6 +26,10 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.sql.PreparedStatement;
+import org.springframework.web.client.HttpClientErrorException;
+
 
 /**
  *
@@ -248,344 +252,762 @@ public class frmUtama extends javax.swing.JFrame {
         new Timer(1000, taskPerformer).start();
     }
     
-    private void encounter() {
-        try{
-            ps=koneksi.prepareStatement(
-                   "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,pasien.nm_pasien,pasien.no_ktp,reg_periksa.kd_poli,"+
-                   "pegawai.nama,pegawai.no_ktp as ktpdokter,poliklinik.nm_poli,satu_sehat_mapping_lokasi_ralan.id_lokasi_satusehat,"+
-                   "reg_periksa.status_lanjut,concat(reg_periksa.tgl_registrasi,'T',reg_periksa.jam_reg,'+07:00') as pulang,ifnull(satu_sehat_encounter.id_encounter,'') as id_encounter "+
-                   "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join pegawai on pegawai.nik=reg_periksa.kd_dokter "+
-                   "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join satu_sehat_mapping_lokasi_ralan on satu_sehat_mapping_lokasi_ralan.kd_poli=poliklinik.kd_poli "+
-                   "left join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
-                   "where reg_periksa.status_bayar='Sudah Bayar' and reg_periksa.tgl_registrasi between ? and ?");
+    private String ambilRuleNumber(String responseJson) {
             try {
-                ps.setString(1,Tanggal1.getText());
-                ps.setString(2,Tanggal2.getText());
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktpdokter").equals(""))&&rs.getString("id_encounter").equals("")){
+                JsonNode node = mapper.readTree(responseJson);
+                JsonNode issue = node.path("issue");
+
+                if (issue.isArray() && issue.size() > 0) {
+                    JsonNode details = issue.get(0).path("details").path("text");
+                    String text = details.asText();
+
+                    java.util.regex.Matcher m =
+                        java.util.regex.Pattern.compile("RuleNumber:\\s*(\\d+)")
+                            .matcher(text);
+
+                    if (m.find()) {
+                        return m.group(1);
+                    }
+                }
+            } catch (Exception e) {
+            }
+
+            return null;
+        }
+
+        private String ambilMessageSatuSehat(String responseJson) {
+        try {
+            JsonNode node = mapper.readTree(responseJson);
+            JsonNode issue = node.path("issue");
+
+            if (issue.isArray() && issue.size() > 0) {
+                return issue.get(0)
+                           .path("details")
+                           .path("text")
+                           .asText();
+            }
+        } catch (Exception e) {
+        }
+
+        return null;
+    }
+    
+    private void logErrorSatuSehat(
+            String noRawat,
+            String resourceType,
+            String action,
+            String endpoint,
+            String requestJson,
+            HttpClientErrorException e) {
+        
+        TeksArea.append(">>> logErrorSatuSehat TERPANGGIL <<<\n");
+
+        String responseJson = e.getResponseBodyAsString();
+
+        simpanLogSatuSehat(
+            noRawat,
+            resourceType,
+            action,
+            endpoint,
+            null,
+            e.getStatusCode().value(),
+            "GAGAL",
+            ambilRuleNumber(responseJson),
+            ambilMessageSatuSehat(responseJson),
+            requestJson,
+            responseJson,
+            e.toString()
+        );
+    }
+    
+    private void simpanLogSatuSehat(
+            String noRawat,
+            String resourceType,
+            String action,
+            String endpoint,
+            String satusehatId,
+            Integer httpStatus,
+            String statusKirim,
+            String ruleNumber,
+            String message,
+            String requestJson,
+            String responseJson,
+            String error) {
+
+        PreparedStatement psCek = null;
+        PreparedStatement psLog = null;
+        ResultSet rsCek = null;
+
+        try {
+
+            // =========================================================
+            // CEK LOG DUPLIKAT
+            // =========================================================
+
+            String sqlCek;
+
+            if ("GAGAL".equals(statusKirim)) {
+
+                if (ruleNumber != null && !ruleNumber.trim().equals("")) {
+
+                    // GAGAL + RuleNumber
+                    sqlCek =
+                        "select id from satu_sehat_log " +
+                        "where no_rawat=? " +
+                        "and resource_type=? " +
+                        "and action=? " +
+                        "and status_kirim='GAGAL' " +
+                        "and rule_number=? " +
+                        "limit 1";
+
+                    psCek = koneksi.prepareStatement(sqlCek);
+
+                    psCek.setString(1, noRawat);
+                    psCek.setString(2, resourceType);
+                    psCek.setString(3, action);
+                    psCek.setString(4, ruleNumber);
+
+                } else {
+
+                    // GAGAL tanpa RuleNumber
+                    // gunakan message sebagai identitas duplicate
+                    sqlCek =
+                        "select id from satu_sehat_log " +
+                        "where no_rawat=? " +
+                        "and resource_type=? " +
+                        "and action=? " +
+                        "and status_kirim='GAGAL' " +
+                        "and message=? " +
+                        "limit 1";
+
+                    psCek = koneksi.prepareStatement(sqlCek);
+
+                    psCek.setString(1, noRawat);
+                    psCek.setString(2, resourceType);
+                    psCek.setString(3, action);
+                    psCek.setString(4, message);
+                }
+
+            } else if ("BERHASIL".equals(statusKirim)) {
+
+                // Untuk sementara tetap seperti sekarang
+                sqlCek =
+                    "select id from satu_sehat_log " +
+                    "where no_rawat=? " +
+                    "and resource_type=? " +
+                    "and action=? " +
+                    "and status_kirim='BERHASIL' " +
+                    "limit 1";
+
+                psCek = koneksi.prepareStatement(sqlCek);
+
+                psCek.setString(1, noRawat);
+                psCek.setString(2, resourceType);
+                psCek.setString(3, action);
+            }
+
+            // =========================================================
+            // KALAU SUDAH ADA → JANGAN INSERT
+            // =========================================================
+
+            if (psCek != null) {
+
+                rsCek = psCek.executeQuery();
+
+                if (rsCek.next()) {
+
+                    System.out.println(
+                        "Log SATUSEHAT sudah ada, tidak disimpan lagi : "
+                        + noRawat
+                        + " | "
+                        + resourceType
+                        + " | "
+                        + action
+                        + " | "
+                        + statusKirim
+                        + " | RuleNumber="
+                        + ruleNumber
+                    );
+
+                    return;
+                }
+            }
+
+            // =========================================================
+            // INSERT LOG
+            // =========================================================
+
+            psLog = koneksi.prepareStatement(
+                "insert into satu_sehat_log (" +
+                "no_rawat,resource_type,action,endpoint,satusehat_id," +
+                "http_status,status_kirim,rule_number,message," +
+                "request_json,response_json,error" +
+                ") values (?,?,?,?,?,?,?,?,?,?,?,?)"
+            );
+
+            psLog.setString(1, noRawat);
+            psLog.setString(2, resourceType);
+            psLog.setString(3, action);
+            psLog.setString(4, endpoint);
+            psLog.setString(5, satusehatId);
+
+            if (httpStatus == null) {
+                psLog.setNull(6, java.sql.Types.SMALLINT);
+            } else {
+                psLog.setInt(6, httpStatus);
+            }
+
+            psLog.setString(7, statusKirim);
+            psLog.setString(8, ruleNumber);
+            psLog.setString(9, message);
+            psLog.setString(10, requestJson);
+            psLog.setString(11, responseJson);
+            psLog.setString(12, error);
+
+            psLog.executeUpdate();
+
+            System.out.println(
+                "Log SATUSEHAT berhasil disimpan : "
+                + noRawat
+                + " | "
+                + resourceType
+                + " | "
+                + action
+                + " | "
+                + statusKirim
+                + " | RuleNumber="
+                + ruleNumber
+            );
+
+        } catch (Exception e) {
+
+            System.out.println(
+                "Gagal menyimpan log SATUSEHAT : " + e
+            );
+
+            e.printStackTrace();
+
+        } finally {
+
+            if (rsCek != null) {
+                try {
+                    rsCek.close();
+                } catch (Exception e) {
+                }
+            }
+
+            if (psCek != null) {
+                try {
+                    psCek.close();
+                } catch (Exception e) {
+                }
+            }
+
+            if (psLog != null) {
+                try {
+                    psLog.close();
+                } catch (Exception e) {
+                }
+            }
+        }
+    }
+
+    private void encounter() {
+        try {
+            ps = koneksi.prepareStatement(
+                "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,pasien.nm_pasien,pasien.no_ktp,reg_periksa.kd_poli,"
+                + "pegawai.nama,pegawai.no_ktp as ktpdokter,poliklinik.nm_poli,satu_sehat_mapping_lokasi_ralan.id_lokasi_satusehat,"
+                + "reg_periksa.status_lanjut,concat(reg_periksa.tgl_registrasi,'T',reg_periksa.jam_reg,'+07:00') as pulang,"
+                + "ifnull(satu_sehat_encounter.id_encounter,'') as id_encounter "
+                + "from reg_periksa "
+                + "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
+                + "inner join pegawai on pegawai.nik=reg_periksa.kd_dokter "
+                + "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli "
+                + "inner join satu_sehat_mapping_lokasi_ralan on satu_sehat_mapping_lokasi_ralan.kd_poli=poliklinik.kd_poli "
+                + "left join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "
+                + "where reg_periksa.status_bayar='Sudah Bayar' "
+                + "and reg_periksa.tgl_registrasi between ? and ?"
+            );
+
+            try {
+                ps.setString(1, Tanggal1.getText());
+                ps.setString(2, Tanggal2.getText());
+                rs = ps.executeQuery();
+
+                while (rs.next()) {
+
+                    // =========================
+                    // POST ENCOUNTER
+                    // =========================
+                    if (!rs.getString("no_ktp").equals("")
+                            && !rs.getString("ktpdokter").equals("")
+                            && rs.getString("id_encounter").equals("")) {
+
                         try {
-                            idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
-                            idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
-                            try{
+                            idpraktisi = cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
+                            idpasien = cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
+
+                            try {
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                                if(rs.getString("kd_poli").equals("IGDK")){
-                                    json = "{" +
-                                                "\"resourceType\": \"Encounter\"," +
-                                                "\"status\": \"arrived\"," +
-                                                "\"class\": {" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                                                    "\"code\": \"EMER\"," +
-                                                    "\"display\": \"emergency\"" +
-                                                "}," +
-                                                "\"subject\": {" +
-                                                    "\"reference\": \"Patient/"+idpasien+"\"," +
-                                                    "\"display\": \""+rs.getString("nm_pasien")+"\"" +
-                                                "}," +
-                                                "\"participant\": [" +
-                                                    "{" +
-                                                        "\"type\": [" +
-                                                            "{" +
-                                                                "\"coding\": [" +
-                                                                    "{" +
-                                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\"," +
-                                                                        "\"code\": \"ATND\"," +
-                                                                        "\"display\": \"attender\"" +
-                                                                    "}" +
-                                                                "]" +
-                                                            "}" +
-                                                        "]," +
-                                                        "\"individual\": {" +
-                                                            "\"reference\": \"Practitioner/"+idpraktisi+"\"," +
-                                                            "\"display\": \""+rs.getString("nama")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"period\": {" +
-                                                    "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"" +
-                                                "}," +
-                                                "\"location\": [" +
-                                                    "{" +
-                                                        "\"location\": {" +
-                                                            "\"reference\": \"Location/"+rs.getString("id_lokasi_satusehat")+"\"," +
-                                                            "\"display\": \""+rs.getString("nm_poli")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"statusHistory\": [" +
-                                                    "{" +
-                                                        "\"status\": \"arrived\"," +
-                                                        "\"period\": {" +
-                                                            "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"," +
-                                                            "\"end\": \""+rs.getString("pulang")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
-                                                "}," +
-                                                "\"identifier\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                                        "\"value\": \""+rs.getString("no_rawat")+"\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}";
-                                }else{
-                                    json = "{" +
-                                                "\"resourceType\": \"Encounter\"," +
-                                                "\"status\": \"arrived\"," +
-                                                "\"class\": {" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                                                    "\"code\": \""+(rs.getString("status_lanjut").equals("Ralan")?"AMB":"IMP")+"\"," +
-                                                    "\"display\": \""+(rs.getString("status_lanjut").equals("Ralan")?"ambulatory":"inpatient encounter")+"\"" +
-                                                "}," +
-                                                "\"subject\": {" +
-                                                    "\"reference\": \"Patient/"+idpasien+"\"," +
-                                                    "\"display\": \""+rs.getString("nm_pasien")+"\"" +
-                                                "}," +
-                                                "\"participant\": [" +
-                                                    "{" +
-                                                        "\"type\": [" +
-                                                            "{" +
-                                                                "\"coding\": [" +
-                                                                    "{" +
-                                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\"," +
-                                                                        "\"code\": \"ATND\"," +
-                                                                        "\"display\": \"attender\"" +
-                                                                    "}" +
-                                                                "]" +
-                                                            "}" +
-                                                        "]," +
-                                                        "\"individual\": {" +
-                                                            "\"reference\": \"Practitioner/"+idpraktisi+"\"," +
-                                                            "\"display\": \""+rs.getString("nama")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"period\": {" +
-                                                    "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"" +
-                                                "}," +
-                                                "\"location\": [" +
-                                                    "{" +
-                                                        "\"location\": {" +
-                                                            "\"reference\": \"Location/"+rs.getString("id_lokasi_satusehat")+"\"," +
-                                                            "\"display\": \""+rs.getString("nm_poli")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"statusHistory\": [" +
-                                                    "{" +
-                                                        "\"status\": \"arrived\"," +
-                                                        "\"period\": {" +
-                                                            "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"," +
-                                                            "\"end\": \""+rs.getString("pulang")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
-                                                "}," +
-                                                "\"identifier\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                                        "\"value\": \""+rs.getString("no_rawat")+"\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}";
+                                headers.add(
+                                    "Authorization",
+                                    "Bearer " + api.TokenSatuSehat()
+                                );
+
+                                if (rs.getString("kd_poli").equals("IGDK")) {
+
+                                    json =
+                                        "{"
+                                        + "\"resourceType\":\"Encounter\","
+                                        + "\"status\":\"arrived\","
+                                        + "\"class\":{"
+                                            + "\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ActCode\","
+                                            + "\"code\":\"EMER\","
+                                            + "\"display\":\"emergency\""
+                                        + "},"
+                                        + "\"subject\":{"
+                                            + "\"reference\":\"Patient/" + idpasien + "\","
+                                            + "\"display\":\"" + rs.getString("nm_pasien") + "\""
+                                        + "},"
+                                        + "\"participant\":[{"
+                                            + "\"type\":[{"
+                                                + "\"coding\":[{"
+                                                    + "\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\","
+                                                    + "\"code\":\"ATND\","
+                                                    + "\"display\":\"attender\""
+                                                + "}]"
+                                            + "}],"
+                                            + "\"individual\":{"
+                                                + "\"reference\":\"Practitioner/" + idpraktisi + "\","
+                                                + "\"display\":\"" + rs.getString("nama") + "\""
+                                            + "}"
+                                        + "}],"
+                                        + "\"period\":{"
+                                            + "\"start\":\""
+                                            + rs.getString("tgl_registrasi")
+                                            + "T"
+                                            + rs.getString("jam_reg")
+                                            + "+07:00\""
+                                        + "},"
+                                        + "\"location\":[{"
+                                            + "\"location\":{"
+                                                + "\"reference\":\"Location/"
+                                                + rs.getString("id_lokasi_satusehat")
+                                                + "\","
+                                                + "\"display\":\""
+                                                + rs.getString("nm_poli")
+                                                + "\""
+                                            + "}"
+                                        + "}],"
+                                        + "\"statusHistory\":[{"
+                                            + "\"status\":\"arrived\","
+                                            + "\"period\":{"
+                                                + "\"start\":\""
+                                                + rs.getString("tgl_registrasi")
+                                                + "T"
+                                                + rs.getString("jam_reg")
+                                                + "+07:00\","
+                                                + "\"end\":\""
+                                                + rs.getString("pulang")
+                                                + "\""
+                                            + "}"
+                                        + "}],"
+                                        + "\"serviceProvider\":{"
+                                            + "\"reference\":\"Organization/"
+                                            + koneksiDB.IDSATUSEHAT()
+                                            + "\""
+                                        + "},"
+                                        + "\"identifier\":[{"
+                                            + "\"system\":\"http://sys-ids.kemkes.go.id/encounter/"
+                                            + koneksiDB.IDSATUSEHAT()
+                                            + "\","
+                                            + "\"value\":\""
+                                            + rs.getString("no_rawat")
+                                            + "\""
+                                        + "}]"
+                                        + "}";
+
+                                } else {
+
+                                    json =
+                                        "{"
+                                        + "\"resourceType\":\"Encounter\","
+                                        + "\"status\":\"arrived\","
+                                        + "\"class\":{"
+                                            + "\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ActCode\","
+                                            + "\"code\":\""
+                                            + (rs.getString("status_lanjut").equals("Ralan") ? "AMB" : "IMP")
+                                            + "\","
+                                            + "\"display\":\""
+                                            + (rs.getString("status_lanjut").equals("Ralan")
+                                                ? "ambulatory"
+                                                : "inpatient encounter")
+                                            + "\""
+                                        + "},"
+                                        + "\"subject\":{"
+                                            + "\"reference\":\"Patient/" + idpasien + "\","
+                                            + "\"display\":\"" + rs.getString("nm_pasien") + "\""
+                                        + "},"
+                                        + "\"participant\":[{"
+                                            + "\"type\":[{"
+                                                + "\"coding\":[{"
+                                                    + "\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\","
+                                                    + "\"code\":\"ATND\","
+                                                    + "\"display\":\"attender\""
+                                                + "}]"
+                                            + "}],"
+                                            + "\"individual\":{"
+                                                + "\"reference\":\"Practitioner/" + idpraktisi + "\","
+                                                + "\"display\":\"" + rs.getString("nama") + "\""
+                                            + "}"
+                                        + "}],"
+                                        + "\"period\":{"
+                                            + "\"start\":\""
+                                            + rs.getString("tgl_registrasi")
+                                            + "T"
+                                            + rs.getString("jam_reg")
+                                            + "+07:00\""
+                                        + "},"
+                                        + "\"location\":[{"
+                                            + "\"location\":{"
+                                                + "\"reference\":\"Location/"
+                                                + rs.getString("id_lokasi_satusehat")
+                                                + "\","
+                                                + "\"display\":\""
+                                                + rs.getString("nm_poli")
+                                                + "\""
+                                            + "}"
+                                        + "}],"
+                                        + "\"statusHistory\":[{"
+                                            + "\"status\":\"arrived\","
+                                            + "\"period\":{"
+                                                + "\"start\":\""
+                                                + rs.getString("tgl_registrasi")
+                                                + "T"
+                                                + rs.getString("jam_reg")
+                                                + "+07:00\","
+                                                + "\"end\":\""
+                                                + rs.getString("pulang")
+                                                + "\""
+                                            + "}"
+                                        + "}],"
+                                        + "\"serviceProvider\":{"
+                                            + "\"reference\":\"Organization/"
+                                            + koneksiDB.IDSATUSEHAT()
+                                            + "\""
+                                        + "},"
+                                        + "\"identifier\":[{"
+                                            + "\"system\":\"http://sys-ids.kemkes.go.id/encounter/"
+                                            + koneksiDB.IDSATUSEHAT()
+                                            + "\","
+                                            + "\"value\":\""
+                                            + rs.getString("no_rawat")
+                                            + "\""
+                                        + "}]"
+                                        + "}";
                                 }
-                                    
-                                TeksArea.append("URL : "+link+"/Encounter\n");
-                                TeksArea.append("Request JSON : "+json+"\n");
-                                requestEntity = new HttpEntity(json,headers);
-                                json=api.getRest().exchange(link+"/Encounter", HttpMethod.POST, requestEntity, String.class).getBody();
-                                TeksArea.append("Result JSON : "+json+"\n");
+
+                                TeksArea.append("URL : " + link + "/Encounter\n");
+                                TeksArea.append("Request JSON : " + json + "\n");
+
+                                requestEntity = new HttpEntity(json, headers);
+
+                                json = api.getRest().exchange(
+                                    link + "/Encounter",
+                                    HttpMethod.POST,
+                                    requestEntity,
+                                    String.class
+                                ).getBody();
+
+                                TeksArea.append("Result JSON : " + json + "\n");
+
                                 root = mapper.readTree(json);
                                 response = root.path("id");
-                                if(!response.asText().equals("")){
-                                    Sequel.menyimpan2("satu_sehat_encounter","?,?","No.Rawat",2,new String[]{
-                                        rs.getString("no_rawat"),response.asText()
-                                    });
+
+                                if (!response.asText().equals("")) {
+
+                                    Sequel.menyimpan2(
+                                        "satu_sehat_encounter",
+                                        "?,?",
+                                        "No.Rawat",
+                                        2,
+                                        new String[]{
+                                            rs.getString("no_rawat"),
+                                            response.asText()
+                                        }
+                                    );
+
+                                    simpanLogSatuSehat(
+                                        rs.getString("no_rawat"),
+                                        "Encounter",
+                                        "POST",
+                                        link + "/Encounter",
+                                        response.asText(),
+                                        200,
+                                        "BERHASIL",
+                                        null,
+                                        "Encounter berhasil dikirim",
+                                        requestEntity.getBody().toString(),
+                                        json,
+                                        null
+                                    );
                                 }
-                            }catch(Exception ea){
-                                TeksArea.append("Notifikasi Bridging : "+ea);
+
+                            } catch (HttpClientErrorException ea) {
+
+                                TeksArea.append(
+                                    "Response Error : "
+                                    + ea.getResponseBodyAsString()
+                                    + "\n"
+                                );
+
+                                TeksArea.append(
+                                    "HTTP Status : "
+                                    + ea.getStatusCode()
+                                    + "\n"
+                                );
+
+                                logErrorSatuSehat(
+                                    rs.getString("no_rawat"),
+                                    "Encounter",
+                                    "POST",
+                                    link + "/Encounter",
+                                    requestEntity.getBody().toString(),
+                                    ea
+                                );
+
+                                TeksArea.append("Notifikasi Bridging : " + ea);
+
+                            } catch (Exception ea) {
+
+                                TeksArea.append(
+                                    "Notifikasi Bridging : " + ea
+                                );
                             }
+
                         } catch (Exception ef) {
-                            System.out.println("Notifikasi : "+ef);
+                            System.out.println("Notifikasi : " + ef);
                         }
-                    }else{
+
+                    // =========================
+                    // PUT ENCOUNTER
+                    // =========================
+                    } else {
+
                         try {
-                            idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
-                            idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
-                            try{
+                            idpraktisi = cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
+                            idpasien = cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
+
+                            try {
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
-                                headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                                if(rs.getString("kd_poli").equals("IGDK")){
-                                    json = "{" +
-                                                "\"resourceType\": \"Encounter\"," +
-                                                "\"id\": \""+rs.getString("id_encounter")+"\"," +
-                                                "\"status\": \"finished\"," +
-                                                "\"class\": {" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                                                    "\"code\": \"EMER\"," +
-                                                    "\"display\": \"emergency\"" +
-                                                "}," +
-                                                "\"subject\": {" +
-                                                    "\"reference\": \"Patient/"+idpasien+"\"," +
-                                                    "\"display\": \""+rs.getString("nm_pasien")+"\"" +
-                                                "}," +
-                                                "\"participant\": [" +
-                                                    "{" +
-                                                        "\"type\": [" +
-                                                            "{" +
-                                                                "\"coding\": [" +
-                                                                    "{" +
-                                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\"," +
-                                                                        "\"code\": \"ATND\"," +
-                                                                        "\"display\": \"attender\"" +
-                                                                    "}" +
-                                                                "]" +
-                                                            "}" +
-                                                        "]," +
-                                                        "\"individual\": {" +
-                                                            "\"reference\": \"Practitioner/"+idpraktisi+"\"," +
-                                                            "\"display\": \""+rs.getString("nama")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"period\": {" +
-                                                    "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"" +
-                                                "}," +
-                                                "\"location\": [" +
-                                                    "{" +
-                                                        "\"location\": {" +
-                                                            "\"reference\": \"Location/"+rs.getString("id_lokasi_satusehat")+"\"," +
-                                                            "\"display\": \""+rs.getString("nm_poli")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"statusHistory\": [" +
-                                                    "{" +
-                                                        "\"status\": \"arrived\"," +
-                                                        "\"period\": {" +
-                                                            "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"," +
-                                                            "\"end\": \""+rs.getString("pulang")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
-                                                "}," +
-                                                "\"identifier\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                                        "\"value\": \""+rs.getString("no_rawat")+"\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}";
-                                }else{
-                                    json = "{" +
-                                                "\"resourceType\": \"Encounter\"," +
-                                                "\"id\": \""+rs.getString("id_encounter")+"\"," +
-                                                "\"status\": \"finished\"," +
-                                                "\"class\": {" +
-                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                                                    "\"code\": \""+(rs.getString("status_lanjut").equals("Ralan")?"AMB":"IMP")+"\"," +
-                                                    "\"display\": \""+(rs.getString("status_lanjut").equals("Ralan")?"ambulatory":"inpatient encounter")+"\"" +
-                                                "}," +
-                                                "\"subject\": {" +
-                                                    "\"reference\": \"Patient/"+idpasien+"\"," +
-                                                    "\"display\": \""+rs.getString("nm_pasien")+"\"" +
-                                                "}," +
-                                                "\"participant\": [" +
-                                                    "{" +
-                                                        "\"type\": [" +
-                                                            "{" +
-                                                                "\"coding\": [" +
-                                                                    "{" +
-                                                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\"," +
-                                                                        "\"code\": \"ATND\"," +
-                                                                        "\"display\": \"attender\"" +
-                                                                    "}" +
-                                                                "]" +
-                                                            "}" +
-                                                        "]," +
-                                                        "\"individual\": {" +
-                                                            "\"reference\": \"Practitioner/"+idpraktisi+"\"," +
-                                                            "\"display\": \""+rs.getString("nama")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"period\": {" +
-                                                    "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"" +
-                                                "}," +
-                                                "\"location\": [" +
-                                                    "{" +
-                                                        "\"location\": {" +
-                                                            "\"reference\": \"Location/"+rs.getString("id_lokasi_satusehat")+"\"," +
-                                                            "\"display\": \""+rs.getString("nm_poli")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"statusHistory\": [" +
-                                                    "{" +
-                                                        "\"status\": \"arrived\"," +
-                                                        "\"period\": {" +
-                                                            "\"start\": \""+rs.getString("tgl_registrasi")+"T"+rs.getString("jam_reg")+"+07:00"+"\"," +
-                                                            "\"end\": \""+rs.getString("pulang")+"\"" +
-                                                        "}" +
-                                                    "}" +
-                                                "]," +
-                                                "\"serviceProvider\": {" +
-                                                    "\"reference\": \"Organization/"+koneksiDB.IDSATUSEHAT()+"\"" +
-                                                "}," +
-                                                "\"identifier\": [" +
-                                                    "{" +
-                                                        "\"system\": \"http://sys-ids.kemkes.go.id/encounter/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                                        "\"value\": \""+rs.getString("no_rawat")+"\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}";
+                                headers.add(
+                                    "Authorization",
+                                    "Bearer " + api.TokenSatuSehat()
+                                );
+
+                                String statusClass = rs.getString("status_lanjut").equals("Ralan")
+                                    ? "AMB"
+                                    : "IMP";
+
+                                String displayClass = rs.getString("status_lanjut").equals("Ralan")
+                                    ? "ambulatory"
+                                    : "inpatient encounter";
+
+                                if (rs.getString("kd_poli").equals("IGDK")) {
+                                    statusClass = "EMER";
+                                    displayClass = "emergency";
                                 }
-                                    
-                                TeksArea.append("URL : "+link+"/Encounter/"+rs.getString("id_encounter")+"\n");
-                                TeksArea.append("Request JSON : "+json+"\n");
-                                requestEntity = new HttpEntity(json,headers);
-                                json=api.getRest().exchange(link+"/Encounter/"+rs.getString("id_encounter"), HttpMethod.PUT, requestEntity, String.class).getBody();
-                                TeksArea.append("Result JSON : "+json+"\n");
+
+                                json =
+                                    "{"
+                                    + "\"resourceType\":\"Encounter\","
+                                    + "\"id\":\"" + rs.getString("id_encounter") + "\","
+                                    + "\"status\":\"finished\","
+                                    + "\"class\":{"
+                                        + "\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ActCode\","
+                                        + "\"code\":\"" + statusClass + "\","
+                                        + "\"display\":\"" + displayClass + "\""
+                                    + "},"
+                                    + "\"subject\":{"
+                                        + "\"reference\":\"Patient/" + idpasien + "\","
+                                        + "\"display\":\"" + rs.getString("nm_pasien") + "\""
+                                    + "},"
+                                    + "\"participant\":[{"
+                                        + "\"type\":[{"
+                                            + "\"coding\":[{"
+                                                + "\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ParticipationType\","
+                                                + "\"code\":\"ATND\","
+                                                + "\"display\":\"attender\""
+                                            + "}]"
+                                        + "}],"
+                                        + "\"individual\":{"
+                                            + "\"reference\":\"Practitioner/" + idpraktisi + "\","
+                                            + "\"display\":\"" + rs.getString("nama") + "\""
+                                        + "}"
+                                    + "}],"
+                                    + "\"period\":{"
+                                        + "\"start\":\""
+                                        + rs.getString("tgl_registrasi")
+                                        + "T"
+                                        + rs.getString("jam_reg")
+                                        + "+07:00\","
+                                        + "\"end\":\""
+                                        + rs.getString("pulang")
+                                        + "\""
+                                    + "},"
+                                    + "\"location\":[{"
+                                        + "\"location\":{"
+                                            + "\"reference\":\"Location/"
+                                            + rs.getString("id_lokasi_satusehat")
+                                            + "\","
+                                            + "\"display\":\""
+                                            + rs.getString("nm_poli")
+                                            + "\""
+                                        + "}"
+                                    + "}],"
+                                    + "\"statusHistory\":[{"
+                                        + "\"status\":\"arrived\","
+                                        + "\"period\":{"
+                                            + "\"start\":\""
+                                            + rs.getString("tgl_registrasi")
+                                            + "T"
+                                            + rs.getString("jam_reg")
+                                            + "+07:00\","
+                                            + "\"end\":\""
+                                            + rs.getString("pulang")
+                                            + "\""
+                                        + "}"
+                                    + "}],"
+                                    + "\"serviceProvider\":{"
+                                        + "\"reference\":\"Organization/"
+                                        + koneksiDB.IDSATUSEHAT()
+                                        + "\""
+                                    + "},"
+                                    + "\"identifier\":[{"
+                                        + "\"system\":\"http://sys-ids.kemkes.go.id/encounter/"
+                                        + koneksiDB.IDSATUSEHAT()
+                                        + "\","
+                                        + "\"value\":\""
+                                        + rs.getString("no_rawat")
+                                        + "\""
+                                    + "}]"
+                                    + "}";
+
+                                TeksArea.append(
+                                    "URL : "
+                                    + link
+                                    + "/Encounter/"
+                                    + rs.getString("id_encounter")
+                                    + "\n"
+                                );
+
+                                TeksArea.append(
+                                    "Request JSON : " + json + "\n"
+                                );
+
+                                requestEntity = new HttpEntity(json, headers);
+
+                                json = api.getRest().exchange(
+                                    link + "/Encounter/" + rs.getString("id_encounter"),
+                                    HttpMethod.PUT,
+                                    requestEntity,
+                                    String.class
+                                ).getBody();
+
+                                TeksArea.append(
+                                    "Result JSON : " + json + "\n"
+                                );
+
                                 root = mapper.readTree(json);
                                 response = root.path("id");
-                                if(!response.asText().equals("")){
-                                    Sequel.menyimpan2("satu_sehat_encounter","?,?","No.Rawat",2,new String[]{
-                                        rs.getString("no_rawat"),response.asText()
-                                    });
+
+                                if (!response.asText().equals("")) {
+
+                                    Sequel.menyimpan2(
+                                        "satu_sehat_encounter",
+                                        "?,?",
+                                        "No.Rawat",
+                                        2,
+                                        new String[]{
+                                            rs.getString("no_rawat"),
+                                            response.asText()
+                                        }
+                                    );
+
+                                    simpanLogSatuSehat(
+                                        rs.getString("no_rawat"),
+                                        "Encounter",
+                                        "PUT",
+                                        link + "/Encounter/" + rs.getString("id_encounter"),
+                                        response.asText(),
+                                        200,
+                                        "BERHASIL",
+                                        null,
+                                        "Encounter berhasil diperbarui",
+                                        requestEntity.getBody().toString(),
+                                        json,
+                                        null
+                                    );
                                 }
-                            }catch(Exception ea){
-                                TeksArea.append("Notifikasi Bridging : "+ea);
+
+                            } catch (HttpClientErrorException ea) {
+
+                                TeksArea.append(
+                                    "Response Error : "
+                                    + ea.getResponseBodyAsString()
+                                    + "\n"
+                                );
+
+                                TeksArea.append(
+                                    "HTTP Status : "
+                                    + ea.getStatusCode()
+                                    + "\n"
+                                );
+
+                                logErrorSatuSehat(
+                                    rs.getString("no_rawat"),
+                                    "Encounter",
+                                    "PUT",
+                                    link + "/Encounter/" + rs.getString("id_encounter"),
+                                    requestEntity.getBody().toString(),
+                                    ea
+                                );
+
+                                TeksArea.append("Notifikasi Bridging : " + ea);
+
+                            } catch (Exception ea) {
+
+                                TeksArea.append(
+                                    "Notifikasi Bridging : " + ea
+                                );
                             }
+
                         } catch (Exception ef) {
-                            System.out.println("Notifikasi : "+ef);
+                            System.out.println("Notifikasi : " + ef);
                         }
                     }
                 }
+
             } catch (Exception ex) {
-                System.out.println("Notif : "+ex);
-            } finally{
-                if(rs!=null){
+                System.out.println("Notif : " + ex);
+
+            } finally {
+                if (rs != null) {
                     rs.close();
                 }
-                if(ps!=null){
+
+                if (ps != null) {
                     ps.close();
                 }
             }
-        }catch(Exception ez){
-            System.out.println("Notifikasi : "+ez);
+
+        } catch (Exception ez) {
+            System.out.println("Notifikasi : " + ez);
         }
     }
-    
+
     private void observationTTV(){
         try{
             ps=koneksi.prepareStatement(
@@ -8211,6 +8633,7 @@ public class frmUtama extends javax.swing.JFrame {
         }
     }
     
+    
     private void encounter2() {
         try{
             ps=koneksi.prepareStatement(
@@ -8222,19 +8645,26 @@ public class frmUtama extends javax.swing.JFrame {
                    "left join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
                    "inner join permintaan_radiologi on permintaan_radiologi.no_rawat=reg_periksa.no_rawat "+
                    "where reg_periksa.tgl_registrasi between ? and ? group by reg_periksa.no_rawat");
+
             try {
                 ps.setString(1,Tanggal1.getText());
                 ps.setString(2,Tanggal2.getText());
                 rs=ps.executeQuery();
+
                 while(rs.next()){
-                    if((!rs.getString("no_ktp").equals(""))&&(!rs.getString("ktpdokter").equals(""))&&rs.getString("id_encounter").equals("")){
+                    if((!rs.getString("no_ktp").equals(""))
+                            &&(!rs.getString("ktpdokter").equals(""))
+                            &&rs.getString("id_encounter").equals("")){
+
                         try {
                             idpraktisi=cekViaSatuSehat.tampilIDParktisi(rs.getString("ktpdokter"));
                             idpasien=cekViaSatuSehat.tampilIDPasien(rs.getString("no_ktp"));
+
                             try{
                                 headers = new HttpHeaders();
                                 headers.setContentType(MediaType.APPLICATION_JSON);
                                 headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
+
                                 json = "{" +
                                             "\"resourceType\": \"Encounter\"," +
                                             "\"status\": \"arrived\"," +
@@ -8296,38 +8726,125 @@ public class frmUtama extends javax.swing.JFrame {
                                                 "}" +
                                             "]" +
                                         "}";
+
                                 TeksArea.append("URL : "+link+"/Encounter\n");
                                 TeksArea.append("Request JSON : "+json+"\n");
+
                                 requestEntity = new HttpEntity(json,headers);
-                                json=api.getRest().exchange(link+"/Encounter", HttpMethod.POST, requestEntity, String.class).getBody();
+
+                                json=api.getRest().exchange(
+                                    link+"/Encounter",
+                                    HttpMethod.POST,
+                                    requestEntity,
+                                    String.class
+                                ).getBody();
+
                                 TeksArea.append("Result JSON : "+json+"\n");
+
                                 root = mapper.readTree(json);
                                 response = root.path("id");
+
                                 if(!response.asText().equals("")){
-                                    Sequel.menyimpan2("satu_sehat_encounter","?,?","No.Rawat",2,new String[]{
-                                        rs.getString("no_rawat"),response.asText()
-                                    });
+
+                                    Sequel.menyimpan2(
+                                        "satu_sehat_encounter",
+                                        "?,?",
+                                        "No.Rawat",
+                                        2,
+                                        new String[]{
+                                            rs.getString("no_rawat"),
+                                            response.asText()
+                                        }
+                                    );
+
+                                    // =========================
+                                    // LOG BERHASIL - RADIOLOGY
+                                    // =========================
+                                    simpanLogSatuSehat(
+                                        rs.getString("no_rawat"),
+                                        "Encounter",
+                                        "POST",
+                                        link+"/Encounter",
+                                        response.asText(),
+                                        200,
+                                        "BERHASIL",
+                                        null,
+                                        "Radiology - Encounter berhasil dikirim",
+                                        requestEntity.getBody().toString(),
+                                        json,
+                                        null
+                                    );
                                 }
+
+                            }catch(HttpClientErrorException ea){
+
+                                TeksArea.append(
+                                    "Response Error : "
+                                    +ea.getResponseBodyAsString()
+                                    +"\n"
+                                );
+
+                                TeksArea.append(
+                                    "HTTP Status : "
+                                    +ea.getStatusCode()
+                                    +"\n"
+                                );
+
+                                // =========================
+                                // LOG GAGAL - RADIOLOGY
+                                // =========================
+                                logErrorSatuSehat(
+                                    rs.getString("no_rawat"),
+                                    "Encounter",
+                                    "POST",
+                                    link+"/Encounter",
+                                    requestEntity.getBody().toString(),
+                                    ea
+                                );
+
+                                TeksArea.append(
+                                    "Notifikasi Bridging : "
+                                    +ea
+                                );
+
                             }catch(Exception ea){
-                                TeksArea.append("Notifikasi Bridging : "+ea);
+
+                                TeksArea.append(
+                                    "Notifikasi Bridging : "
+                                    +ea
+                                );
                             }
-                        } catch (Exception ef) {
-                            System.out.println("Notifikasi : "+ef);
+
+                        }catch(Exception ef){
+                            System.out.println(
+                                "Notifikasi : "
+                                +ef
+                            );
                         }
                     }
                 }
-            } catch (Exception ex) {
-                System.out.println("Notif : "+ex);
-            } finally{
+
+            }catch(Exception ex){
+                System.out.println(
+                    "Notif : "
+                    +ex
+                );
+
+            }finally{
                 if(rs!=null){
                     rs.close();
                 }
+
                 if(ps!=null){
                     ps.close();
                 }
             }
+
         }catch(Exception ez){
-            System.out.println("Notifikasi : "+ez);
+            System.out.println(
+                "Notifikasi : "
+                +ez
+            );
         }
     }
     

@@ -47,6 +47,10 @@ import javax.swing.table.TableColumn;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPegawai;
+import kepegawaian.DlgCariDokter;
+import kepegawaian.DlgPetugas;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 
 
 /**
@@ -445,6 +449,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerKritis = new widget.RadioButton();
         label14 = new widget.Label();
         PrimerCatatan = new widget.TextBox();
+        jLabel36 = new widget.Label();
+        PrimerKodeDokter = new widget.TextBox();
+        PrimerNamaDokter = new widget.TextBox();
+        btnPrimerDokter = new widget.Button();
         internalFrame3 = new widget.InternalFrame();
         internalFrame9 = new widget.InternalFrame();
         jPanel3 = new javax.swing.JPanel();
@@ -495,6 +503,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderZonaHijau = new widget.RadioButton();
         label15 = new widget.Label();
         SekunderCatatan = new widget.TextBox();
+        SekunderKodeDokter = new widget.TextBox();
+        jLabel35 = new widget.Label();
+        SekunderNamaDokter = new widget.TextBox();
+        btnSekunderDokter = new widget.Button();
         internalFrame13 = new widget.InternalFrame();
         internalFrame14 = new widget.InternalFrame();
         jPanel5 = new javax.swing.JPanel();
@@ -763,10 +775,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         internalFrame8.setPreferredSize(new java.awt.Dimension(0, 74));
         internalFrame8.setLayout(null);
 
-        jLabel12.setText("Dokter/Petugas IGD :");
+        jLabel12.setText("Petugas IGD :");
         jLabel12.setName("jLabel12"); // NOI18N
         internalFrame8.add(jLabel12);
-        jLabel12.setBounds(212, 40, 120, 23);
+        jLabel12.setBounds(380, 10, 120, 23);
 
         PrimerKodePetugas.setEditable(false);
         PrimerKodePetugas.setHighlighter(null);
@@ -777,7 +789,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame8.add(PrimerKodePetugas);
-        PrimerKodePetugas.setBounds(336, 40, 110, 23);
+        PrimerKodePetugas.setBounds(510, 10, 110, 23);
 
         PrimerNamaPetugas.setEditable(false);
         PrimerNamaPetugas.setName("PrimerNamaPetugas"); // NOI18N
@@ -787,7 +799,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame8.add(PrimerNamaPetugas);
-        PrimerNamaPetugas.setBounds(448, 40, 210, 23);
+        PrimerNamaPetugas.setBounds(620, 10, 210, 23);
 
         btnPrimerPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPrimerPetugas.setMnemonic('1');
@@ -807,12 +819,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame8.add(btnPrimerPetugas);
-        btnPrimerPetugas.setBounds(660, 40, 28, 23);
+        btnPrimerPetugas.setBounds(830, 10, 28, 23);
 
         jLabel28.setText("Plan/Keputusan :");
         jLabel28.setName("jLabel28"); // NOI18N
         internalFrame8.add(jLabel28);
-        jLabel28.setBounds(362, 10, 90, 23);
+        jLabel28.setBounds(280, 10, 90, 23);
 
         PrimerTanggalTriase.setForeground(new java.awt.Color(50, 70, 50));
         PrimerTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-10-2026 08:45:40" }));
@@ -838,14 +850,14 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerResusitasi.setName("PrimerResusitasi"); // NOI18N
         PrimerResusitasi.setPreferredSize(new java.awt.Dimension(40, 20));
         internalFrame8.add(PrimerResusitasi);
-        PrimerResusitasi.setBounds(456, 10, 120, 23);
+        PrimerResusitasi.setBounds(230, 40, 120, 23);
 
         buttonGroup1.add(PrimerKritis);
         PrimerKritis.setForeground(new java.awt.Color(250, 0, 0));
         PrimerKritis.setText("Ruang Kritis");
         PrimerKritis.setName("PrimerKritis"); // NOI18N
         internalFrame8.add(PrimerKritis);
-        PrimerKritis.setBounds(590, 10, 100, 23);
+        PrimerKritis.setBounds(340, 40, 100, 23);
 
         label14.setText("Catatan :");
         label14.setName("label14"); // NOI18N
@@ -862,7 +874,58 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame8.add(PrimerCatatan);
-        PrimerCatatan.setBounds(69, 10, 290, 23);
+        PrimerCatatan.setBounds(69, 10, 140, 23);
+
+        jLabel36.setText("Dokter Jaga :");
+        jLabel36.setName("jLabel36"); // NOI18N
+        internalFrame8.add(jLabel36);
+        jLabel36.setBounds(380, 40, 120, 23);
+
+        PrimerKodeDokter.setEditable(false);
+        PrimerKodeDokter.setHighlighter(null);
+        PrimerKodeDokter.setName("PrimerKodeDokter"); // NOI18N
+        PrimerKodeDokter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PrimerKodeDokterActionPerformed(evt);
+            }
+        });
+        PrimerKodeDokter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                PrimerKodeDokterKeyPressed(evt);
+            }
+        });
+        internalFrame8.add(PrimerKodeDokter);
+        PrimerKodeDokter.setBounds(510, 40, 110, 23);
+
+        PrimerNamaDokter.setEditable(false);
+        PrimerNamaDokter.setName("PrimerNamaDokter"); // NOI18N
+        PrimerNamaDokter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                PrimerNamaDokterKeyPressed(evt);
+            }
+        });
+        internalFrame8.add(PrimerNamaDokter);
+        PrimerNamaDokter.setBounds(620, 40, 210, 23);
+
+        btnPrimerDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnPrimerDokter.setMnemonic('1');
+        btnPrimerDokter.setToolTipText("Alt+1");
+        btnPrimerDokter.setName("btnPrimerDokter"); // NOI18N
+        btnPrimerDokter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPrimerDokterActionPerformed(evt);
+            }
+        });
+        btnPrimerDokter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btnPrimerDokterKeyPressed(evt);
+            }
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                btnPrimerDokterKeyReleased(evt);
+            }
+        });
+        internalFrame8.add(btnPrimerDokter);
+        btnPrimerDokter.setBounds(830, 40, 28, 23);
 
         internalFrame5.add(internalFrame8, java.awt.BorderLayout.PAGE_END);
 
@@ -1191,10 +1254,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         internalFrame12.setPreferredSize(new java.awt.Dimension(0, 74));
         internalFrame12.setLayout(null);
 
-        jLabel30.setText("Dokter/Petugas IGD :");
+        jLabel30.setText("Petugas IGD :");
         jLabel30.setName("jLabel30"); // NOI18N
         internalFrame12.add(jLabel30);
-        jLabel30.setBounds(202, 40, 130, 23);
+        jLabel30.setBounds(350, 10, 130, 23);
 
         SekunderKodePetugas.setEditable(false);
         SekunderKodePetugas.setHighlighter(null);
@@ -1205,7 +1268,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame12.add(SekunderKodePetugas);
-        SekunderKodePetugas.setBounds(336, 40, 110, 23);
+        SekunderKodePetugas.setBounds(490, 10, 100, 23);
 
         SekunderNamaPetugas.setEditable(false);
         SekunderNamaPetugas.setName("SekunderNamaPetugas"); // NOI18N
@@ -1215,7 +1278,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame12.add(SekunderNamaPetugas);
-        SekunderNamaPetugas.setBounds(448, 40, 210, 23);
+        SekunderNamaPetugas.setBounds(590, 10, 210, 23);
 
         btnSekunderPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnSekunderPetugas.setMnemonic('1');
@@ -1232,12 +1295,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame12.add(btnSekunderPetugas);
-        btnSekunderPetugas.setBounds(660, 40, 28, 23);
+        btnSekunderPetugas.setBounds(800, 10, 28, 23);
 
         jLabel37.setText("Plan/Keputusan :");
         jLabel37.setName("jLabel37"); // NOI18N
         internalFrame12.add(jLabel37);
-        jLabel37.setBounds(362, 10, 90, 23);
+        jLabel37.setBounds(260, 10, 90, 23);
 
         SekunderTanggalTriase.setForeground(new java.awt.Color(50, 70, 50));
         SekunderTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-10-2026 08:45:41" }));
@@ -1262,14 +1325,14 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderZonaKuning.setName("SekunderZonaKuning"); // NOI18N
         SekunderZonaKuning.setPreferredSize(new java.awt.Dimension(40, 20));
         internalFrame12.add(SekunderZonaKuning);
-        SekunderZonaKuning.setBounds(456, 10, 120, 23);
+        SekunderZonaKuning.setBounds(220, 40, 120, 23);
 
         buttonGroup1.add(SekunderZonaHijau);
         SekunderZonaHijau.setForeground(new java.awt.Color(0, 170, 0));
         SekunderZonaHijau.setText("Zona Hijau");
         SekunderZonaHijau.setName("SekunderZonaHijau"); // NOI18N
         internalFrame12.add(SekunderZonaHijau);
-        SekunderZonaHijau.setBounds(590, 10, 100, 23);
+        SekunderZonaHijau.setBounds(310, 40, 100, 23);
 
         label15.setText("Catatan :");
         label15.setName("label15"); // NOI18N
@@ -1286,7 +1349,50 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         });
         internalFrame12.add(SekunderCatatan);
-        SekunderCatatan.setBounds(69, 10, 290, 23);
+        SekunderCatatan.setBounds(69, 10, 140, 23);
+
+        SekunderKodeDokter.setEditable(false);
+        SekunderKodeDokter.setHighlighter(null);
+        SekunderKodeDokter.setName("SekunderKodeDokter"); // NOI18N
+        SekunderKodeDokter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SekunderKodeDokterKeyPressed(evt);
+            }
+        });
+        internalFrame12.add(SekunderKodeDokter);
+        SekunderKodeDokter.setBounds(490, 40, 100, 23);
+
+        jLabel35.setText("Dokter Jaga :");
+        jLabel35.setName("jLabel35"); // NOI18N
+        internalFrame12.add(jLabel35);
+        jLabel35.setBounds(350, 40, 130, 23);
+
+        SekunderNamaDokter.setEditable(false);
+        SekunderNamaDokter.setName("SekunderNamaDokter"); // NOI18N
+        SekunderNamaDokter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                SekunderNamaDokterKeyPressed(evt);
+            }
+        });
+        internalFrame12.add(SekunderNamaDokter);
+        SekunderNamaDokter.setBounds(590, 40, 210, 23);
+
+        btnSekunderDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnSekunderDokter.setMnemonic('1');
+        btnSekunderDokter.setToolTipText("Alt+1");
+        btnSekunderDokter.setName("btnSekunderDokter"); // NOI18N
+        btnSekunderDokter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSekunderDokterActionPerformed(evt);
+            }
+        });
+        btnSekunderDokter.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btnSekunderDokterKeyPressed(evt);
+            }
+        });
+        internalFrame12.add(btnSekunderDokter);
+        btnSekunderDokter.setBounds(800, 40, 28, 23);
 
         internalFrame10.add(internalFrame12, java.awt.BorderLayout.PAGE_END);
 
@@ -2028,16 +2134,16 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             CaraMasuk.getSelectedItem().toString(),Transportasi.getSelectedItem().toString(),AlasanKedatangan.getSelectedItem().toString(), 
                             KeteranganKedatangan.getText(),KdKasus.getText(),PrimerTensi.getText(),PrimerNadi.getText(),PrimerRespirasi.getText(),PrimerSuhu.getText(),
                             PrimerSaturasi.getText(),PrimerNyeri.getText()
-                        })==true){
+    })==true){
                         if(PrimerResusitasi.isSelected()==true){
                             keputusan="Ruang Resusitasi";
                         }else if(PrimerKritis.isSelected()==true){
                             keputusan="Ruang Kritis";
                         }
-                        if(Sequel.menyimpantf2("data_triase_igdprimer","?,?,?,?,?,?,?,'','','','',''", 7,new String[]{
+                        if(Sequel.menyimpantf2("data_triase_igdprimer","?,?,?,?,?,?,?,?,'','','','',''", 8,new String[]{
                             TNoRw.getText(),PrimerKeluhanUtama.getText(),PrimerKubutuhanKusus.getSelectedItem().toString(),PrimerCatatan.getText(),keputusan,
                             Valid.SetTgl(PrimerTanggalTriase.getSelectedItem()+"")+" "+PrimerTanggalTriase.getSelectedItem().toString().substring(11,19), 
-                            PrimerKodePetugas.getText()
+                            PrimerKodePetugas.getText(),PrimerKodeDokter.getText()
                             })==true){
                             if(TabSkala1dan2.getSelectedIndex()==0){
                                 for(i=0;i<tbSkala1.getRowCount();i++){ 
@@ -2124,16 +2230,16 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             CaraMasuk.getSelectedItem().toString(),Transportasi.getSelectedItem().toString(),AlasanKedatangan.getSelectedItem().toString(), 
                             KeteranganKedatangan.getText(),KdKasus.getText(),SekunderTensi.getText(),SekunderNadi.getText(),SekunderRespirasi.getText(),SekunderSuhu.getText(),
                             SekunderSaturasi.getText(),SekunderNyeri.getText()
-                        })==true){
+    })==true){
                         if(SekunderZonaKuning.isSelected()==true){
                             keputusan="Zona Kuning";
                         }else if(SekunderZonaHijau.isSelected()==true){
                             keputusan="Zona Hijau";
                         }
-                        if(Sequel.menyimpantf2("data_triase_igdsekunder","?,?,?,?,?,?,'','','',''", 6,new String[]{
+                        if(Sequel.menyimpantf2("data_triase_igdsekunder","?,?,?,?,?,?,?,'','','',''", 7,new String[]{
                             TNoRw.getText(),SekunderAnamnesa.getText(),SekunderCatatan.getText(),keputusan,
                             Valid.SetTgl(SekunderTanggalTriase.getSelectedItem()+"")+" "+SekunderTanggalTriase.getSelectedItem().toString().substring(11,19), 
-                            SekunderKodePetugas.getText()
+                            SekunderKodePetugas.getText(),SekunderKodeDokter.getText()
                             })==true){
                             if(TabSkala3dan4dan5.getSelectedIndex()==0){
                                 for(i=0;i<tbSkala3.getRowCount();i++){ 
@@ -2212,24 +2318,21 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnBatalKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
-            TCari.requestFocus();
+       
+                                        
+    if(tabMode.getRowCount()==0){
+        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+        TCari.requestFocus();
+    }else{
+        if(tbTriase.getSelectedRow()!= -1){
+            hapus();
         }else{
-            if(tbTriase.getSelectedRow()!= -1){
-                if(akses.getkode().equals("Admin Utama")){
-                    hapus();
-                }else{
-                    if(akses.getkode().equals(kodepetugas)){
-                        hapus();
-                    }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
-                    }
-                }
-            }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau dihapus terlebih dahulu ...!!!!");
-            }
+            JOptionPane.showMessageDialog(null,
+                "Maaf, silahkan pilih data yang mau dihapus terlebih dahulu ...!!!!");
         }
+    }
+
+
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -2251,12 +2354,6 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             if(tbTriase.getSelectedRow()> -1){
                 if(akses.getkode().equals("Admin Utama")){
                     ganti();
-                }else{
-                    if(akses.getkode().equals(kodepetugas)){
-                        ganti();
-                    }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
-                    }
                 }
             }
         }
@@ -2375,7 +2472,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             
                             ps=koneksi.prepareStatement(
                                 "select data_triase_igdprimer.keluhan_utama,data_triase_igdprimer.kebutuhan_khusus,data_triase_igdprimer.catatan,"+
-                                "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igd.tekanan_darah,"+
+                                "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igdprimer.kd_dokter,data_triase_igd.tekanan_darah,"+
                                 "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                                 "data_triase_igd.no_rawat from data_triase_igdprimer inner join data_triase_igd on data_triase_igd.no_rawat="+
                                 "data_triase_igdprimer.no_rawat where data_triase_igd.no_rawat=?");
@@ -2542,6 +2639,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                 "</tr>"+
                                                 "<tr class='isi2'>"+
                                                     "<td width='34%' valign='top'>Dokter/Petugas</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
+                                                    "<td width='34%' valign='top'>Dokter Jaga</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+Sequel.cariIsi("select nm_dokter from dokter where kd_dokter=?",rs.getString("kd_dokter"))+"</td>"+
                                                 "</tr>"+
                                             "</table>"+
                                         "</td>"
@@ -2560,7 +2658,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             
                             ps=koneksi.prepareStatement(
                                 "select data_triase_igdsekunder.anamnesa_singkat,data_triase_igdsekunder.catatan,"+
-                                "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igd.tekanan_darah,"+
+                                "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igdsekunder.kd_dokter,data_triase_igd.tekanan_darah,"+
                                 "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                                 "data_triase_igd.no_rawat from data_triase_igdsekunder inner join data_triase_igd on data_triase_igd.no_rawat="+
                                 "data_triase_igdsekunder.no_rawat where data_triase_igd.no_rawat=?");
@@ -2798,6 +2896,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                 "</tr>"+
                                                 "<tr class='isi2'>"+
                                                     "<td width='34%' valign='top'>Dokter/Petugas</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
+                                                    "<td width='34%' valign='top'>Dokter Jaga</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+Sequel.cariIsi("select nm_dokter from dokter where kd_dokter=?",rs.getString("kd_dokter"))+"</td>"+
                                                 "</tr>"+
                                             "</table>"+
                                         "</td>"
@@ -3014,7 +3113,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                         TabPilihan.setSelectedIndex(0);
                         ps=koneksi.prepareStatement(
                                 "select data_triase_igdprimer.keluhan_utama,data_triase_igdprimer.kebutuhan_khusus,data_triase_igdprimer.catatan,"+
-                                "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igd.tekanan_darah,"+
+                                "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igdprimer.kd_dokter,data_triase_igd.tekanan_darah,"+
                                 "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                                 "data_triase_igd.no_rawat from data_triase_igdprimer inner join data_triase_igd on data_triase_igd.no_rawat="+
                                 "data_triase_igdprimer.no_rawat where data_triase_igd.no_rawat=?");
@@ -3023,6 +3122,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             rs=ps.executeQuery();
                             if(rs.next()){
                                 kodepetugas=rs.getString("nik");
+                                PrimerKodePetugas.setText(rs.getString("nik"));
+                                PrimerNamaPetugas.setText(Sequel.CariPegawai(rs.getString("nik")));
+                                PrimerKodeDokter.setText(rs.getString("kd_dokter"));
+                                PrimerNamaDokter.setText(Sequel.cariIsi("select nm_dokter from dokter where kd_dokter='"+rs.getString("kd_dokter")+"'"));
                                 PrimerKeluhanUtama.setText(rs.getString("keluhan_utama"));
                                 PrimerSuhu.setText(rs.getString("suhu"));
                                 PrimerNyeri.setText(rs.getString("nyeri"));
@@ -3157,7 +3260,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
                         ps=koneksi.prepareStatement(
                                 "select data_triase_igdsekunder.anamnesa_singkat,data_triase_igdsekunder.catatan,"+
-                                "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igd.tekanan_darah,"+
+                                "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igdsekunder.kd_dokter,data_triase_igd.tekanan_darah,"+
                                 "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                                 "data_triase_igd.no_rawat from data_triase_igdsekunder inner join data_triase_igd on data_triase_igd.no_rawat="+
                                 "data_triase_igdsekunder.no_rawat where data_triase_igd.no_rawat=?");
@@ -3166,6 +3269,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             rs=ps.executeQuery();
                             if(rs.next()){
                                 kodepetugas=rs.getString("nik");
+                                SekunderKodePetugas.setText(rs.getString("nik"));
+                                SekunderNamaPetugas.setText(Sequel.CariPegawai(rs.getString("nik")));
+                                SekunderKodeDokter.setText(rs.getString("kd_dokter"));
+                                SekunderNamaDokter.setText(Sequel.cariIsi("select nm_dokter from dokter where kd_dokter='"+rs.getString("kd_dokter")+"'"));
                                 SekunderAnamnesa.setText(rs.getString("anamnesa_singkat"));
                                 SekunderSuhu.setText(rs.getString("suhu"));
                                 SekunderNyeri.setText(rs.getString("nyeri"));
@@ -3517,33 +3624,64 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_PrimerNamaPetugasKeyPressed
 
     private void btnPrimerPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrimerPetugasActionPerformed
-        DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
-        pegawai.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pegawai.getTable().getSelectedRow()!= -1){       
-                    PrimerKodePetugas.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(),0).toString());
-                    PrimerNamaPetugas.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(),1).toString());
-                    btnPrimerPetugas.requestFocus();
-                }   
+    DlgPetugas petugas = new DlgPetugas(null, false);
+
+    // Event ketika tabel diklik
+    petugas.getTable().addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override
+        public void mouseClicked(java.awt.event.MouseEvent evt) {
+            if (petugas.getTable().getSelectedRow() != -1) {
+                if (evt.getClickCount() == 2) {
+                    ambilPetugas();
+                }
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pegawai.setLocationRelativeTo(internalFrame1);
-        pegawai.setAlwaysOnTop(false);
-        pegawai.setVisible(true);
+        }
+
+        private void ambilPetugas() {
+            int row = petugas.getTable().getSelectedRow();
+
+            if (row != -1) {
+                PrimerKodePetugas.setText(
+                    petugas.getTable().getValueAt(row, 0).toString()
+                );
+                PrimerNamaPetugas.setText(
+                    petugas.getTable().getValueAt(row, 1).toString()
+                );
+
+                petugas.dispose();
+                btnPrimerPetugas.requestFocus();
+            }
+        }
+    });
+
+    // Event tombol keyboard seperti DlgDokter
+    petugas.getTable().addKeyListener(new java.awt.event.KeyAdapter() {
+        @Override
+        public void keyReleased(java.awt.event.KeyEvent evt) {
+            if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE) {
+                int row = petugas.getTable().getSelectedRow();
+
+                if (row != -1) {
+                    PrimerKodePetugas.setText(
+                        petugas.getTable().getValueAt(row, 0).toString()
+                    );
+                    PrimerNamaPetugas.setText(
+                        petugas.getTable().getValueAt(row, 1).toString()
+                    );
+
+                    petugas.dispose();
+                    btnPrimerPetugas.requestFocus();
+                }
+            }
+        }
+    });
+
+    petugas.setSize(
+        internalFrame1.getWidth() - 20,
+        internalFrame1.getHeight() - 20
+    );
+    petugas.setLocationRelativeTo(internalFrame1);
+    petugas.setVisible(true);
     }//GEN-LAST:event_btnPrimerPetugasActionPerformed
 
     private void btnPrimerPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnPrimerPetugasKeyPressed
@@ -3842,33 +3980,64 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_SekunderNamaPetugasKeyPressed
 
     private void btnSekunderPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSekunderPetugasActionPerformed
-        DlgCariPegawai pegawai=new DlgCariPegawai(null,false);
-        pegawai.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pegawai.getTable().getSelectedRow()!= -1){   
-                    SekunderKodePetugas.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(),0).toString());
-                    SekunderNamaPetugas.setText(pegawai.getTable().getValueAt(pegawai.getTable().getSelectedRow(),1).toString());
-                    btnSekunderPetugas.requestFocus();
-                }   
+    DlgPetugas petugas = new DlgPetugas(null, false);
+
+    // Event ketika tabel diklik
+    petugas.getTable().addMouseListener(new java.awt.event.MouseAdapter() {
+        @Override
+        public void mouseClicked(java.awt.event.MouseEvent evt) {
+            if (petugas.getTable().getSelectedRow() != -1) {
+                if (evt.getClickCount() == 2) {
+                    ambilPetugas();
+                }
             }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        pegawai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pegawai.setLocationRelativeTo(internalFrame1);
-        pegawai.setAlwaysOnTop(false);
-        pegawai.setVisible(true);
+        }
+
+        private void ambilPetugas() {
+            int row = petugas.getTable().getSelectedRow();
+
+            if (row != -1) {
+                SekunderKodePetugas.setText(
+                    petugas.getTable().getValueAt(row, 0).toString()
+                );
+                SekunderNamaPetugas.setText(
+                    petugas.getTable().getValueAt(row, 1).toString()
+                );
+
+                petugas.dispose();
+                btnSekunderPetugas.requestFocus();
+            }
+        }
+    });
+
+    // Event tombol keyboard seperti DlgDokter
+    petugas.getTable().addKeyListener(new java.awt.event.KeyAdapter() {
+        @Override
+        public void keyReleased(java.awt.event.KeyEvent evt) {
+            if (evt.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE) {
+                int row = petugas.getTable().getSelectedRow();
+
+                if (row != -1) {
+                    SekunderKodePetugas.setText(
+                        petugas.getTable().getValueAt(row, 0).toString()
+                    );
+                    SekunderNamaPetugas.setText(
+                        petugas.getTable().getValueAt(row, 1).toString()
+                    );
+
+                    petugas.dispose();
+                    btnSekunderPetugas.requestFocus();
+                }
+            }
+        }
+    });
+
+    petugas.setSize(
+        internalFrame1.getWidth() - 20,
+        internalFrame1.getHeight() - 20
+    );
+    petugas.setLocationRelativeTo(internalFrame1);
+    petugas.setVisible(true);
     }//GEN-LAST:event_btnSekunderPetugasActionPerformed
 
     private void btnSekunderPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnSekunderPetugasKeyPressed
@@ -3966,7 +4135,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     try {
                         ps=koneksi.prepareStatement(
                             "select data_triase_igdprimer.keluhan_utama,data_triase_igdprimer.kebutuhan_khusus,data_triase_igdprimer.catatan,"+
-                            "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igd.tekanan_darah,"+
+                            "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igdprimer.kd_dokter,data_triase_igd.tekanan_darah,"+
                             "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                             "data_triase_igd.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pegawai.nama,data_triase_igd.tgl_kunjungan, "+
                             "data_triase_igd.cara_masuk,master_triase_macam_kasus.macam_kasus from data_triase_igdprimer inner join data_triase_igd "+
@@ -3978,6 +4147,28 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps.setString(1,tbTriase.getValueAt(tbTriase.getSelectedRow(),0).toString());
                             rs=ps.executeQuery();
                             if(rs.next()){
+                                // Identitas Dokter dan QR Dokter (tanpa sidik jari)
+                                String kdDokter = rs.getString("kd_dokter");
+                                kdDokter = kdDokter == null ? "" : kdDokter.trim();
+
+                                String namaDokter = "";
+                                if (!kdDokter.equals("")) {
+                                    namaDokter = Sequel.cariIsi(
+                                        "select nm_dokter from dokter where kd_dokter=?",
+                                        kdDokter
+                                    );
+                                }
+
+                                param.put("dokter", namaDokter);
+
+                                String isiQrDokter = "Dikeluarkan di " + akses.getnamars()
+                                    + ", Kabupaten/Kota " + akses.getkabupatenrs()
+                                    + "\\nDitandatangani secara elektronik oleh " + namaDokter
+                                    + "\\nID " + kdDokter
+                                    + "\\n" + Valid.SetTgl3(rs.getString("tanggaltriase"));
+
+                                param.put("fingerDokter", isiQrDokter);
+
                                 param.put("norawat",rs.getString("no_rawat"));
                                 param.put("norm",rs.getString("no_rkm_medis"));
                                 param.put("namapasien",rs.getString("nm_pasien"));
@@ -4087,7 +4278,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     try {
                         ps=koneksi.prepareStatement(
                             "select data_triase_igdprimer.keluhan_utama,data_triase_igdprimer.kebutuhan_khusus,data_triase_igdprimer.catatan,"+
-                            "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igd.tekanan_darah,"+
+                            "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igdprimer.kd_dokter,data_triase_igd.tekanan_darah,"+
                             "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                             "data_triase_igd.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pegawai.nama,data_triase_igd.tgl_kunjungan, "+
                             "data_triase_igd.cara_masuk,master_triase_macam_kasus.macam_kasus from data_triase_igdprimer inner join data_triase_igd "+
@@ -4098,7 +4289,38 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                         try {
                             ps.setString(1,tbTriase.getValueAt(tbTriase.getSelectedRow(),0).toString());
                             rs=ps.executeQuery();
+                            
+                            
+                            
                             if(rs.next()){
+                                
+// QR Code Dokter - menggunakan kode dokter tanpa sidik jari
+String kdDokter = rs.getString("kd_dokter");
+if (kdDokter == null) {
+    kdDokter = "";
+}
+kdDokter = kdDokter.trim();
+
+String namaDokter = "";
+if (!kdDokter.equals("")) {
+    namaDokter = Sequel.cariIsi(
+        "select nm_dokter from dokter where kd_dokter=?",
+        kdDokter
+    );
+}
+
+param.put("dokter", namaDokter);
+
+// Membuat isi QR Dokter dengan format yang sama seperti QR Petugas
+String fingerDokter = "Dikeluarkan di " + akses.getnamars()
+    + ", Kabupaten/Kota " + akses.getkabupatenrs()
+    + "\nDitandatangani secara elektronik oleh " + namaDokter
+    + "\nID " + kdDokter
+    + "\n" + Valid.SetTgl3(rs.getString("tanggaltriase"));
+
+param.put("fingerDokter", fingerDokter);
+
+System.out.println("QR DOKTER : " + fingerDokter);
                                 param.put("norawat",rs.getString("no_rawat"));
                                 param.put("norm",rs.getString("no_rkm_medis"));
                                 param.put("namapasien",rs.getString("nm_pasien"));
@@ -4208,7 +4430,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     try {
                         ps=koneksi.prepareStatement(
                             "select data_triase_igdsekunder.anamnesa_singkat,data_triase_igdsekunder.catatan,"+
-                            "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igd.tekanan_darah,"+
+                            "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igdsekunder.kd_dokter,data_triase_igd.tekanan_darah,"+
                             "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                             "data_triase_igd.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pegawai.nama,data_triase_igd.tgl_kunjungan, "+
                             "data_triase_igd.cara_masuk,master_triase_macam_kasus.macam_kasus from data_triase_igdsekunder inner join data_triase_igd "+
@@ -4220,6 +4442,28 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps.setString(1,tbTriase.getValueAt(tbTriase.getSelectedRow(),0).toString());
                             rs=ps.executeQuery();
                             if(rs.next()){
+                                // Identitas Dokter dan QR Dokter (tanpa sidik jari)
+                                String kdDokter = rs.getString("kd_dokter");
+                                kdDokter = kdDokter == null ? "" : kdDokter.trim();
+
+                                String namaDokter = "";
+                                if (!kdDokter.equals("")) {
+                                    namaDokter = Sequel.cariIsi(
+                                        "select nm_dokter from dokter where kd_dokter=?",
+                                        kdDokter
+                                    );
+                                }
+
+                                param.put("dokter", namaDokter);
+
+                                String isiQrDokter = "Dikeluarkan di " + akses.getnamars()
+                                    + ", Kabupaten/Kota " + akses.getkabupatenrs()
+                                    + "\\nDitandatangani secara elektronik oleh " + namaDokter
+                                    + "\\nID " + kdDokter
+                                    + "\\n" + Valid.SetTgl3(rs.getString("tanggaltriase"));
+
+                                param.put("fingerDokter", isiQrDokter);
+
                                 param.put("norawat",rs.getString("no_rawat"));
                                 param.put("norm",rs.getString("no_rkm_medis"));
                                 param.put("namapasien",rs.getString("nm_pasien"));
@@ -4328,7 +4572,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     try {
                         ps=koneksi.prepareStatement(
                             "select data_triase_igdsekunder.anamnesa_singkat,data_triase_igdsekunder.catatan,"+
-                            "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igd.tekanan_darah,"+
+                            "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igdsekunder.kd_dokter,data_triase_igd.tekanan_darah,"+
                             "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                             "data_triase_igd.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pegawai.nama,data_triase_igd.tgl_kunjungan, "+
                             "data_triase_igd.cara_masuk,master_triase_macam_kasus.macam_kasus from data_triase_igdsekunder inner join data_triase_igd "+
@@ -4340,6 +4584,28 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps.setString(1,tbTriase.getValueAt(tbTriase.getSelectedRow(),0).toString());
                             rs=ps.executeQuery();
                             if(rs.next()){
+                                // Identitas Dokter dan QR Dokter (tanpa sidik jari)
+                                String kdDokter = rs.getString("kd_dokter");
+                                kdDokter = kdDokter == null ? "" : kdDokter.trim();
+
+                                String namaDokter = "";
+                                if (!kdDokter.equals("")) {
+                                    namaDokter = Sequel.cariIsi(
+                                        "select nm_dokter from dokter where kd_dokter=?",
+                                        kdDokter
+                                    );
+                                }
+
+                                param.put("dokter", namaDokter);
+
+                                String isiQrDokter = "Dikeluarkan di " + akses.getnamars()
+                                    + ", Kabupaten/Kota " + akses.getkabupatenrs()
+                                    + "\\nDitandatangani secara elektronik oleh " + namaDokter
+                                    + "\\nID " + kdDokter
+                                    + "\\n" + Valid.SetTgl3(rs.getString("tanggaltriase"));
+
+                                param.put("fingerDokter", isiQrDokter);
+
                                 param.put("norawat",rs.getString("no_rawat"));
                                 param.put("norm",rs.getString("no_rkm_medis"));
                                 param.put("namapasien",rs.getString("nm_pasien"));
@@ -4448,7 +4714,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     try {
                         ps=koneksi.prepareStatement(
                             "select data_triase_igdsekunder.anamnesa_singkat,data_triase_igdsekunder.catatan,"+
-                            "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igd.tekanan_darah,"+
+                            "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igdsekunder.kd_dokter,data_triase_igd.tekanan_darah,"+
                             "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                             "data_triase_igd.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,pegawai.nama,data_triase_igd.tgl_kunjungan, "+
                             "data_triase_igd.cara_masuk,master_triase_macam_kasus.macam_kasus from data_triase_igdsekunder inner join data_triase_igd "+
@@ -4460,6 +4726,28 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps.setString(1,tbTriase.getValueAt(tbTriase.getSelectedRow(),0).toString());
                             rs=ps.executeQuery();
                             if(rs.next()){
+                                // Identitas Dokter dan QR Dokter (tanpa sidik jari)
+                                String kdDokter = rs.getString("kd_dokter");
+                                kdDokter = kdDokter == null ? "" : kdDokter.trim();
+
+                                String namaDokter = "";
+                                if (!kdDokter.equals("")) {
+                                    namaDokter = Sequel.cariIsi(
+                                        "select nm_dokter from dokter where kd_dokter=?",
+                                        kdDokter
+                                    );
+                                }
+
+                                param.put("dokter", namaDokter);
+
+                                String isiQrDokter = "Dikeluarkan di " + akses.getnamars()
+                                    + ", Kabupaten/Kota " + akses.getkabupatenrs()
+                                    + "\\nDitandatangani secara elektronik oleh " + namaDokter
+                                    + "\\nID " + kdDokter
+                                    + "\\n" + Valid.SetTgl3(rs.getString("tanggaltriase"));
+
+                                param.put("fingerDokter", isiQrDokter);
+
                                 param.put("norawat",rs.getString("no_rawat"));
                                 param.put("norm",rs.getString("no_rkm_medis"));
                                 param.put("namapasien",rs.getString("nm_pasien"));
@@ -4564,6 +4852,84 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnPrint1ActionPerformed
 
+    private void SekunderKodeDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SekunderKodeDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SekunderKodeDokterKeyPressed
+
+    private void SekunderNamaDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SekunderNamaDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SekunderNamaDokterKeyPressed
+
+    private void btnSekunderDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSekunderDokterActionPerformed
+        DlgCariDokter dokter=new DlgCariDokter(null,false);
+        dokter.addWindowListener(new WindowListener() {
+            @Override public void windowOpened(WindowEvent e) {}
+            @Override public void windowClosing(WindowEvent e) {}
+            @Override public void windowClosed(WindowEvent e) {
+                if(dokter.getTable().getSelectedRow()!=-1){
+                    SekunderKodeDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                    SekunderNamaDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                    btnSekunderDokter.requestFocus();
+                }
+            }
+            @Override public void windowIconified(WindowEvent e) {}
+            @Override public void windowDeiconified(WindowEvent e) {}
+            @Override public void windowActivated(WindowEvent e) {}
+            @Override public void windowDeactivated(WindowEvent e) {}
+        });
+        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        dokter.setLocationRelativeTo(internalFrame1);
+        dokter.setAlwaysOnTop(false);
+        dokter.setVisible(true);
+    }//GEN-LAST:event_btnSekunderDokterActionPerformed
+
+    private void btnSekunderDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnSekunderDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSekunderDokterKeyPressed
+
+    private void PrimerKodeDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PrimerKodeDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PrimerKodeDokterKeyPressed
+
+    private void PrimerNamaDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PrimerNamaDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PrimerNamaDokterKeyPressed
+
+    private void btnPrimerDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrimerDokterActionPerformed
+        DlgCariDokter dokter=new DlgCariDokter(null,false);
+        dokter.addWindowListener(new WindowListener() {
+            @Override public void windowOpened(WindowEvent e) {}
+            @Override public void windowClosing(WindowEvent e) {}
+            @Override public void windowClosed(WindowEvent e) {
+                if(dokter.getTable().getSelectedRow()!=-1){
+                    PrimerKodeDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                    PrimerNamaDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                    btnPrimerDokter.requestFocus();
+                }
+            }
+            @Override public void windowIconified(WindowEvent e) {}
+            @Override public void windowDeiconified(WindowEvent e) {}
+            @Override public void windowActivated(WindowEvent e) {}
+            @Override public void windowDeactivated(WindowEvent e) {}
+        });
+        dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        dokter.setLocationRelativeTo(internalFrame1);
+        dokter.setAlwaysOnTop(false);
+        dokter.setVisible(true);
+    }//GEN-LAST:event_btnPrimerDokterActionPerformed
+
+    private void btnPrimerDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnPrimerDokterKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnPrimerDokterKeyPressed
+
+    private void btnPrimerDokterKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnPrimerDokterKeyReleased
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnPrimerDokterKeyReleased
+
+    private void PrimerKodeDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PrimerKodeDokterActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PrimerKodeDokterActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -4615,10 +4981,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     private widget.PanelBiasa PanelAccor;
     private widget.TextBox PrimerCatatan;
     private widget.TextArea PrimerKeluhanUtama;
+    private widget.TextBox PrimerKodeDokter;
     private widget.TextBox PrimerKodePetugas;
     private widget.RadioButton PrimerKritis;
     private widget.ComboBox PrimerKubutuhanKusus;
     private widget.TextBox PrimerNadi;
+    private widget.TextBox PrimerNamaDokter;
     private widget.TextBox PrimerNamaPetugas;
     private widget.TextBox PrimerNyeri;
     private widget.TextBox PrimerRespirasi;
@@ -4639,8 +5007,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     private widget.ScrollPane ScrollTriase;
     private widget.TextArea SekunderAnamnesa;
     private widget.TextBox SekunderCatatan;
+    private widget.TextBox SekunderKodeDokter;
     private widget.TextBox SekunderKodePetugas;
     private widget.TextBox SekunderNadi;
+    private widget.TextBox SekunderNamaDokter;
     private widget.TextBox SekunderNamaPetugas;
     private widget.TextBox SekunderNyeri;
     private widget.TextBox SekunderRespirasi;
@@ -4667,7 +5037,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     private widget.Tanggal TanggalKunjungan;
     private widget.ComboBox Transportasi;
     private widget.Button btnKasus;
+    private widget.Button btnPrimerDokter;
     private widget.Button btnPrimerPetugas;
+    private widget.Button btnSekunderDokter;
     private widget.Button btnSekunderPetugas;
     private javax.swing.ButtonGroup buttonGroup1;
     private widget.InternalFrame internalFrame1;
@@ -4707,6 +5079,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     private widget.Label jLabel32;
     private widget.Label jLabel33;
     private widget.Label jLabel34;
+    private widget.Label jLabel35;
+    private widget.Label jLabel36;
     private widget.Label jLabel37;
     private widget.Label jLabel38;
     private widget.Label jLabel4;
@@ -4823,6 +5197,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PrimerRespirasi.setText("");
         PrimerKubutuhanKusus.setSelectedIndex(0);
         PrimerCatatan.setText("");
+        PrimerKodePetugas.setText(""); PrimerNamaPetugas.setText("");
+        PrimerKodeDokter.setText(""); PrimerNamaDokter.setText("");
         PrimerTanggalTriase.setDate(new Date());
         SekunderAnamnesa.setText("");
         SekunderSuhu.setText("");
@@ -4832,6 +5208,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         SekunderTensi.setText("");
         SekunderNadi.setText("");
         SekunderCatatan.setText("");
+        SekunderKodePetugas.setText(""); SekunderNamaPetugas.setText("");
+        SekunderKodeDokter.setText(""); SekunderNamaDokter.setText("");
         SekunderTanggalTriase.setDate(new Date());
         TabPilihan.setSelectedIndex(0);
         TabTriase.setSelectedIndex(0);
@@ -5201,23 +5579,22 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     }
     
     public void isCek(){
-        BtnSimpan.setEnabled(akses.getdata_triase_igd());
-        BtnHapus.setEnabled(akses.getdata_triase_igd());
-        BtnPrint.setEnabled(akses.getdata_triase_igd());
-        BtnEdit.setEnabled(akses.getdata_triase_igd());  
-        BtnTambahPemeriksaan.setEnabled(akses.getmaster_triase_pemeriksaan());
-        BtnTambahPemeriksaan1.setEnabled(akses.getmaster_triase_pemeriksaan());
-        BtnTambahSkala1.setEnabled(akses.getmaster_triase_skala1());
-        BtnTambahSkala2.setEnabled(akses.getmaster_triase_skala3());
-        
-        if(akses.getjml2()>=1){
-            btnPrimerPetugas.setEnabled(false);
-            btnSekunderPetugas.setEnabled(false);
-            PrimerKodePetugas.setText(akses.getkode());
-            SekunderKodePetugas.setText(akses.getkode());
-            PrimerNamaPetugas.setText(Sequel.CariPegawai(akses.getkode()));
-            SekunderNamaPetugas.setText(PrimerNamaPetugas.getText());
-        } 
+    BtnSimpan.setEnabled(akses.getdata_triase_igd());
+    BtnHapus.setEnabled(akses.getdata_triase_igd());
+    BtnPrint.setEnabled(akses.getdata_triase_igd());
+    BtnEdit.setEnabled(akses.getdata_triase_igd());
+
+    BtnTambahPemeriksaan.setEnabled(akses.getmaster_triase_pemeriksaan());
+    BtnTambahPemeriksaan1.setEnabled(akses.getmaster_triase_pemeriksaan());
+    BtnTambahSkala1.setEnabled(akses.getmaster_triase_skala1());
+    BtnTambahSkala2.setEnabled(akses.getmaster_triase_skala3());
+
+    // Izinkan semua pengguna yang memiliki akses form
+    // memilih petugas dan dokter secara bebas
+    btnPrimerPetugas.setEnabled(true);
+    btnSekunderPetugas.setEnabled(true);
+    btnPrimerDokter.setEnabled(true);
+    btnSekunderDokter.setEnabled(true);
     }
     
     private void getData() {
@@ -5227,7 +5604,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                 TPasien1.setText(tbTriase.getValueAt(tbTriase.getSelectedRow(),2).toString());
                 ps=koneksi.prepareStatement(
                         "select data_triase_igdprimer.keluhan_utama,data_triase_igdprimer.kebutuhan_khusus,data_triase_igdprimer.catatan,"+
-                        "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igd.tekanan_darah,"+
+                        "data_triase_igdprimer.plan,data_triase_igdprimer.tanggaltriase,data_triase_igdprimer.nik,data_triase_igdprimer.kd_dokter,data_triase_igd.tekanan_darah,"+
                         "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                         "data_triase_igd.no_rawat from data_triase_igdprimer inner join data_triase_igd on data_triase_igd.no_rawat="+
                         "data_triase_igdprimer.no_rawat where data_triase_igd.no_rawat=?");
@@ -5410,8 +5787,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                 "<td valign='middle'>"+rs.getString("catatan")+"</td>"+
                             "</tr>"+
                             "<tr class='isi'>"+
-                                "<td valign='middle'>Nama Dokter/Petugas</td>"+
+                                "<td valign='middle'>Nama Petugas Triase</td>"+
                                 "<td valign='middle'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
+                            "</tr>"+
+                            "<tr class='isi'>"+
+                                "<td valign='middle'>Nama Dokter Jaga</td>"+
+                                "<td valign='middle'>"+Sequel.cariIsi("select nm_dokter from dokter where kd_dokter=?",rs.getString("kd_dokter"))+"</td>"+
                             "</tr>"
                         );
                         
@@ -5436,7 +5817,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                 
                 ps=koneksi.prepareStatement(
                         "select data_triase_igdsekunder.anamnesa_singkat,data_triase_igdsekunder.catatan,"+
-                        "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igd.tekanan_darah,"+
+                        "data_triase_igdsekunder.plan,data_triase_igdsekunder.tanggaltriase,data_triase_igdsekunder.nik,data_triase_igdsekunder.kd_dokter,data_triase_igd.tekanan_darah,"+
                         "data_triase_igd.nadi,data_triase_igd.pernapasan,data_triase_igd.suhu,data_triase_igd.saturasi_o2,data_triase_igd.nyeri,"+
                         "data_triase_igd.no_rawat from data_triase_igdsekunder inner join data_triase_igd on data_triase_igd.no_rawat="+
                         "data_triase_igdsekunder.no_rawat where data_triase_igd.no_rawat=?");
@@ -5685,8 +6066,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                 "<td valign='middle'>"+rs.getString("catatan")+"</td>"+
                             "</tr>"+
                             "<tr class='isi'>"+
-                                "<td valign='middle'>Nama Dokter/Petugas</td>"+
+                                "<td valign='middle'>Nama Petugas Triase</td>"+
                                 "<td valign='middle'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
+                            "</tr>"+
+                            "<tr class='isi'>"+
+                                "<td valign='middle'>Nama Dokter Jaga</td>"+
+                                "<td valign='middle'>"+Sequel.cariIsi("select nm_dokter from dokter where kd_dokter=?",rs.getString("kd_dokter"))+"</td>"+
                             "</tr>"
                         );
                         
@@ -5811,10 +6196,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     }else if(PrimerKritis.isSelected()==true){
                         keputusan="Ruang Kritis";
                     }
-                    if(Sequel.menyimpantf2("data_triase_igdprimer","?,?,?,?,?,?,?,'','','','',''", 7,new String[]{
+                    if(Sequel.menyimpantf2("data_triase_igdprimer","?,?,?,?,?,?,?,?,'','','','',''", 8,new String[]{
                         TNoRw.getText(),PrimerKeluhanUtama.getText(),PrimerKubutuhanKusus.getSelectedItem().toString(),PrimerCatatan.getText(),keputusan,
                         Valid.SetTgl(PrimerTanggalTriase.getSelectedItem()+"")+" "+PrimerTanggalTriase.getSelectedItem().toString().substring(11,19), 
-                        PrimerKodePetugas.getText()
+                        PrimerKodePetugas.getText(),PrimerKodeDokter.getText()
                     })==true){
                         if(TabSkala1dan2.getSelectedIndex()==0){
                             for(i=0;i<tbSkala1.getRowCount();i++){ 
@@ -5907,10 +6292,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     }else if(SekunderZonaHijau.isSelected()==true){
                         keputusan="Zona Hijau";
                     }
-                    if(Sequel.menyimpantf2("data_triase_igdsekunder","?,?,?,?,?,?,'','','',''", 6,new String[]{
+                    if(Sequel.menyimpantf2("data_triase_igdsekunder","?,?,?,?,?,?,?,'','','',''", 7,new String[]{
                         TNoRw.getText(),SekunderAnamnesa.getText(),SekunderCatatan.getText(),keputusan,
                         Valid.SetTgl(SekunderTanggalTriase.getSelectedItem()+"")+" "+SekunderTanggalTriase.getSelectedItem().toString().substring(11,19), 
-                        SekunderKodePetugas.getText()
+                        SekunderKodePetugas.getText(),SekunderKodeDokter.getText()
                     })==true){
                         if(TabSkala3dan4dan5.getSelectedIndex()==0){
                             for(i=0;i<tbSkala3.getRowCount();i++){ 

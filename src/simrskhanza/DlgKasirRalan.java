@@ -41,6 +41,7 @@ import fungsi.validasi;
 import fungsi.akses;
 import fungsi.akseskamarinapralan;
 import fungsi.akuntindakanralan;
+import fungsi.AntrianTTS;
 import fungsi.cachekasirralan;
 import fungsi.catatanpasien;
 import inventory.DlgCariObat;
@@ -48,6 +49,8 @@ import inventory.DlgCopyResep;
 import inventory.DlgPenjualan;
 import inventory.DlgPeresepanDokter;
 import inventory.DlgPiutang;
+import rekammedis.RMDataCatatanPoli;
+import rekammedis.RMSkriningMPP;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -339,7 +342,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             "Kode Dokter","Dokter Dituju","No.RM","Pasien",
             "Poliklinik","Penanggung Jawab","Alamat P.J.","Hubungan P.J.",
             "Biaya Reg","Jenis Bayar","Status","No.Rawat","Tanggal",
-            "Jam","No.Reg","Status Bayar","Stts Poli","Kd PJ","Kd Poli","No.Telp Pasien"}){
+            "Jam","No.Reg","Status Bayar","Stts Poli","Kd PJ","Kd Poli","No.Telp Pasien","Jenis Antrian"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbKasirRalan.setModel(tabModekasir);
@@ -347,7 +350,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         tbKasirRalan.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbKasirRalan.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 20; i++) {
+        for (i = 0; i < 21; i++) {
             TableColumn column = tbKasirRalan.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(70);
@@ -391,6 +394,8 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 column.setMaxWidth(0);
             }else if(i==19){
                 column.setPreferredWidth(95);
+            }else if(i==20){
+                column.setPreferredWidth(90);
             }
         }
         try {
@@ -402,11 +407,15 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         } catch (Exception e) {
             tbKasirRalan.setDefaultRenderer(Object.class, new WarnaTable());
         }
+        // Badge status SEP pada kolom Jenis Bayar
+        tbKasirRalan.getColumnModel().getColumn(9).setCellRenderer(
+            new RendererJenisBayar(koneksi, new WarnaTableKasirRalan(), 11, "2")
+        );
         
         tabModekasir2=new DefaultTableModel(null,new String[]{
             "Kode Dokter","Dokter Rujukan","Nomer RM","Pasien",
             "Poliklinik Rujukan","Penanggung Jawab","Alamat P.J.","Hubungan P.J.",
-            "Jenis Bayar","Status","No.Rawat","Tanggal","Jam","Kode Poli","Kode PJ","No.Telp Pasien"}){
+            "Jenis Bayar","Status","No.Rawat","Tanggal","Jam","Kode Poli","Kode PJ","No.Telp Pasien","Jenis Antrian"}){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
         tbKasirRalan2.setModel(tabModekasir2);
@@ -414,7 +423,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         tbKasirRalan2.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbKasirRalan2.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < 17; i++) {
             TableColumn column = tbKasirRalan2.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(70);
@@ -449,6 +458,8 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==15){
+                column.setPreferredWidth(110);
+            }else if(i==16){
                 column.setPreferredWidth(110);
             }
         }
@@ -495,6 +506,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
     private void initComponents() {
         jPopupMenu1 = new widget.PopupMenu();
         MnDataRM = new widget.Menu();
+        MnCatatanPoli = new widget.MenuItem();
         MnRMIGD = new widget.Menu();
         MnDataTriaseIGD = new widget.MenuItem();
         MnPenilaianAwalKeperawatanIGD = new widget.MenuItem();
@@ -692,6 +704,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         ppCatatanPasien = new widget.MenuItem();
         ppBerkasDigital = new widget.MenuItem();
         ppIKP = new widget.MenuItem();
+        ppSkriningManagerPelayananPasien = new widget.MenuItem();
         MnStatus = new widget.Menu();
         ppBerkasRanap = new widget.MenuItem();
         ppBerkasDIterima = new widget.MenuItem();
@@ -912,6 +925,9 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         TNoRMCari = new widget.TextBox();
         jLabel8 = new widget.Label();
         TPasienCari = new widget.TextBox();
+        BtnPanggil = new widget.Button();
+        BtnPanggilDokter = new widget.Button();
+        BtnInfo = new widget.Button();
 
         jPopupMenu1.setForeground(new java.awt.Color(50, 50, 50));
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
@@ -925,6 +941,21 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         MnDataRM.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         MnDataRM.setName("MnDataRM"); // NOI18N
         MnDataRM.setPreferredSize(new java.awt.Dimension(200, 26));
+
+        MnCatatanPoli.setBackground(new java.awt.Color(255, 255, 254));
+        MnCatatanPoli.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnCatatanPoli.setForeground(new java.awt.Color(50, 50, 50));
+        MnCatatanPoli.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnCatatanPoli.setText("Catatan Petugas");
+        MnCatatanPoli.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnCatatanPoli.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnCatatanPoli.setName("MnCatatanPoli"); // NOI18N
+        MnCatatanPoli.setPreferredSize(new java.awt.Dimension(200, 26));
+        MnCatatanPoli.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnCatatanPoliActionPerformed(evt);
+            }
+        });
 
         MnRMIGD.setBackground(new java.awt.Color(255, 255, 254));
         MnRMIGD.setForeground(new java.awt.Color(50, 50, 50));
@@ -2333,6 +2364,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         });
         
         jPopupMenu1.add(MnDataRM);
+        jPopupMenu1.add(MnCatatanPoli);
 
         MnPermintaan.setBackground(new java.awt.Color(255, 255, 254));
         MnPermintaan.setForeground(new java.awt.Color(50, 50, 50));
@@ -3862,6 +3894,22 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             }
         });
         MenuInputData.add(ppIKP);
+
+        ppSkriningManagerPelayananPasien.setBackground(new java.awt.Color(255, 255, 254));
+        ppSkriningManagerPelayananPasien.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppSkriningManagerPelayananPasien.setForeground(new java.awt.Color(50, 50, 50));
+        ppSkriningManagerPelayananPasien.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppSkriningManagerPelayananPasien.setText("Skrining Manager Pelayanan Pasien");
+        ppSkriningManagerPelayananPasien.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppSkriningManagerPelayananPasien.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppSkriningManagerPelayananPasien.setName("ppSkriningManagerPelayananPasien"); // NOI18N
+        ppSkriningManagerPelayananPasien.setPreferredSize(new java.awt.Dimension(225, 26));
+        ppSkriningManagerPelayananPasien.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppSkriningManagerPelayananPasienBtnPrintActionPerformed(evt);
+            }
+        });
+        MenuInputData.add(ppSkriningManagerPelayananPasien);
 
         jPopupMenu1.add(MenuInputData);
 
@@ -6487,7 +6535,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         panelGlass9.setName("panelGlass9"); // NOI18N
-        panelGlass9.setPreferredSize(new java.awt.Dimension(44, 44));
+        panelGlass9.setPreferredSize(new java.awt.Dimension(44, 80));
         panelGlass9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 5, 9));
 
         jLabel4.setText("No. Rawat :");
@@ -6543,6 +6591,41 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         TPasienCari.setName("TPasienCari"); // NOI18N
         TPasienCari.setPreferredSize(new java.awt.Dimension(250, 23));
         panelGlass9.add(TPasienCari);
+
+        BtnPanggil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/speaker24.png"))); // NOI18N
+        BtnPanggil.setMnemonic('6');
+        BtnPanggil.setText("Panggil Anamnesa");
+        BtnPanggil.setToolTipText("Panggil Anamnesa");
+        BtnPanggil.setName("BtnPanggil"); // NOI18N
+        BtnPanggil.setPreferredSize(new java.awt.Dimension(200, 30));
+        BtnPanggil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPanggilActionPerformed(evt);
+            }
+        });
+        panelGlass9.add(BtnPanggil);
+
+        BtnPanggilDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/doctor-16.png"))); // NOI18N
+        BtnPanggilDokter.setMnemonic('6');
+        BtnPanggilDokter.setText("Panggil Periksa Dokter (Task-ID 4)");
+        BtnPanggilDokter.setToolTipText("Panggil Periksa Dokter (Task-ID 4)");
+        BtnPanggilDokter.setName("BtnPanggilDokter"); // NOI18N
+        BtnPanggilDokter.setPreferredSize(new java.awt.Dimension(250, 30));
+        BtnPanggilDokter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPanggilDokterActionPerformed(evt);
+            }
+        });
+        panelGlass9.add(BtnPanggilDokter);
+
+        BtnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
+        BtnInfo.setMnemonic('6');
+        BtnInfo.setText("Info Penting Pasien");
+        BtnInfo.setToolTipText("Info");
+        BtnInfo.setName("BtnInfo"); // NOI18N
+        BtnInfo.setPreferredSize(new java.awt.Dimension(200, 30));
+        BtnInfo.addActionListener(this::BtnInfoActionPerformed);
+        panelGlass9.add(BtnInfo);
 
         internalFrame1.add(panelGlass9, java.awt.BorderLayout.PAGE_START);
 
@@ -6622,6 +6705,40 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             Valid.pindah(evt, TCari, BtnAll);
         }
 }//GEN-LAST:event_BtnCariKeyPressed
+
+    private void BtnPanggilActionPerformed(java.awt.event.ActionEvent evt) {
+        int baris = tbKasirRalan.getSelectedRow();
+        if (baris < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih data pasien terlebih dahulu.");
+            tbKasirRalan.requestFocus();
+            return;
+        }
+
+        Object kodePoli = tbKasirRalan.getValueAt(baris, 18);
+        if (kodePoli == null || kodePoli.toString().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Kode poliklinik pasien tidak tersedia.");
+            return;
+        }
+
+        AntrianTTS.panggil(TNoReg.getText(), TPasienCari.getText(), kodePoli.toString());
+    }
+
+    private void BtnInfoActionPerformed(java.awt.event.ActionEvent evt) {
+        if (TNoRw.getText().trim().equals("")) {
+            return;
+        }
+        new DlgInfoPasien(null,false).tampil(TNoRw.getText());
+    }
+
+    private void BtnPanggilDokterActionPerformed(java.awt.event.ActionEvent evt) {
+        if (tbKasirRalan.getSelectedRow() < 0 || TNoRw.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data pasien terlebih dahulu.");
+            tbKasirRalan.requestFocus();
+            return;
+        }
+        ppMasukPoliBtnPrintActionPerformed(evt);
+        BtnPanggilActionPerformed(evt);
+    }
 
     private void tbKasirRalanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbKasirRalanMouseClicked
         if(tabModekasir.getRowCount()!=0){
@@ -7807,6 +7924,7 @@ private void MnDataRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         formrawatjalan.SetPj(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),17).toString());
                         formrawatjalan.setNoRm(TNoRw.getText(),DTPCari1.getDate(),DTPCari2.getDate()); 
                         formrawatjalan.isCek(); 
+                        formrawatjalan.cekCatatanPoli();
                     }  
                     if (formrawatjalan.isVisible()) {
                         formrawatjalan.toFront();
@@ -7817,6 +7935,28 @@ private void MnDataRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
             }                               
         }
 }//GEN-LAST:event_MnDataRalanActionPerformed
+
+    private void MnCatatanPoliActionPerformed(java.awt.event.ActionEvent evt) {
+        if (tbKasirRalan.getSelectedRow() < 0 || TPasienCari.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data pasien terlebih dahulu.");
+            tbKasirRalan.requestFocus();
+            return;
+        }
+
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        try {
+            RMDataCatatanPoli form = new RMDataCatatanPoli(null, false);
+            form.isCek();
+            form.emptTeks();
+            form.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            form.setLocationRelativeTo(internalFrame1);
+            form.setNoRm(TNoRMCari.getText(), TPasienCari.getText());
+            form.tampil();
+            form.setVisible(true);
+        } finally {
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
 
 private void TotalObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TotalObatKeyPressed
         Valid.pindah(evt,BtnCloseIn,BtnSimpan);
@@ -10121,6 +10261,26 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
             this.setCursor(Cursor.getDefaultCursor());
         }
     }//GEN-LAST:event_ppIKPBtnPrintActionPerformed
+
+    private void ppSkriningManagerPelayananPasienBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {
+        if (tbKasirRalan.getSelectedRow() < 0 || TNoRw.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data pasien terlebih dahulu.");
+            tbKasirRalan.requestFocus();
+            return;
+        }
+
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        try {
+            RMSkriningMPP aplikasi = new RMSkriningMPP(null, false);
+            aplikasi.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+            aplikasi.setLocationRelativeTo(internalFrame1);
+            aplikasi.isCek();
+            aplikasi.setNoRm(TNoRw.getText(), DTPCari2.getDate());
+            aplikasi.setVisible(true);
+        } finally {
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
 
     private void ppIKP1BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppIKP1BtnPrintActionPerformed
         if(tabModekasir2.getRowCount()==0){
@@ -16676,6 +16836,9 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
     private widget.Button BtnPrint;
     private widget.Button BtnPrint2;
     private widget.Button BtnPrint5;
+    private widget.Button BtnPanggil;
+    private widget.Button BtnPanggilDokter;
+    private widget.Button BtnInfo;
     private widget.Button BtnSeek3;
     private widget.Button BtnSeek4;
     private widget.Button BtnSeek5;
@@ -16713,6 +16876,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
     private widget.MenuItem MnCatatanCekGDS;
     private widget.MenuItem MnCatatanKeperawatan;
     private widget.MenuItem MnCatatanObservasiIGD;
+    private widget.MenuItem MnCatatanPoli;
     private widget.MenuItem MnCatatanPersalinan;
     private widget.MenuItem MnCetakBebasNarkoba;
     private widget.MenuItem MnCetakSuratBebasTBC;
@@ -17063,6 +17227,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
     private widget.MenuItem ppDeteksiDIniCorona;
     private widget.MenuItem ppIKP;
     private widget.MenuItem ppIKP1;
+    private widget.MenuItem ppSkriningManagerPelayananPasien;
     private widget.MenuItem ppMasukPoli;
     private widget.MenuItem ppMonitoringAsuhanGizi;
     private widget.MenuItem ppPasienCorona;
@@ -17111,7 +17276,8 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                         pskasir=koneksi.prepareStatement("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
                             "reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,poliklinik.nm_poli,"+
                             "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts,penjab.png_jawab,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur, "+
-                            "reg_periksa.status_bayar,reg_periksa.status_poli,reg_periksa.kd_pj,reg_periksa.kd_poli,pasien.no_tlp "+
+                            "reg_periksa.status_bayar,reg_periksa.status_poli,reg_periksa.kd_pj,reg_periksa.kd_poli,pasien.no_tlp,"+
+                            "CASE WHEN EXISTS (SELECT 1 FROM referensi_mobilejkn_bpjs rmj WHERE rmj.no_rawat=reg_periksa.no_rawat) THEN 'MJKN' ELSE 'Onsite' END AS jenis_antrian "+
                             "from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                             "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where  "+
                             "reg_periksa.tgl_registrasi between ? and ? and reg_periksa.status_lanjut='Ralan' "+tampildiagnosa+
@@ -17152,7 +17318,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                                     rskasir.getString(9),rskasir.getString(10),rskasir.getString(11),rskasir.getString(12),Valid.SetAngka(rskasir.getDouble(13)),
                                     rskasir.getString("png_jawab"),rskasir.getString(14),rskasir.getString("no_rawat"),rskasir.getString("tgl_registrasi"),
                                     rskasir.getString("jam_reg"),rskasir.getString(1),rskasir.getString("status_bayar"),rskasir.getString("status_poli"),
-                                    rskasir.getString("kd_pj"),rskasir.getString("kd_poli"),rskasir.getString("no_tlp")
+                                    rskasir.getString("kd_pj"),rskasir.getString("kd_poli"),rskasir.getString("no_tlp"),rskasir.getString("jenis_antrian")
                                 });
                             }               
                         } catch(Exception e){
@@ -17199,7 +17365,8 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                         pskasir=koneksi.prepareStatement("select reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
                             "rujukan_internal_poli.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,poliklinik.nm_poli,"+
                             "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.stts,penjab.png_jawab,rujukan_internal_poli.kd_poli,"+
-                            "concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,reg_periksa.kd_pj,pasien.no_tlp "+
+                            "concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,reg_periksa.kd_pj,pasien.no_tlp,"+
+                            "CASE WHEN EXISTS (SELECT 1 FROM referensi_mobilejkn_bpjs rmj WHERE rmj.no_rawat=reg_periksa.no_rawat) THEN 'MJKN' ELSE 'Onsite' END AS jenis_antrian "+
                             "from reg_periksa inner join rujukan_internal_poli on rujukan_internal_poli.no_rawat=reg_periksa.no_rawat "+
                             "inner join dokter on rujukan_internal_poli.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                             "inner join poliklinik on rujukan_internal_poli.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj "+
@@ -17238,7 +17405,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
                                     rskasir.getString("no_rkm_medis"),rskasir.getString("nm_pasien")+" ("+rskasir.getString("umur")+")",
                                     rskasir.getString("nm_poli"),rskasir.getString("p_jawab"),rskasir.getString("almt_pj"),rskasir.getString("hubunganpj"),
                                     rskasir.getString("png_jawab"),rskasir.getString("stts"),rskasir.getString("no_rawat"),rskasir.getString("tgl_registrasi"),
-                                    rskasir.getString("jam_reg"),rskasir.getString("kd_poli"),rskasir.getString("kd_pj"),rskasir.getString("no_tlp")
+                                    rskasir.getString("jam_reg"),rskasir.getString("kd_poli"),rskasir.getString("kd_pj"),rskasir.getString("no_tlp"),rskasir.getString("jenis_antrian")
                                 });
                             }                
                         } catch(Exception e){
@@ -17344,6 +17511,7 @@ private void MnDataPemberianObatActionPerformed(java.awt.event.ActionEvent evt) 
         ppBerkasDigital1.setEnabled(akses.getberkas_digital_perawatan());      
         ppIKP.setEnabled(akses.getinsiden_keselamatan_pasien());
         ppIKP1.setEnabled(akses.getinsiden_keselamatan_pasien());    
+        ppSkriningManagerPelayananPasien.setEnabled(akses.getmpp_skrining());
         MnJadwalOperasi.setEnabled(akses.getbooking_operasi());      
         MnSuratKontrol.setEnabled(akses.getskdp_bpjs()); 
         MnPermintaanLab.setEnabled(akses.getpermintaan_lab());

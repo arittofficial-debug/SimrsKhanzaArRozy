@@ -407,6 +407,8 @@ public final class DlgReg extends javax.swing.JDialog {
     public DlgReg(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        initCatatanPetugas();
+        infoPasien = new DlgInfoPasien(parent, false);
         initRegistrasi();
 
         this.setLocation(8,1);
@@ -1101,6 +1103,7 @@ public final class DlgReg extends javax.swing.JDialog {
         jLabel6 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
+        BtnInfo = new widget.Button();
         panelGlass8 = new widget.panelisi();
         jLabel14 = new widget.Label();
         CrDokter = new widget.TextBox();
@@ -6216,11 +6219,11 @@ public final class DlgReg extends javax.swing.JDialog {
 
         jLabel6.setText("Key Word :");
         jLabel6.setName("jLabel6"); // NOI18N
-        jLabel6.setPreferredSize(new java.awt.Dimension(158, 23));
+        jLabel6.setPreferredSize(new java.awt.Dimension(110, 23));
         panelGlass7.add(jLabel6);
 
         TCari.setName("TCari"); // NOI18N
-        TCari.setPreferredSize(new java.awt.Dimension(376, 23));
+        TCari.setPreferredSize(new java.awt.Dimension(230, 23));
         TCari.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TCariKeyPressed(evt);
@@ -6244,6 +6247,19 @@ public final class DlgReg extends javax.swing.JDialog {
             }
         });
         panelGlass7.add(BtnCari);
+
+        BtnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
+        BtnInfo.setMnemonic('6');
+        BtnInfo.setText("Info Penting Pasien");
+        BtnInfo.setToolTipText("Info");
+        BtnInfo.setName("BtnInfo"); // NOI18N
+        BtnInfo.setPreferredSize(new java.awt.Dimension(200, 30));
+        BtnInfo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnInfoActionPerformed(evt);
+            }
+        });
+        panelGlass7.add(BtnInfo);
 
         jPanel2.add(panelGlass7, java.awt.BorderLayout.CENTER);
 
@@ -6816,7 +6832,264 @@ public final class DlgReg extends javax.swing.JDialog {
         Valid.pindah(evt,TPngJwb,TAlmt);
 }//GEN-LAST:event_THbngnKeyPressed
 
+    private boolean konfirmasiKunjunganDalamTujuhHari(){
+        String noRM=TNoRM.getText().trim();
+        String noRawat=TNoRw.getText().trim();
+        String tanggalDaftar=Valid.SetTgl(DTPReg.getSelectedItem()+"");
+        if(noRM.equals("")||noRawat.equals("")||tanggalDaftar==null||tanggalDaftar.trim().equals("")){
+            JOptionPane.showMessageDialog(this,"Data pasien atau tanggal registrasi belum valid.","Peringatan",JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+
+        java.time.LocalDate tanggalPendaftaran;
+        try{
+            tanggalPendaftaran=java.time.LocalDate.parse(tanggalDaftar);
+        }catch(java.time.format.DateTimeParseException ex){
+            System.getLogger(DlgReg.class.getName()).log(System.Logger.Level.ERROR,"Tanggal registrasi tidak valid.",ex);
+            JOptionPane.showMessageDialog(this,"Tanggal registrasi tidak valid. Pendaftaran dibatalkan.","Kesalahan",JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        String tanggalKunjungan="-";
+        String jamKunjungan="-";
+        String noRawatKunjungan="-";
+        String poliKunjungan="-";
+        String dokterKunjungan="-";
+        long selisihHari=-1;
+        String tanggalCatatan="-";
+        String statusPRB="-";
+        String statusIter="-";
+        String statusTB="-";
+        String statusPRMRJ="-";
+        String uraian="-";
+        String catatanRegistrasiTerakhir="-";
+        String tanggalRegistrasiTerakhir="-";
+        String jamRegistrasiTerakhir="-";
+        String petugasRegistrasiTerakhir="-";
+
+        String sqlKunjungan="select rp.tgl_registrasi,rp.jam_reg,rp.no_rawat,pl.nm_poli,d.nm_dokter "+
+                   "from reg_periksa rp "+
+                   "left join poliklinik pl on rp.kd_poli=pl.kd_poli "+
+                   "left join dokter d on rp.kd_dokter=d.kd_dokter "+
+                   "where rp.no_rkm_medis=? and rp.tgl_registrasi<=? and rp.no_rawat<>? and rp.stts<>'Batal' "+
+                   "order by rp.tgl_registrasi desc,rp.jam_reg desc limit 1";
+        String sqlCatatanPoli="select tanggal,status_prb,status_iter,status_tb,status_prmrj,uraian "+
+                   "from catatan_poli where no_rkm_medis=? order by tanggal desc limit 1";
+        String sqlCatatanRegistrasi="select tanggal,jam,id_petugas,catatan from catatan_registrasi "+
+                   "where no_rkm_medis=? order by tanggal desc,jam desc limit 1";
+        try(PreparedStatement ps=koneksi.prepareStatement(sqlKunjungan)){
+            ps.setString(1,noRM);
+            ps.setString(2,tanggalDaftar);
+            ps.setString(3,noRawat);
+            try(ResultSet rs=ps.executeQuery()){
+                if(rs.next()){
+                    java.sql.Date tanggalSebelumnya=rs.getDate("tgl_registrasi");
+                    if(tanggalSebelumnya==null){
+                        throw new java.sql.SQLException("Tanggal kunjungan sebelumnya kosong.");
+                    }
+                    tanggalKunjungan=tanggalSebelumnya.toString();
+                    selisihHari=java.time.temporal.ChronoUnit.DAYS.between(tanggalSebelumnya.toLocalDate(),tanggalPendaftaran);
+                    jamKunjungan=rs.getString("jam_reg");
+                    noRawatKunjungan=rs.getString("no_rawat");
+                    poliKunjungan=rs.getString("nm_poli");
+                    dokterKunjungan=rs.getString("nm_dokter");
+                }
+            }
+
+            try(PreparedStatement psCatatan=koneksi.prepareStatement(sqlCatatanPoli)){
+                psCatatan.setString(1,noRM);
+                try(ResultSet rsCatatan=psCatatan.executeQuery()){
+                    if(rsCatatan.next()){
+                        tanggalCatatan=rsCatatan.getString("tanggal");
+                        statusPRB=rsCatatan.getString("status_prb");
+                        statusIter=rsCatatan.getString("status_iter");
+                        statusTB=rsCatatan.getString("status_tb");
+                        statusPRMRJ=rsCatatan.getString("status_prmrj");
+                        uraian=rsCatatan.getString("uraian");
+                    }
+                }
+            }
+
+            try(PreparedStatement psRegistrasi=koneksi.prepareStatement(sqlCatatanRegistrasi)){
+                psRegistrasi.setString(1,noRM);
+                try(ResultSet rsRegistrasi=psRegistrasi.executeQuery()){
+                    if(rsRegistrasi.next()){
+                        tanggalRegistrasiTerakhir=rsRegistrasi.getString("tanggal");
+                        jamRegistrasiTerakhir=rsRegistrasi.getString("jam");
+                        petugasRegistrasiTerakhir=rsRegistrasi.getString("id_petugas");
+                        catatanRegistrasiTerakhir=rsRegistrasi.getString("catatan");
+                    }
+                }
+            }
+
+            tanggalCatatan=nilaiTeks(tanggalCatatan);
+            statusPRB=nilaiTeks(statusPRB);
+            statusIter=nilaiTeks(statusIter);
+            statusTB=nilaiTeks(statusTB);
+            statusPRMRJ=nilaiTeks(statusPRMRJ);
+            uraian=nilaiTeks(uraian);
+            catatanRegistrasiTerakhir=nilaiTeks(catatanRegistrasiTerakhir);
+            tanggalRegistrasiTerakhir=nilaiTeks(tanggalRegistrasiTerakhir);
+            jamRegistrasiTerakhir=nilaiTeks(jamRegistrasiTerakhir);
+            petugasRegistrasiTerakhir=nilaiTeks(petugasRegistrasiTerakhir);
+
+            boolean adaCatatanPoli=!statusPRB.equals("-")||!statusIter.equals("-")
+                    ||!statusTB.equals("-")||!statusPRMRJ.equals("-")||!uraian.equals("-");
+            boolean adaKunjunganDalamTujuhHari=selisihHari>=0&&selisihHari<7;
+
+            if((selisihHari>=7)||(!adaCatatanPoli&&!adaKunjunganDalamTujuhHari)){
+                return true;
+            }
+
+            String keteranganHari=selisihHari==0?"hari ini":selisihHari+" hari lalu";
+            StringBuilder ringkasan=new StringBuilder("Peringatan registrasi pasien");
+            if(selisihHari>=0){
+                ringkasan.append("\n\nRiwayat kunjungan: ").append(tanggalKunjungan)
+                        .append(" pukul ").append(nilaiTeks(jamKunjungan))
+                        .append(", ").append(keteranganHari)
+                        .append("\nNo. Rawat: ").append(nilaiTeks(noRawatKunjungan))
+                        .append("\nPoli: ").append(nilaiTeks(poliKunjungan))
+                        .append("\nDokter: ").append(nilaiTeks(dokterKunjungan));
+            }else{
+                ringkasan.append("\n\nBelum ada riwayat kunjungan sebelumnya.");
+            }
+            if(adaCatatanPoli){
+                ringkasan.append("\n\nCatatan poli (").append(tanggalCatatan).append("):")
+                        .append("\nStatus PRB: ").append(statusPRB)
+                        .append("\nStatus ITER: ").append(statusIter)
+                        .append("\nStatus TB: ").append(statusTB)
+                        .append("\nStatus PRMRJ: ").append(statusPRMRJ)
+                        .append("\nCatatan: ").append(uraian);
+            }
+            ringkasan.append("\n\nCatatan registrasi terakhir: ").append(catatanRegistrasiTerakhir)
+                    .append("\nTanggal/jam: ").append(tanggalRegistrasiTerakhir).append(" ").append(jamRegistrasiTerakhir)
+                    .append("\nPetugas: ").append(petugasRegistrasiTerakhir);
+
+            javax.swing.JTextArea areaRingkasan=new javax.swing.JTextArea(ringkasan.toString(),12,58);
+            areaRingkasan.setEditable(false);
+            areaRingkasan.setLineWrap(true);
+            areaRingkasan.setWrapStyleWord(true);
+            areaRingkasan.setBackground(new java.awt.Color(248,249,250));
+            areaRingkasan.setBorder(javax.swing.BorderFactory.createEmptyBorder(8,8,8,8));
+
+            javax.swing.JCheckBox chkAccCasemix=new javax.swing.JCheckBox("Sudah ACC Casemix");
+            javax.swing.JComboBox<String> cmbAlasan=new javax.swing.JComboBox<>(new String[]{
+                "Pilih alasan kunjungan...",
+                "Kontrol Pertama Setelah Post Ranap",
+                "Pasien Umum",
+                "Pro Operasi Elektif",
+                "Tindakan Emergency",
+                "Konsul Internal",
+                "Rujuk Internal",
+                "Lain-lain"
+            });
+            cmbAlasan.setEnabled(false);
+            chkAccCasemix.addActionListener(e->cmbAlasan.setEnabled(chkAccCasemix.isSelected()));
+
+            javax.swing.JTextArea areaCatatan=new javax.swing.JTextArea(4,40);
+            areaCatatan.setLineWrap(true);
+            areaCatatan.setWrapStyleWord(true);
+            areaCatatan.setEnabled(false);
+            javax.swing.JScrollPane scrollCatatan=new javax.swing.JScrollPane(areaCatatan);
+            scrollCatatan.setVisible(false);
+            cmbAlasan.addActionListener(e->{
+                boolean catatanKhusus="Lain-lain".equals(cmbAlasan.getSelectedItem());
+                areaCatatan.setEnabled(catatanKhusus);
+                scrollCatatan.setVisible(catatanKhusus);
+            });
+
+            javax.swing.JPanel panelTindakan=new javax.swing.JPanel(new java.awt.BorderLayout(5,5));
+            panelTindakan.setBackground(java.awt.Color.WHITE);
+            javax.swing.JPanel panelPilihan=new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT,5,2));
+            panelPilihan.setBackground(java.awt.Color.WHITE);
+            panelPilihan.add(chkAccCasemix);
+            panelPilihan.add(cmbAlasan);
+            panelTindakan.add(panelPilihan,java.awt.BorderLayout.NORTH);
+            panelTindakan.add(scrollCatatan,java.awt.BorderLayout.CENTER);
+
+            javax.swing.JPanel panelPeringatan=new javax.swing.JPanel(new java.awt.BorderLayout(0,8));
+            panelPeringatan.setBackground(java.awt.Color.WHITE);
+            panelPeringatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(5,5,5,5));
+            panelPeringatan.add(new javax.swing.JScrollPane(areaRingkasan),java.awt.BorderLayout.CENTER);
+            panelPeringatan.add(panelTindakan,java.awt.BorderLayout.SOUTH);
+
+            while(true){
+                int pilihan=JOptionPane.showConfirmDialog(this,panelPeringatan,
+                        "Peringatan kunjungan dan catatan pasien",
+                        JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+                if(pilihan!=JOptionPane.YES_OPTION){
+                    return false;
+                }
+                if(!chkAccCasemix.isSelected()||cmbAlasan.getSelectedIndex()==0){
+                    JOptionPane.showMessageDialog(this,"Konfirmasi ACC Casemix dan pilih alasan kunjungan sebelum melanjutkan.",
+                            "Peringatan",JOptionPane.WARNING_MESSAGE);
+                    continue;
+                }
+                String alasan=cmbAlasan.getSelectedItem().toString();
+                String catatan="Lain-lain".equals(alasan)?areaCatatan.getText().trim():alasan;
+                if(catatan.isEmpty()){
+                    JOptionPane.showMessageDialog(this,"Catatan untuk alasan Lain-lain belum diisi.",
+                            "Peringatan",JOptionPane.WARNING_MESSAGE);
+                    continue;
+                }
+                if(!simpanCatatanRegistrasi(catatan)){
+                    return false;
+                }
+                return true;
+            }
+        }catch(java.sql.SQLException ex){
+            System.getLogger(DlgReg.class.getName()).log(System.Logger.Level.ERROR,"Gagal memeriksa riwayat dan catatan pasien.",ex);
+            JOptionPane.showMessageDialog(this,"Gagal memeriksa riwayat atau catatan pasien. Pendaftaran dibatalkan.\n"+ex.getMessage(),
+                    "Kesalahan",JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+    }
+
+    private String nilaiTeks(String nilai){
+        return nilai==null||nilai.trim().isEmpty()?"-":nilai.trim();
+    }
+
+    private boolean simpanCatatanRegistrasi(String catatan){
+        String noRM=TNoRM.getText().trim();
+        String noRawat=TNoRw.getText().trim();
+        String idPetugas=akses.getkode().trim();
+        if(noRM.isEmpty()||noRawat.isEmpty()||idPetugas.isEmpty()){
+            JOptionPane.showMessageDialog(this,"No. RM, No. Rawat, atau identitas petugas belum tersedia.",
+                    "Peringatan",JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        if(catatan==null||catatan.trim().isEmpty()){
+            JOptionPane.showMessageDialog(this,"Catatan registrasi belum diisi.","Peringatan",JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        catatan=catatan.trim();
+        if(catatan.length()>200){
+            JOptionPane.showMessageDialog(this,"Catatan registrasi maksimal 200 karakter.","Peringatan",JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+
+        String sql="insert into catatan_registrasi (no_rkm_medis,no_rawat,tanggal,jam,id_petugas,catatan) values (?,?,?,?,?,?)";
+        try(PreparedStatement ps=koneksi.prepareStatement(sql)){
+            ps.setString(1,noRM);
+            ps.setString(2,noRawat);
+            ps.setString(3,Valid.SetTgl(DTPReg.getSelectedItem()+""));
+            ps.setTime(4,new java.sql.Time(System.currentTimeMillis()));
+            ps.setString(5,idPetugas);
+            ps.setString(6,catatan);
+            if(ps.executeUpdate()>0){
+                return true;
+            }
+            JOptionPane.showMessageDialog(this,"Catatan registrasi tidak tersimpan.","Kesalahan",JOptionPane.ERROR_MESSAGE);
+        }catch(java.sql.SQLException ex){
+            System.getLogger(DlgReg.class.getName()).log(System.Logger.Level.ERROR,"Gagal menyimpan catatan registrasi.",ex);
+            JOptionPane.showMessageDialog(this,"Gagal menyimpan catatan registrasi.\n"+ex.getMessage(),
+                    "Kesalahan",JOptionPane.ERROR_MESSAGE);
+        }
+        return false;
+    }
+
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        
         if(TNoReg.getText().trim().equals("")){
             Valid.textKosong(TNoReg,"No.Regristrasi");
         }else if(TNoRw.getText().trim().equals("")){
@@ -6837,6 +7110,9 @@ public final class DlgReg extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Pasien sedang dalam masa perawatan di kamar inap..!!");
             TNoRM.requestFocus();
         }else{
+            if(!konfirmasiKunjunganDalamTujuhHari()){
+                return;
+            }
             if(akses.getkode().equals("Admin Utama")){
                 isRegistrasi();
             }else{
@@ -7368,6 +7644,35 @@ public final class DlgReg extends javax.swing.JDialog {
             tampil2();
         }
 }//GEN-LAST:event_BtnCariActionPerformed
+
+    private void BtnInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnInfoActionPerformed
+        String noRawat;
+        if (TabRawat.getSelectedIndex() == 0) {
+            int selectedRow = tbPetugas.getSelectedRow();
+            if (selectedRow < 0) {
+                JOptionPane.showMessageDialog(this, "Pilih data registrasi terlebih dahulu.");
+                return;
+            }
+            int modelRow = tbPetugas.convertRowIndexToModel(selectedRow);
+            noRawat = String.valueOf(tabMode.getValueAt(modelRow, 2)).trim();
+        } else if (TabRawat.getSelectedIndex() == 1) {
+            int selectedRow = tbPetugas2.getSelectedRow();
+            if (selectedRow < 0) {
+                JOptionPane.showMessageDialog(this, "Pilih data rujukan terlebih dahulu.");
+                return;
+            }
+            int modelRow = tbPetugas2.convertRowIndexToModel(selectedRow);
+            noRawat = String.valueOf(tabMode2.getValueAt(modelRow, 1)).trim();
+        } else {
+            return;
+        }
+
+        if (noRawat.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nomor rawat tidak tersedia pada data yang dipilih.");
+            return;
+        }
+        infoPasien.tampil(noRawat);
+    }//GEN-LAST:event_BtnInfoActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
@@ -17403,6 +17708,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
+    private widget.Button BtnInfo;
     private widget.Button BtnDokter;
     private widget.Button BtnEdit;
     private widget.Button BtnHapus;
@@ -17432,6 +17738,13 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.Tanggal DTPCari2;
     private widget.Tanggal DTPReg;
     private javax.swing.JDialog DlgCatatan;
+    private DlgInfoPasien infoPasien;
+    private final javax.swing.JTextArea CatatanPetugas = new javax.swing.JTextArea();
+    private final widget.TextBox CatStatusPRB = new widget.TextBox();
+    private final widget.TextBox CatStatusIter = new widget.TextBox();
+    private final widget.TextBox CatStatusTB = new widget.TextBox();
+    private final widget.TextBox CatStatusPRMRJ = new widget.TextBox();
+    private final widget.TextBox CatTglStatus = new widget.TextBox();
     private javax.swing.JDialog DlgDemografi;
     private javax.swing.JDialog DlgSakit2;
     private widget.PanelBiasa FormInput;
@@ -18017,6 +18330,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         Kd2.setText("");
         //DTPReg.setDate(new Date());
         TNoRM.setText("");
+        resetTampilanCatatanPetugas();
         TPasien.setText("");
         TPngJwb.setText("");
         THbngn.setText("");
@@ -18041,6 +18355,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             KdDokter.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),5).toString());
             TDokter.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),6).toString());
             TNoRM.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),7).toString());            
+            muatCatatanPetugas(false);
             isCekPasien();
             TPoli.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),11).toString());          
             nmpnj.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),12).toString());
@@ -18127,7 +18442,8 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                         catatan.setVisible(true);
                         this.setCursor(Cursor.getDefaultCursor());
                     }
-                }                    
+                }
+                cekCatatanPoli();
                 isCekPasien();
             }
         }else{
@@ -18142,8 +18458,161 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }
+            cekCatatanPoli();
             isCekPasien();
         }        
+    }
+
+    private void cekCatatanPoli(){
+        muatCatatanPetugas(true);
+    }
+
+    private void initCatatanPetugas(){
+        FormInput.setPreferredSize(new java.awt.Dimension(1550,167));
+
+        javax.swing.JSeparator pemisahCatatan=new javax.swing.JSeparator(javax.swing.SwingConstants.VERTICAL);
+        pemisahCatatan.setName("jSeparatorStatus");
+        FormInput.add(pemisahCatatan);
+        pemisahCatatan.setBounds(900,10,10,150);
+
+        widget.Label labelCatatanPetugas=new widget.Label();
+        labelCatatanPetugas.setText("Catatan Petugas");
+        labelCatatanPetugas.setName("labelCatatanPetugas");
+        FormInput.add(labelCatatanPetugas);
+        labelCatatanPetugas.setBounds(910,10,120,23);
+
+        widget.Label labelStatusPRB=new widget.Label();
+        labelStatusPRB.setText("Status PRB :");
+        FormInput.add(labelStatusPRB);
+        labelStatusPRB.setBounds(910,40,100,23);
+
+        widget.Label labelStatusIter=new widget.Label();
+        labelStatusIter.setText("Status Iter :");
+        FormInput.add(labelStatusIter);
+        labelStatusIter.setBounds(860,70,150,23);
+
+        widget.Label labelStatusTB=new widget.Label();
+        labelStatusTB.setText("Status TB :");
+        FormInput.add(labelStatusTB);
+        labelStatusTB.setBounds(920,100,90,23);
+
+        widget.Label labelStatusPRMRJ=new widget.Label();
+        labelStatusPRMRJ.setText("Status PRMRJ :");
+        FormInput.add(labelStatusPRMRJ);
+        labelStatusPRMRJ.setBounds(920,130,90,23);
+
+        widget.Label labelCatatan=new widget.Label();
+        labelCatatan.setText("Catatan :");
+        FormInput.add(labelCatatan);
+        labelCatatan.setBounds(1140,40,90,23);
+
+        widget.Label labelTanggalCatatan=new widget.Label();
+        labelTanggalCatatan.setText("Tgl. Catatan Dibuat :");
+        FormInput.add(labelTanggalCatatan);
+        labelTanggalCatatan.setBounds(1120,100,110,23);
+
+        CatStatusPRB.setHighlighter(null);
+        CatStatusPRB.setEditable(false);
+        CatStatusPRB.setName("CatStatusPRB");
+        FormInput.add(CatStatusPRB);
+        CatStatusPRB.setBounds(1020,40,90,23);
+
+        CatStatusIter.setHighlighter(null);
+        CatStatusIter.setEditable(false);
+        CatStatusIter.setName("CatStatusIter");
+        FormInput.add(CatStatusIter);
+        CatStatusIter.setBounds(1020,70,90,23);
+
+        CatStatusTB.setHighlighter(null);
+        CatStatusTB.setEditable(false);
+        CatStatusTB.setName("CatStatusTB");
+        FormInput.add(CatStatusTB);
+        CatStatusTB.setBounds(1020,100,90,23);
+
+        CatStatusPRMRJ.setHighlighter(null);
+        CatStatusPRMRJ.setEditable(false);
+        CatStatusPRMRJ.setName("CatStatusPRMRJ");
+        FormInput.add(CatStatusPRMRJ);
+        CatStatusPRMRJ.setBounds(1020,130,90,23);
+
+        CatTglStatus.setHighlighter(null);
+        CatTglStatus.setEditable(false);
+        CatTglStatus.setName("CatTglStatus");
+        FormInput.add(CatTglStatus);
+        CatTglStatus.setBounds(1120,130,120,23);
+
+        CatatanPetugas.setEditable(false);
+        CatatanPetugas.setLineWrap(true);
+        CatatanPetugas.setWrapStyleWord(true);
+        CatatanPetugas.setFont(new java.awt.Font("Tahoma",java.awt.Font.PLAIN,11));
+        CatatanPetugas.setForeground(new java.awt.Color(50,50,50));
+        CatatanPetugas.setBackground(java.awt.Color.WHITE);
+        CatatanPetugas.setRows(5);
+        CatatanPetugas.setName("CatatanPetugas");
+
+        javax.swing.JScrollPane scrollCatatanPetugas=new javax.swing.JScrollPane(CatatanPetugas);
+        scrollCatatanPetugas.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210,210,210)));
+        scrollCatatanPetugas.setName("scrollCatatanPetugas");
+        FormInput.add(scrollCatatanPetugas);
+        scrollCatatanPetugas.setBounds(1250,40,290,110);
+        resetTampilanCatatanPetugas();
+    }
+
+    private void resetTampilanCatatanPetugas(){
+        CatStatusPRB.setText("-");
+        CatStatusIter.setText("-");
+        CatStatusTB.setText("-");
+        CatStatusPRMRJ.setText("-");
+        CatTglStatus.setText("-");
+        CatatanPetugas.setText("-");
+    }
+
+    private void muatCatatanPetugas(boolean tampilPeringatan){
+        resetTampilanCatatanPetugas();
+        String noRM=TNoRM.getText().trim();
+        if(noRM.isEmpty()){
+            return;
+        }
+
+        String sql="select tanggal,status_prb,status_iter,status_tb,status_prmrj,uraian "+
+                "from catatan_poli where no_rkm_medis=? order by tanggal desc limit 1";
+        try(PreparedStatement ps=koneksi.prepareStatement(sql)){
+            ps.setString(1,noRM);
+            try(ResultSet rs=ps.executeQuery()){
+                if(!rs.next()){
+                    return;
+                }
+
+                String tanggal=nilaiTeks(rs.getString("tanggal"));
+                String statusPRB=nilaiTeks(rs.getString("status_prb"));
+                String statusIter=nilaiTeks(rs.getString("status_iter"));
+                String statusTB=nilaiTeks(rs.getString("status_tb"));
+                String statusPRMRJ=nilaiTeks(rs.getString("status_prmrj"));
+                String uraian=nilaiTeks(rs.getString("uraian"));
+                CatStatusPRB.setText(statusPRB);
+                CatStatusIter.setText(statusIter);
+                CatStatusTB.setText(statusTB);
+                CatStatusPRMRJ.setText(statusPRMRJ);
+                CatTglStatus.setText(tanggal);
+                CatatanPetugas.setText(uraian);
+                StringBuilder warning=new StringBuilder();
+                if(!statusPRB.equals("-")) warning.append("Status PRB: ").append(statusPRB).append('\n');
+                if(!statusIter.equals("-")) warning.append("Status ITER: ").append(statusIter).append('\n');
+                if(!statusTB.equals("-")) warning.append("Status TB: ").append(statusTB).append('\n');
+                if(!statusPRMRJ.equals("-")) warning.append("Status PRMRJ: ").append(statusPRMRJ).append('\n');
+                if(!uraian.equals("-")) warning.append("Catatan: ").append(uraian).append('\n');
+                if(tampilPeringatan&&warning.length()>0){
+                    JOptionPane.showMessageDialog(this,
+                            "PERHATIAN: Ada catatan untuk pasien ini.\nTanggal catatan: "+tanggal+"\n\n"+warning,
+                            "Catatan Poli",JOptionPane.WARNING_MESSAGE);
+                }
+            }
+        }catch(java.sql.SQLException ex){
+            CatatanPetugas.setText("Gagal memuat catatan petugas.");
+            System.getLogger(DlgReg.class.getName()).log(System.Logger.Level.ERROR,"Gagal memeriksa catatan poli pasien.",ex);
+            JOptionPane.showMessageDialog(this,"Gagal memeriksa catatan poli pasien.\n"+ex.getMessage(),
+                    "Kesalahan",JOptionPane.ERROR_MESSAGE);
+        }
     }
     
     private void isCekPasien(){

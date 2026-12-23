@@ -58,6 +58,7 @@ public class PanelDiagnosa extends widget.panelisi {
      */
     public PanelDiagnosa() {
         initComponents();
+        tambahMenuUrut();
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -821,7 +822,7 @@ public class PanelDiagnosa extends widget.panelisi {
     public widget.Table tbTindakanPasien;
     // End of variables declaration//GEN-END:variables
     private void tampil() {
-        Valid.tabelKosong(TabModeDiagnosaPasien);
+        java.util.ArrayList<Object[]> baris=new java.util.ArrayList<>();
         try{            
             psdiagnosapasien=koneksi.prepareStatement(
                 "select reg_periksa.tgl_registrasi,diagnosa_pasien.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -861,7 +862,7 @@ public class PanelDiagnosa extends widget.panelisi {
                     
                 rs=psdiagnosapasien.executeQuery();
                 while(rs.next()){
-                    TabModeDiagnosaPasien.addRow(new Object[]{
+                    baris.add(new Object[]{
                         false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7),rs.getString(8),rs.getString(9)
                     });
                 }            
@@ -878,6 +879,8 @@ public class PanelDiagnosa extends widget.panelisi {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+        //tabel diisi di thread layar (EDT) agar tidak bentrok saat tabel sedang digambar
+        isiTabel(TabModeDiagnosaPasien,baris);
     }
     
     public int getRecord(){
@@ -1075,7 +1078,7 @@ public class PanelDiagnosa extends widget.panelisi {
     }
     
     private void tampil2() {
-        Valid.tabelKosong(TabModeTindakanPasien);
+        java.util.ArrayList<Object[]> baris=new java.util.ArrayList<>();
         try{            
             pstindakanpasien=koneksi.prepareStatement(
                     "select reg_periksa.tgl_registrasi,prosedur_pasien.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
@@ -1112,7 +1115,7 @@ public class PanelDiagnosa extends widget.panelisi {
                      
                 rs=pstindakanpasien.executeQuery();
                 while(rs.next()){
-                    TabModeTindakanPasien.addRow(new Object[]{
+                    baris.add(new Object[]{
                         false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7),rs.getString(8),rs.getString(9)
                     });
                 }            
@@ -1129,6 +1132,8 @@ public class PanelDiagnosa extends widget.panelisi {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
+        //tabel diisi di thread layar (EDT) agar tidak bentrok saat tabel sedang digambar
+        isiTabel(TabModeTindakanPasien,baris);
     }
     
     public void setRM(String norawat,String norm,String tanggal1,String tanggal2,String status,String keyword){
@@ -1141,6 +1146,9 @@ public class PanelDiagnosa extends widget.panelisi {
     }
     
     public void simpan(){
+        //urut (prioritas) diagnosa/prosedur baru otomatis melanjutkan urut terakhir yang sudah tersimpan pada no.rawat & status yang sama
+        int urutdiagnosaawal=Sequel.cariInteger("select ifnull(max(diagnosa_pasien.prioritas),0) from diagnosa_pasien where diagnosa_pasien.no_rawat=? and diagnosa_pasien.status=?",norawat,status);
+        int urutprosedurawal=Sequel.cariInteger("select ifnull(max(prosedur_pasien.prioritas),0) from prosedur_pasien where prosedur_pasien.no_rawat=? and prosedur_pasien.status=?",norawat,status);
         try {
             Sequel.AutoComitFalse();
             index=1;
@@ -1152,11 +1160,11 @@ public class PanelDiagnosa extends widget.panelisi {
                             "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis where "+
                             "pasien.no_rkm_medis='"+norm+"' and diagnosa_pasien.kd_penyakit='"+tbDiagnosa.getValueAt(i,1).toString()+"'")>0){
                         Sequel.menyimpan("diagnosa_pasien","?,?,?,?,?","Penyakit",5,new String[]{
-                            norawat,tbDiagnosa.getValueAt(i,1).toString(),status,tbDiagnosa.getValueAt(i,11).toString(),"Lama"
+                            norawat,tbDiagnosa.getValueAt(i,1).toString(),status,""+(urutdiagnosaawal+Valid.SetInteger(tbDiagnosa.getValueAt(i,11).toString())),"Lama"
                         });
                     }else{
                         Sequel.menyimpan("diagnosa_pasien","?,?,?,?,?","Penyakit",5,new String[]{
-                            norawat,tbDiagnosa.getValueAt(i,1).toString(),status,tbDiagnosa.getValueAt(i,11).toString(),"Baru"
+                            norawat,tbDiagnosa.getValueAt(i,1).toString(),status,""+(urutdiagnosaawal+Valid.SetInteger(tbDiagnosa.getValueAt(i,11).toString())),"Baru"
                         });
                     }  
                     
@@ -1230,7 +1238,7 @@ public class PanelDiagnosa extends widget.panelisi {
             for(i=0;i<tbProsedur.getRowCount();i++){ 
                 if(tbProsedur.getValueAt(i,0).toString().equals("true")){
                     Sequel.menyimpan("prosedur_pasien","?,?,?,?,?","ICD 9",5,new String[]{
-                        norawat,tbProsedur.getValueAt(i,1).toString(),status,tbProsedur.getValueAt(i,7).toString(),tbProsedur.getValueAt(i,8).toString()
+                        norawat,tbProsedur.getValueAt(i,1).toString(),status,""+(urutprosedurawal+Valid.SetInteger(tbProsedur.getValueAt(i,7).toString())),tbProsedur.getValueAt(i,8).toString()
                     });
                     
                     if(index==1){
@@ -1287,7 +1295,69 @@ public class PanelDiagnosa extends widget.panelisi {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada data prosedur/ICD9 yang sama dimasukkan sebelumnya...!");
         }
+        //kode diagnosa & prosedur di resume disamakan dengan urut (prioritas) di riwayat diagnosa
+        urutUlang(norawat,status);
+        sinkronResume(norawat,status);
         pilihTab();
+    }
+
+    //mengisi ulang kode diagnosa & prosedur di resume (ralan/ranap) sesuai prioritas di diagnosa_pasien & prosedur_pasien
+    //diisi berurutan menurut urut (urut terkecil = utama, berikutnya sekunder), urut yang kosong/loncat dilewati. Teks diagnosa/prosedur dari dokter tidak diubah
+    private void sinkronResume(String norwt,String sttsrawat){
+        String tabelresume;
+        if(sttsrawat.equals("Ralan")){
+            tabelresume="resume_pasien";
+        }else if(sttsrawat.equals("Ranap")){
+            tabelresume="resume_pasien_ranap";
+        }else{
+            return;
+        }
+        if(norwt.equals("")||Sequel.cariInteger("select count(*) from "+tabelresume+" where no_rawat=?",norwt)==0){
+            return;
+        }
+        try {
+            String[] kddiagnosa={"","","","",""},kdprosedur={"","","",""};
+            PreparedStatement pssinkron=koneksi.prepareStatement(
+                    "select diagnosa_pasien.kd_penyakit,diagnosa_pasien.prioritas from diagnosa_pasien "+
+                    "where diagnosa_pasien.no_rawat=? and diagnosa_pasien.status=? order by diagnosa_pasien.prioritas,diagnosa_pasien.kd_penyakit");
+            try {
+                pssinkron.setString(1,norwt);
+                pssinkron.setString(2,sttsrawat);
+                ResultSet rssinkron=pssinkron.executeQuery();
+                int posisi=0;
+                while(rssinkron.next()&&(posisi<5)){
+                    kddiagnosa[posisi]=rssinkron.getString("kd_penyakit");
+                    posisi++;
+                }
+                rssinkron.close();
+            } finally{
+                pssinkron.close();
+            }
+            pssinkron=koneksi.prepareStatement(
+                    "select prosedur_pasien.kode,prosedur_pasien.prioritas from prosedur_pasien "+
+                    "where prosedur_pasien.no_rawat=? and prosedur_pasien.status=? order by prosedur_pasien.prioritas,prosedur_pasien.kode");
+            try {
+                pssinkron.setString(1,norwt);
+                pssinkron.setString(2,sttsrawat);
+                ResultSet rssinkron=pssinkron.executeQuery();
+                int posisi=0;
+                while(rssinkron.next()&&(posisi<4)){
+                    kdprosedur[posisi]=rssinkron.getString("kode");
+                    posisi++;
+                }
+                rssinkron.close();
+            } finally{
+                pssinkron.close();
+            }
+            Sequel.mengedit(tabelresume,"no_rawat=?",
+                    "kd_diagnosa_utama=?,kd_diagnosa_sekunder=?,kd_diagnosa_sekunder2=?,kd_diagnosa_sekunder3=?,kd_diagnosa_sekunder4=?,"+
+                    "kd_prosedur_utama=?,kd_prosedur_sekunder=?,kd_prosedur_sekunder2=?,kd_prosedur_sekunder3=?",10,new String[]{
+                    kddiagnosa[0],kddiagnosa[1],kddiagnosa[2],kddiagnosa[3],kddiagnosa[4],
+                    kdprosedur[0],kdprosedur[1],kdprosedur[2],kdprosedur[3],norwt
+            });
+        } catch (Exception e) {
+            System.out.println("Notif Sinkron Resume : "+e);
+        }
     }
 
     public void pilihTab() {
@@ -1318,6 +1388,7 @@ public class PanelDiagnosa extends widget.panelisi {
     }
     
     public void hapus(){
+        java.util.LinkedHashSet<String> norawathapus=new java.util.LinkedHashSet<>();
         if(TabRawat.getSelectedIndex()==1){
             if(TabModeDiagnosaPasien.getRowCount()==0){
                 JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
@@ -1327,6 +1398,7 @@ public class PanelDiagnosa extends widget.panelisi {
                         Sequel.queryu2("delete from diagnosa_pasien where no_rawat=? and kd_penyakit=?",2,new String[]{
                             tbDiagnosaPasien.getValueAt(i,2).toString(),tbDiagnosaPasien.getValueAt(i,5).toString()
                         });
+                        norawathapus.add(tbDiagnosaPasien.getValueAt(i,2).toString());
                     }
                 }
             }                     
@@ -1339,11 +1411,147 @@ public class PanelDiagnosa extends widget.panelisi {
                         Sequel.queryu2("delete from prosedur_pasien where no_rawat=? and kode=?",2,new String[]{
                             tbTindakanPasien.getValueAt(i,2).toString(),tbTindakanPasien.getValueAt(i,5).toString()
                         });
+                        norawathapus.add(tbTindakanPasien.getValueAt(i,2).toString());
                     }
                 }
             }
         }
+        //setelah hapus, urut sisa diagnosa/prosedur dirapikan (1,2,3,...) lalu kode di resume disamakan lagi
+        for(String norwthapus:norawathapus){
+            urutUlang(norwthapus,"Ralan");
+            urutUlang(norwthapus,"Ranap");
+            sinkronResume(norwthapus,"Ralan");
+            sinkronResume(norwthapus,"Ranap");
+        }
         pilihTab();
+    }
+
+    //menu klik kanan di tab Data Diagnosa & Data Prosedur untuk mengubah urut (prioritas)
+    private void tambahMenuUrut(){
+        String[][] menu={{"Naikkan Urut","-1"},{"Turunkan Urut","1"},{"Jadikan Utama (Urut 1)","0"}};
+        for(String[] m:menu){
+            widget.MenuItem item=new widget.MenuItem();
+            item.setFont(new java.awt.Font("Tahoma", 0, 11));
+            item.setForeground(new java.awt.Color(50, 50, 50));
+            item.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+            item.setText(m[0]);
+            item.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+            item.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+            item.setIconTextGap(5);
+            item.setPreferredSize(new java.awt.Dimension(170, 26));
+            final int arah=Integer.parseInt(m[1]);
+            item.addActionListener(e -> ubahUrut(arah));
+            jPopupMenu1.add(item);
+        }
+    }
+
+    //arah: -1 = naik satu, 1 = turun satu, 0 = jadikan urut 1. Berlaku dalam no.rawat & status (Ralan/Ranap) yang sama
+    private void ubahUrut(int arah){
+        boolean prosedur=(jPopupMenu1.getInvoker()==tbTindakanPasien);
+        widget.Table tabel=prosedur?tbTindakanPasien:tbDiagnosaPasien;
+        if(tabel.getSelectedRow()==-1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih dulu data yang akan diubah urutnya...!!!");
+            return;
+        }
+        String norwt=tabel.getValueAt(tabel.getSelectedRow(),2).toString();
+        String kode=tabel.getValueAt(tabel.getSelectedRow(),5).toString();
+        String sttsrawat=tabel.getValueAt(tabel.getSelectedRow(),7).toString();
+        String namatabel=prosedur?"prosedur_pasien":"diagnosa_pasien";
+        String kolomkode=prosedur?"kode":"kd_penyakit";
+        java.util.ArrayList<String> daftar=new java.util.ArrayList<>();
+        try {
+            PreparedStatement psurut=koneksi.prepareStatement(
+                    "select "+kolomkode+" from "+namatabel+" where no_rawat=? and status=? order by prioritas,"+kolomkode);
+            try {
+                psurut.setString(1,norwt);
+                psurut.setString(2,sttsrawat);
+                ResultSet rsurut=psurut.executeQuery();
+                while(rsurut.next()){
+                    daftar.add(rsurut.getString(1));
+                }
+                rsurut.close();
+            } finally{
+                psurut.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Ubah Urut : "+e);
+            return;
+        }
+        int posisi=daftar.indexOf(kode);
+        if(posisi==-1){
+            return;
+        }
+        if(arah==0){
+            if(posisi==0){
+                JOptionPane.showMessageDialog(null,"Data tersebut sudah urut 1 (utama)...!!!");
+                return;
+            }
+            daftar.remove(posisi);
+            daftar.add(0,kode);
+        }else{
+            int tujuan=posisi+arah;
+            if((tujuan<0)||(tujuan>=daftar.size())){
+                JOptionPane.showMessageDialog(null,arah<0?"Data tersebut sudah di urut paling atas...!!!":"Data tersebut sudah di urut paling bawah...!!!");
+                return;
+            }
+            daftar.set(posisi,daftar.get(tujuan));
+            daftar.set(tujuan,kode);
+        }
+        for(int nomor=0;nomor<daftar.size();nomor++){
+            Sequel.queryu2("update "+namatabel+" set prioritas=? where no_rawat=? and "+kolomkode+"=? and status=?",4,new String[]{
+                ""+(nomor+1),norwt,daftar.get(nomor),sttsrawat
+            });
+        }
+        sinkronResume(norwt,sttsrawat);
+        if(prosedur){
+            runBackground(() ->tampil2());
+        }else{
+            runBackground(() ->tampil());
+        }
+    }
+
+    //merapikan urut (prioritas) diagnosa & prosedur yang tersisa menjadi 1,2,3,... tanpa mengubah urutan relatifnya
+    private void urutUlang(String norwt,String sttsrawat){
+        try {
+            int nomor=1;
+            PreparedStatement psurut=koneksi.prepareStatement(
+                    "select diagnosa_pasien.kd_penyakit from diagnosa_pasien where diagnosa_pasien.no_rawat=? and diagnosa_pasien.status=? "+
+                    "order by diagnosa_pasien.prioritas,diagnosa_pasien.kd_penyakit");
+            try {
+                psurut.setString(1,norwt);
+                psurut.setString(2,sttsrawat);
+                ResultSet rsurut=psurut.executeQuery();
+                while(rsurut.next()){
+                    Sequel.queryu2("update diagnosa_pasien set prioritas=? where no_rawat=? and kd_penyakit=? and status=?",4,new String[]{
+                        ""+nomor,norwt,rsurut.getString("kd_penyakit"),sttsrawat
+                    });
+                    nomor++;
+                }
+                rsurut.close();
+            } finally{
+                psurut.close();
+            }
+            nomor=1;
+            psurut=koneksi.prepareStatement(
+                    "select prosedur_pasien.kode from prosedur_pasien where prosedur_pasien.no_rawat=? and prosedur_pasien.status=? "+
+                    "order by prosedur_pasien.prioritas,prosedur_pasien.kode");
+            try {
+                psurut.setString(1,norwt);
+                psurut.setString(2,sttsrawat);
+                ResultSet rsurut=psurut.executeQuery();
+                while(rsurut.next()){
+                    Sequel.queryu2("update prosedur_pasien set prioritas=? where no_rawat=? and kode=? and status=?",4,new String[]{
+                        ""+nomor,norwt,rsurut.getString("kode"),sttsrawat
+                    });
+                    nomor++;
+                }
+                rsurut.close();
+            } finally{
+                psurut.close();
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Urut Ulang : "+e);
+        }
     }
     
     public void cetak(){
@@ -1857,6 +2065,24 @@ public class PanelDiagnosa extends widget.panelisi {
     
     public void tutup() {
         executor.shutdownNow();
+    }
+
+    private void isiTabel(DefaultTableModel model,java.util.ArrayList<Object[]> baris){
+        Runnable isi=() -> {
+            Valid.tabelKosong(model);
+            for(Object[] b:baris){
+                model.addRow(b);
+            }
+        };
+        if(SwingUtilities.isEventDispatchThread()){
+            isi.run();
+        }else{
+            try {
+                SwingUtilities.invokeAndWait(isi);
+            } catch (Exception e) {
+                System.out.println("Notif Isi Tabel : "+e);
+            }
+        }
     }
 
     private void runBackground(Runnable task) {

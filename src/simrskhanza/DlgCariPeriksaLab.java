@@ -2054,7 +2054,46 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     );
                     bg.close();
 
-                    File f = new File("DetailKunjunganLab.html");            
+                    if(!LoadHTML1.getText().contains("<td")){
+                        JOptionPane.showMessageDialog(null,"Maaf, data detail kunjungan masih kosong. Silahkan tampilkan data terlebih dahulu...!!!!");
+                        break;
+                    }
+                    String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (Jasper)"},"Laporan 1 (HTML)");
+                    if(pilihan==null){
+                        break;
+                    }
+                    if(pilihan.equals("Laporan 4 (Jasper)")){
+                        Map<String, Object> param = new HashMap<>();
+                        param.put("namars",akses.getnamars());
+                        param.put("alamatrs",akses.getalamatrs());
+                        param.put("kotars",akses.getkabupatenrs());
+                        param.put("propinsirs",akses.getpropinsirs());
+                        param.put("kontakrs",akses.getkontakrs());
+                        param.put("emailrs",akses.getemailrs());
+                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
+                        param.put("tanggal1",Valid.SetTgl(Tgl1.getSelectedItem()+""));
+                        param.put("tanggal2",Valid.SetTgl(Tgl2.getSelectedItem()+""));
+                        param.put("periode",Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem());
+                        param.put("norawat",NoRawat.getText().trim());
+                        param.put("norm",kdmem.getText().trim());
+                        param.put("nip",kdptg.getText().trim());
+                        param.put("cari","%"+TCari.getText().trim()+"%");
+                        Valid.MyReport("rptDetailKunjunganLab.jasper","report","::[ Detail Kunjungan Laboratorium ]::",param);
+                        break;
+                    }
+                    String ekstensi;
+                    switch (pilihan) {
+                        case "Laporan 2 (WPS)":
+                            ekstensi=".wps";
+                            break;
+                        case "Laporan 3 (Excel)":
+                            ekstensi=".xls";
+                            break;
+                        default:
+                            ekstensi=".html";
+                            break;
+                    }
+                    File f = new File("DetailKunjunganLab"+ekstensi);            
                     BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
                     bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -2069,7 +2108,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             "</table>")
                     );
                     bw.close();                         
-                    Desktop.getDesktop().browse(f.toURI());
+                    if(ekstensi.equals(".html")){
+                        try {
+                            Desktop.getDesktop().browse(f.toURI());
+                        } catch (Exception ex) {
+                            System.out.println("Notifikasi : "+ex);
+                            Valid.panggilUrl2(f.toString());
+                        }
+                    }else{
+                        Valid.panggilUrl2(f.toString());
+                    }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : "+e);
                 }

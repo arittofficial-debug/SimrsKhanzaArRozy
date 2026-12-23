@@ -23,7 +23,13 @@ public class SIMRSKhanza {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        WidgetUtilities.invokeLater(() -> {
+        try {
+            //laporan tetap tampil walau font Tahoma tidak terpasang (mis. di Linux), diganti font bawaan Java
+            net.sf.jasperreports.engine.DefaultJasperReportsContext.getInstance().setProperty("net.sf.jasperreports.awt.ignore.missing.font","true");
+        } catch (Throwable e) {
+            System.out.println("Notif Jasper : "+e);
+        }
+         WidgetUtilities.invokeLater(() -> {
            frmUtama utama=frmUtama.getInstance();
            utama.isWall();
            utama.setVisible(true);

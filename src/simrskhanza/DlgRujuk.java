@@ -99,7 +99,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
 
 
         Object[] row={
-            "No.Rujuk","No.Rawat","No.R.M.","Nama Pasien","Tempat Rujuk","Tgl.Rujuk","Jam Rujuk",
+            "No.Rujuk","No.Rawat","No.R.M.","Nama Pasien","Asal Rujukan","Tujuan Rujuk","Tgl.Rujuk","Jam Rujuk",
             "Keterangan Diagnosa","Kode Dokter","Dokter Perujuk","Kategori Rujuk","Ambulance","Keterangan"
         };
         tabMode=new DefaultTableModel(null,row){
@@ -111,7 +111,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < 14; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(75);
@@ -125,20 +125,22 @@ public final class DlgRujuk extends javax.swing.JDialog {
                 column.setPreferredWidth(150);
             }else if(i==5){
                 column.setPreferredWidth(75);
-            }else if(i==6){
-                column.setPreferredWidth(65);
+                            }else if(i==6){
+                column.setPreferredWidth(75);
             }else if(i==7){
-                column.setPreferredWidth(120);
+                column.setPreferredWidth(65);
             }else if(i==8){
+                column.setPreferredWidth(120);
+            }else if(i==9){
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
-            }else if(i==9){
-                column.setPreferredWidth(150);
             }else if(i==10){
-                column.setPreferredWidth(90);
+                column.setPreferredWidth(150);
             }else if(i==11){
                 column.setPreferredWidth(90);
             }else if(i==12){
+                column.setPreferredWidth(90);
+            }else if(i==13){
                 column.setPreferredWidth(150);
             }
         }
@@ -204,7 +206,6 @@ public final class DlgRujuk extends javax.swing.JDialog {
         TNoRw = new widget.TextBox();
         TDiagnosa = new widget.TextBox();
         jLabel9 = new widget.Label();
-        TPasien = new widget.TextBox();
         DTPRujuk = new widget.Tanggal();
         jLabel12 = new widget.Label();
         TNoRM = new widget.TextBox();
@@ -224,6 +225,9 @@ public final class DlgRujuk extends javax.swing.JDialog {
         CmbDetik = new widget.ComboBox();
         ktrujuk = new widget.ComboBox();
         btnDiagnosa = new widget.Button();
+        TPasien = new widget.TextBox();
+        jLabel10 = new widget.Label();
+        TAsal = new javax.swing.JComboBox<>();
         ChkInput = new widget.CekBox();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
@@ -503,7 +507,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         jLabel3.setText("No.Rujuk :");
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
-        jLabel3.setBounds(0, 40, 72, 23);
+        jLabel3.setBounds(680, 10, 72, 23);
 
         TNoRj.setHighlighter(null);
         TNoRj.setName("TNoRj"); // NOI18N
@@ -513,12 +517,12 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNoRj);
-        TNoRj.setBounds(75, 40, 140, 23);
+        TNoRj.setBounds(760, 10, 220, 23);
 
         jLabel8.setText("Tanggal :");
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
-        jLabel8.setBounds(237, 40, 60, 23);
+        jLabel8.setBounds(680, 70, 60, 23);
 
         TTmpRujuk.setHighlighter(null);
         TTmpRujuk.setName("TTmpRujuk"); // NOI18N
@@ -528,12 +532,12 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(TTmpRujuk);
-        TTmpRujuk.setBounds(75, 70, 312, 23);
+        TTmpRujuk.setBounds(400, 40, 290, 23);
 
-        jLabel4.setText("No.Rawat :");
+        jLabel4.setText("Asal Rujukan :");
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
-        jLabel4.setBounds(0, 10, 72, 23);
+        jLabel4.setBounds(-10, 40, 90, 23);
 
         TNoRw.setHighlighter(null);
         TNoRw.setName("TNoRw"); // NOI18N
@@ -543,7 +547,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNoRw);
-        TNoRw.setBounds(75, 10, 141, 23);
+        TNoRw.setBounds(80, 10, 141, 23);
 
         TDiagnosa.setHighlighter(null);
         TDiagnosa.setName("TDiagnosa"); // NOI18N
@@ -553,23 +557,12 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(TDiagnosa);
-        TDiagnosa.setBounds(75, 100, 282, 23);
+        TDiagnosa.setBounds(90, 70, 290, 23);
 
         jLabel9.setText("Diagnosa :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(0, 100, 72, 23);
-
-        TPasien.setEditable(false);
-        TPasien.setHighlighter(null);
-        TPasien.setName("TPasien"); // NOI18N
-        TPasien.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TPasienKeyPressed(evt);
-            }
-        });
-        FormInput.add(TPasien);
-        TPasien.setBounds(340, 10, 340, 23);
+        jLabel9.setBounds(10, 70, 72, 23);
 
         DTPRujuk.setForeground(new java.awt.Color(50, 70, 50));
         DTPRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-02-2026" }));
@@ -582,12 +575,12 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(DTPRujuk);
-        DTPRujuk.setBounds(300, 40, 100, 23);
+        DTPRujuk.setBounds(750, 70, 100, 23);
 
-        jLabel12.setText("Rujuk Ke :");
+        jLabel12.setText("Dirujuk Ke :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(0, 70, 72, 23);
+        jLabel12.setBounds(310, 40, 72, 23);
 
         TNoRM.setEditable(false);
         TNoRM.setHighlighter(null);
@@ -598,12 +591,12 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNoRM);
-        TNoRM.setBounds(218, 10, 120, 23);
+        TNoRM.setBounds(230, 10, 110, 23);
 
         jLabel5.setText("Dokter :");
         jLabel5.setName("jLabel5"); // NOI18N
         FormInput.add(jLabel5);
-        jLabel5.setBounds(0, 130, 72, 23);
+        jLabel5.setBounds(10, 100, 72, 23);
 
         KdDokter.setEditable(false);
         KdDokter.setHighlighter(null);
@@ -614,7 +607,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdDokter);
-        KdDokter.setBounds(75, 130, 100, 23);
+        KdDokter.setBounds(90, 100, 100, 23);
 
         BtnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokter.setMnemonic('2');
@@ -626,7 +619,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDokter);
-        BtnDokter.setBounds(359, 130, 28, 23);
+        BtnDokter.setBounds(380, 100, 28, 23);
 
         NmDokter.setEditable(false);
         NmDokter.setHighlighter(null);
@@ -637,22 +630,22 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(NmDokter);
-        NmDokter.setBounds(177, 130, 180, 23);
+        NmDokter.setBounds(200, 100, 180, 23);
 
         jLabel13.setText(" Kategori Rujuk :");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(416, 100, 90, 23);
+        jLabel13.setBounds(420, 70, 90, 23);
 
         jLabel14.setText(" Ambulance :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
-        jLabel14.setBounds(416, 130, 90, 23);
+        jLabel14.setBounds(420, 100, 90, 23);
 
         jLabel15.setText(" Keterangan :");
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
-        jLabel15.setBounds(416, 70, 90, 23);
+        jLabel15.setBounds(0, 130, 80, 23);
 
         ket.setHighlighter(null);
         ket.setName("ket"); // NOI18N
@@ -662,12 +655,12 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(ket);
-        ket.setBounds(510, 70, 170, 23);
+        ket.setBounds(90, 130, 590, 23);
 
         jLabel11.setText("Jam :");
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
-        jLabel11.setBounds(417, 40, 40, 23);
+        jLabel11.setBounds(700, 40, 40, 23);
 
         CmbJam.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23" }));
         CmbJam.setName("CmbJam"); // NOI18N
@@ -677,7 +670,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbJam);
-        CmbJam.setBounds(460, 40, 62, 23);
+        CmbJam.setBounds(750, 40, 62, 23);
 
         CmbMenit.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         CmbMenit.setName("CmbMenit"); // NOI18N
@@ -687,7 +680,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbMenit);
-        CmbMenit.setBounds(526, 40, 62, 23);
+        CmbMenit.setBounds(810, 40, 62, 23);
 
         ambulance.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "AGD", "SENDIRI", "SWASTA" }));
         ambulance.setName("ambulance"); // NOI18N
@@ -697,7 +690,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(ambulance);
-        ambulance.setBounds(510, 130, 170, 23);
+        ambulance.setBounds(510, 100, 170, 23);
 
         ChkJln.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(195, 215, 195)));
         ChkJln.setSelected(true);
@@ -708,7 +701,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         ChkJln.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         ChkJln.setName("ChkJln"); // NOI18N
         FormInput.add(ChkJln);
-        ChkJln.setBounds(657, 40, 23, 23);
+        ChkJln.setBounds(950, 40, 23, 23);
 
         CmbDetik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         CmbDetik.setName("CmbDetik"); // NOI18N
@@ -718,9 +711,9 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbDetik);
-        CmbDetik.setBounds(592, 40, 62, 23);
+        CmbDetik.setBounds(880, 40, 62, 23);
 
-        ktrujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Bedah", "Non Bedah", "Kebidanan", "Anak" }));
+        ktrujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Bedah", "Non Bedah", "Kebidanan", "Kandungan", "Anak" }));
         ktrujuk.setName("ktrujuk"); // NOI18N
         ktrujuk.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -728,7 +721,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(ktrujuk);
-        ktrujuk.setBounds(510, 100, 170, 23);
+        ktrujuk.setBounds(510, 70, 170, 23);
 
         btnDiagnosa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnDiagnosa.setMnemonic('3');
@@ -745,7 +738,28 @@ public final class DlgRujuk extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnDiagnosa);
-        btnDiagnosa.setBounds(359, 100, 28, 23);
+        btnDiagnosa.setBounds(380, 70, 28, 23);
+
+        TPasien.setEditable(false);
+        TPasien.setHighlighter(null);
+        TPasien.setName("TPasien"); // NOI18N
+        TPasien.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TPasienKeyPressed(evt);
+            }
+        });
+        FormInput.add(TPasien);
+        TPasien.setBounds(350, 10, 340, 23);
+
+        jLabel10.setText("No.Rawat :");
+        jLabel10.setName("jLabel10"); // NOI18N
+        FormInput.add(jLabel10);
+        jLabel10.setBounds(0, 10, 72, 23);
+
+        TAsal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "AL AQSHA (Bedah)", "AROFAH (Dalam)", "ICU", "INTERMEDIET", "MARWAH (Obgyn)", "MINA (Isolasi)", "NICU", "OK", "PERINATOLOGI", "PICU", "RAUDLAH (VVIP)", "SOFA (Anak)", "ZAM-ZAM (VIP)", "IGD", "Kamar Bersalin/VK", "Klinik  Geriatri", "Klinik Anak", "Klinik Anastesi ", "Klinik Bedah Umum", "Klinik Fisioterapi", "Klinik Gigi", "Klinik Gizi", "Klinik Kebidanan dan Kandungan", "Klinik Paru", "Klinik Penyakit Dalam", "Klinik Umum", "Klinik Jantung dan Pembuluh Darah", "Kilink Orthopedi dan Traumatologi", "Klinik Saraf" }));
+        TAsal.setName("TAsal"); // NOI18N
+        FormInput.add(TAsal);
+        TAsal.setBounds(90, 40, 220, 20);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -812,11 +826,11 @@ public final class DlgRujuk extends javax.swing.JDialog {
         }else if(NmDokter.getText().trim().equals("")){
             Valid.textKosong(KdDokter,"dokter yang bertugas");
         }else{
-            if(Sequel.menyimpantf("rujuk","'"+TNoRj.getText()+"','"+TNoRw.getText()+"','"+TTmpRujuk.getText()+"','"+Valid.SetTgl(DTPRujuk.getSelectedItem()+"")+"',"+
+            if(Sequel.menyimpantf("rujuk","'"+TNoRj.getText()+"','"+TNoRw.getText()+"','"+TAsal.getSelectedItem()+"','"+TTmpRujuk.getText()+"','"+Valid.SetTgl(DTPRujuk.getSelectedItem()+"")+"',"+
                     "'"+TDiagnosa.getText()+"','"+KdDokter.getText()+"','"+ktrujuk.getSelectedItem()+"','"+ambulance.getSelectedItem()+ "','"+ket.getText()+"',"+
                     "'"+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"'","No.Rujuk")==true){
                 tabMode.addRow(new Object[]{
-                    TNoRj.getText(),TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TTmpRujuk.getText(),Valid.SetTgl(DTPRujuk.getSelectedItem()+""),
+                    TNoRj.getText(),TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TAsal.getSelectedItem().toString(),TTmpRujuk.getText(),Valid.SetTgl(DTPRujuk.getSelectedItem()+""),
                     CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(),TDiagnosa.getText(),KdDokter.getText(),
                     NmDokter.getText(),ktrujuk.getSelectedItem().toString(),ambulance.getSelectedItem().toString(),ket.getText()
                 });
@@ -874,7 +888,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         }else if(NmDokter.getText().trim().equals("")){
             Valid.textKosong(KdDokter,"dokter yang bertugas");
         }else{         
-            if(Valid.editTabletf(tabMode,"rujuk","no_rujuk",TNoRj,"no_rawat='"+TNoRw.getText()+"',rujuk_ke='"+TTmpRujuk.getText()+"',tgl_rujuk='"+Valid.SetTgl(DTPRujuk.getSelectedItem()+"")+"',"+
+            if(Valid.editTabletf(tabMode,"rujuk","no_rujuk",TNoRj,"no_rawat='"+TNoRw.getText()+"',asal='"+TAsal.getSelectedItem().toString()+"',rujuk_ke='"+TTmpRujuk.getText()+"',tgl_rujuk='"+Valid.SetTgl(DTPRujuk.getSelectedItem()+"")+"',"+
                     "jam='"+CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem()+"',keterangan_diagnosa='"+TDiagnosa.getText()+"',kd_dokter='"+KdDokter.getText()+"',"+
                     "kat_rujuk='"+ktrujuk.getSelectedItem().toString()+"',ambulance='"+ambulance.getSelectedItem().toString()+"',keterangan='"+ket.getText()+"'")==true){
                 if(tbObat.getSelectedRow()!= -1){
@@ -882,15 +896,16 @@ public final class DlgRujuk extends javax.swing.JDialog {
                     tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),1);
                     tbObat.setValueAt(TNoRM.getText(),tbObat.getSelectedRow(),2);
                     tbObat.setValueAt(TPasien.getText(),tbObat.getSelectedRow(),3);
-                    tbObat.setValueAt(TTmpRujuk.getText(),tbObat.getSelectedRow(),4);
-                    tbObat.setValueAt(Valid.SetTgl(DTPRujuk.getSelectedItem()+""),tbObat.getSelectedRow(),5);
-                    tbObat.setValueAt(CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(),tbObat.getSelectedRow(),6);
-                    tbObat.setValueAt(TDiagnosa.getText(),tbObat.getSelectedRow(),7);
-                    tbObat.setValueAt(KdDokter.getText(),tbObat.getSelectedRow(),8);
-                    tbObat.setValueAt(NmDokter.getText(),tbObat.getSelectedRow(),9);
-                    tbObat.setValueAt(ktrujuk.getSelectedItem().toString(),tbObat.getSelectedRow(),10);
-                    tbObat.setValueAt(ambulance.getSelectedItem().toString(),tbObat.getSelectedRow(),11);
-                    tbObat.setValueAt(ket.getText(),tbObat.getSelectedRow(),12);
+                    tbObat.setValueAt(TAsal.getSelectedItem(),tbObat.getSelectedRow(),4);
+                    tbObat.setValueAt(TTmpRujuk.getText(),tbObat.getSelectedRow(),5);
+                    tbObat.setValueAt(Valid.SetTgl(DTPRujuk.getSelectedItem()+""),tbObat.getSelectedRow(),6);
+                    tbObat.setValueAt(CmbJam.getSelectedItem()+":"+CmbMenit.getSelectedItem()+":"+CmbDetik.getSelectedItem(),tbObat.getSelectedRow(),7);
+                    tbObat.setValueAt(TDiagnosa.getText(),tbObat.getSelectedRow(),8);
+                    tbObat.setValueAt(KdDokter.getText(),tbObat.getSelectedRow(),9);
+                    tbObat.setValueAt(NmDokter.getText(),tbObat.getSelectedRow(),10);
+                    tbObat.setValueAt(ktrujuk.getSelectedItem().toString(),tbObat.getSelectedRow(),11);
+                    tbObat.setValueAt(ambulance.getSelectedItem().toString(),tbObat.getSelectedRow(),12);
+                    tbObat.setValueAt(ket.getText(),tbObat.getSelectedRow(),13);
                     emptTeks();
                 }
             }
@@ -954,7 +969,8 @@ public final class DlgRujuk extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat Rujuk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asal Rujukan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tujuan Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Diagnosa</b></td>"+
@@ -981,6 +997,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1019,7 +1036,8 @@ public final class DlgRujuk extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat Rujuk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asal Rujukan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tujuan Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Diagnosa</b></td>"+
@@ -1046,6 +1064,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1084,7 +1103,8 @@ public final class DlgRujuk extends javax.swing.JDialog {
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tempat Rujuk</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Asal Rujukan</b></td>"+
+                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tujuan Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Rujuk</b></td>"+
                                 "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan Diagnosa</b></td>"+
@@ -1111,6 +1131,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
                                     "<td valign='top'>"+tbObat.getValueAt(i,10).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,11).toString()+"</td>"+
                                     "<td valign='top'>"+tbObat.getValueAt(i,12).toString()+"</td>"+
+                                    "<td valign='top'>"+tbObat.getValueAt(i,13).toString()+"</td>"+
                                 "</tr>");
                         }
                         LoadHTML.setText(
@@ -1144,11 +1165,11 @@ public final class DlgRujuk extends javax.swing.JDialog {
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"No.Rujuk\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Tempat Rujuk\";\"Tgl.Rujuk\";\"Jam Rujuk\";\"Keterangan Diagnosa\";\"Kode Dokter\";\"Dokter Perujuk\";\"Kategori Rujuk\";\"Ambulance\";\"Keterangan\"\n"
+                            "\"No.Rujuk\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Asal Rujukan\";\"Tujuan Rujuk\";\"Tgl.Rujuk\";\"Jam Rujuk\";\"Keterangan Diagnosa\";\"Kode Dokter\";\"Dokter Perujuk\";\"Kategori Rujuk\";\"Ambulance\";\"Keterangan\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
                             htmlContent.append(
-                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\"\n"
+                                "\""+tbObat.getValueAt(i,0).toString()+"\";\""+tbObat.getValueAt(i,1).toString()+"\";\""+tbObat.getValueAt(i,2).toString()+"\";\""+tbObat.getValueAt(i,3).toString()+"\";\""+tbObat.getValueAt(i,4).toString()+"\";\""+tbObat.getValueAt(i,5).toString()+"\";\""+tbObat.getValueAt(i,6).toString()+"\";\""+tbObat.getValueAt(i,7).toString()+"\";\""+tbObat.getValueAt(i,8).toString()+"\";\""+tbObat.getValueAt(i,9).toString()+"\";\""+tbObat.getValueAt(i,10).toString()+"\";\""+tbObat.getValueAt(i,11).toString()+"\";\""+tbObat.getValueAt(i,12).toString()+"\";\""+tbObat.getValueAt(i,13).toString()+"\"\n"
                             );
                         }
                         f = new File("DataRujukPasien.csv");
@@ -1169,7 +1190,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
                         String tgl=" rujuk.tgl_rujuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
                         Valid.MyReportqry("rptRujuk.jasper","report","::[ Data Rujuk Pasien ]::","select rujuk.no_rujuk,rujuk.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
-                            "rujuk.rujuk_ke,rujuk.tgl_rujuk,rujuk.jam,rujuk.keterangan_diagnosa,rujuk.kd_dokter,dokter.nm_dokter,rujuk.kat_rujuk,rujuk.ambulance,rujuk.keterangan "+
+                            "rujuk.rujuk_ke,rujuk.asal,rujuk.tgl_rujuk,rujuk.jam,rujuk.keterangan_diagnosa,rujuk.kd_dokter,dokter.nm_dokter,rujuk.kat_rujuk,rujuk.ambulance,rujuk.keterangan "+
                             "from rujuk inner join reg_periksa inner join pasien inner join dokter "+
                             "on rujuk.no_rawat=reg_periksa.no_rawat "+
                             "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -1178,6 +1199,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
                             tgl+"and rujuk.no_rawat like '%"+TCari.getText().trim()+"%' or "+
                             tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
                             tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
+                            tgl+"and rujuk.asal like '%"+TCari.getText().trim()+"%' or "+
                             tgl+"and rujuk.rujuk_ke like '%"+TCari.getText().trim()+"%' or "+
                             tgl+"and rujuk.tgl_rujuk like '%"+TCari.getText().trim()+"%' or "+
                             tgl+"and rujuk.keterangan_diagnosa like '%"+TCari.getText().trim()+"%' or "+
@@ -1368,11 +1390,11 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
 
             keluar=Sequel.cariIsi("select stts_pulang from kamar_inap where no_rawat=? and stts_pulang='-' order by STR_TO_DATE(concat(tgl_masuk,' ',jam_masuk),'%Y-%m-%d %H:%i:%s') desc limit 1",TNoRw.getText());
 
-            param.put("html","Demikianlah riwayat perawatan selama di "+akses.getnamars()+" dengan diagnosa akhir "+tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()+". "+
+            param.put("html","Demikianlah riwayat perawatan selama di "+akses.getnamars()+" dengan diagnosa akhir "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()+". "+
                 "Atas kerjasamanya kami ucapkan terima kasih");
             param.put("namars",akses.getnamars());
             param.put("alamatrs",akses.getalamatrs());
-            param.put("diagnosa",tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
+            param.put("diagnosa",tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             param.put("tindakan",diagnosa2);
             param.put("terpi",diagnosa);
             param.put("kotars",akses.getkabupatenrs());
@@ -1380,10 +1402,10 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),9).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),8).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()); 
+            String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),10).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),9).toString():finger)+"\n"+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()); 
             Valid.MyReportqry("rptSuratRujukan.jasper","report","::[ Surat Rujukan ]::",
-                "select rujuk.rujuk_ke,rujuk.no_rujuk,reg_periksa.no_rawat,pasien.alamat,dokter.nm_dokter, "+
+                "select rujuk.no_rujuk,rujuk.rujuk_ke,reg_periksa.no_rawat,pasien.alamat,dokter.nm_dokter, "+
                 "reg_periksa.no_rkm_medis,pasien.jk,pasien.keluarga,pasien.namakeluarga,pasien.tgl_lahir,pasien.nm_pasien,"+
                 "reg_periksa.almt_pj,pasien.umur,reg_periksa.tgl_registrasi,rujuk.tgl_rujuk from reg_periksa "+
                 "inner join pasien inner join rujuk inner join dokter  on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
@@ -1532,6 +1554,7 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.TextBox NmDokter;
     private javax.swing.JPanel PanelInput;
     private widget.ScrollPane Scroll;
+    private javax.swing.JComboBox<String> TAsal;
     private widget.TextBox TCari;
     private widget.TextBox TDiagnosa;
     private widget.TextBox TNoRM;
@@ -1542,6 +1565,7 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
     private widget.ComboBox ambulance;
     private widget.Button btnDiagnosa;
     private widget.InternalFrame internalFrame1;
+    private widget.Label jLabel10;
     private widget.Label jLabel11;
     private widget.Label jLabel12;
     private widget.Label jLabel13;
@@ -1570,13 +1594,14 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         try{
             tgl=" rujuk.tgl_rujuk between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' ";
             sql="select rujuk.no_rujuk,rujuk.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
-                "rujuk.rujuk_ke,rujuk.tgl_rujuk,rujuk.jam,rujuk.keterangan_diagnosa,rujuk.kd_dokter,dokter.nm_dokter,rujuk.kat_rujuk,rujuk.ambulance,rujuk.keterangan "+
+                "rujuk.asal,rujuk.rujuk_ke,rujuk.tgl_rujuk,rujuk.jam,rujuk.keterangan_diagnosa,rujuk.kd_dokter,dokter.nm_dokter,rujuk.kat_rujuk,rujuk.ambulance,rujuk.keterangan "+
                 "from rujuk inner join reg_periksa inner join pasien inner join dokter "+
                 "on rujuk.no_rawat=reg_periksa.no_rawat "+
                 "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "and rujuk.kd_dokter=dokter.kd_dokter "+
                 "where "+tgl+" and (no_rujuk like '%"+TCari.getText().trim()+"%' or rujuk.no_rawat like '%"+TCari.getText().trim()+"%' or "+
                 "reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
+                "rujuk.asal like '%"+TCari.getText().trim()+"%' or "+    
                 "rujuk.rujuk_ke like '%"+TCari.getText().trim()+"%' or rujuk.keterangan_diagnosa like '%"+TCari.getText().trim()+"%' or "+
                 "rujuk.kd_dokter like '%"+TCari.getText().trim()+"%' or dokter.nm_dokter like '%"+TCari.getText().trim()+"%') "+
                 " order by rujuk.no_rujuk";
@@ -1587,7 +1612,7 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     tabMode.addRow(new Object[]{
                         rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),
                         rs.getString(6),rs.getString(7),rs.getString(8),rs.getString(9),rs.getString(10),
-                        rs.getString(11),rs.getString(12),rs.getString(13)
+                        rs.getString(11),rs.getString(12),rs.getString(13),rs.getString(14)
                     });
                 }
             } catch (Exception e) {
@@ -1612,6 +1637,7 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         TNoRw.setText("");
         TNoRM.setText("");
         TPasien.setText("");
+        TAsal.setSelectedIndex(0);
         KdDokter.setText("");
         NmDokter.setText("");
         TDiagnosa.setText("");
@@ -1642,17 +1668,18 @@ private void NmDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
-            TTmpRujuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
-            Valid.SetTgl(DTPRujuk,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            CmbJam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(0,2));
-            CmbMenit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(3,5));
-            CmbDetik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString().substring(6,8));
-            TDiagnosa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
-            KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
-            NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
-            ktrujuk.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
-            ambulance.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
-            ket.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+            TAsal.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
+            TTmpRujuk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+            Valid.SetTgl(DTPRujuk,tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
+            CmbJam.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(0,2));
+            CmbMenit.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(3,5));
+            CmbDetik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString().substring(6,8));
+            TDiagnosa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
+            KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
+            NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
+            ktrujuk.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
+            ambulance.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
+            ket.setText(tbObat.getValueAt(tbObat.getSelectedRow(),13).toString());
         }
     }
 

@@ -1283,6 +1283,10 @@ public class frmPengaduan extends javax.swing.JFrame {
         timerJam.start();
     }
 
+    public void isCek() {
+        
+    }
+    
     private void runBackground(Runnable task) {
         if (ceksukses) return;
         if (executor.isShutdown() || executor.isTerminated()) return;

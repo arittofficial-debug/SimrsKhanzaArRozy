@@ -37,14 +37,27 @@ import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.LineEvent;
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -68,6 +81,7 @@ import widget.Button;
  * @author dosen
  */
 public final class DlgCariObat extends javax.swing.JDialog {
+    private static final Logger LOGGER = Logger.getLogger(DlgCariObat.class.getName());
     private Timer timerJam;
     private final DefaultTableModel tabModeobat,tabModeObatRacikan,tabModeDetailObatRacikan;
     private sekuel Sequel=new sekuel();
@@ -102,6 +116,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private DlgCariAturanPakai aturanpakai;
+    private boolean popupAntibiotikSedangTampil;
     
     /** Creates new form DlgPenyakit
      * @param parent
@@ -111,6 +126,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         initComponents();
         this.setLocation(10,2);
         setSize(656,250);
+        lblWarningGF.setVisible(false);
 
         tabModeobat=new DefaultTableModel(null,new Object[]{
                 "K","Jumlah","Kode Barang","Nama Barang","Satuan","Kandungan",
@@ -402,6 +418,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         LPpn = new widget.Label();
         jLabel7 = new widget.Label();
         LTotalTagihan = new widget.Label();
+        lblWarningGF = new widget.Label();
         label12 = new widget.Label();
         Jeniskelas = new widget.ComboBox();
         ChkNoResep = new widget.CekBox();
@@ -646,7 +663,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
 
         FormInput.setBackground(new java.awt.Color(215, 225, 215));
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(100, 103));
+        FormInput.setPreferredSize(new java.awt.Dimension(100, 125));
         FormInput.setLayout(null);
 
         jLabel5.setText("Total :");
@@ -866,6 +883,13 @@ public final class DlgCariObat extends javax.swing.JDialog {
         FormInput.add(LblNoRawat);
         LblNoRawat.setBounds(72, 10, 123, 23);
 
+        lblWarningGF.setForeground(new java.awt.Color(176, 0, 32));
+        lblWarningGF.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblWarningGF.setName("lblWarningGF"); // NOI18N
+        lblWarningGF.setPreferredSize(new java.awt.Dimension(45, 23));
+        FormInput.add(lblWarningGF);
+        lblWarningGF.setBounds(4, 96, 640, 23);
+
         internalFrame1.add(FormInput, java.awt.BorderLayout.PAGE_START);
 
         TabRawat.setBackground(new java.awt.Color(255, 255, 253));
@@ -1025,6 +1049,11 @@ public final class DlgCariObat extends javax.swing.JDialog {
 
     private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
         if(tbObat.getRowCount()!=0){
+            int selectedRow = tbObat.getSelectedRow();
+            if(selectedRow >= 0){
+                cekGF(selectedRow);
+                cekResepAntibiotik(selectedRow);
+            }
             try {
                 getDataobat();
             } catch (java.lang.NullPointerException e) {
@@ -1037,6 +1066,179 @@ public final class DlgCariObat extends javax.swing.JDialog {
             }
         }
 }//GEN-LAST:event_tbObatMouseClicked
+
+    private boolean tampilkanPopupAntibiotik(String noRawat) throws SQLException {
+        if (koneksi == null) {
+            throw new SQLException("Koneksi database tidak tersedia.");
+        }
+
+        String query = "SELECT dpo.tgl_perawatan, dpo.jam, db.nama_brng, dpo.jml, "
+                + "IFNULL(kb.nama, '-') AS kategori "
+                + "FROM detail_pemberian_obat dpo "
+                + "INNER JOIN databarang db ON dpo.kode_brng = db.kode_brng "
+                + "LEFT JOIN kategori_barang kb ON db.kode_kategori = kb.kode "
+                + "WHERE dpo.no_rawat=? AND db.nama_brng LIKE '%*AM%' "
+                + "ORDER BY dpo.tgl_perawatan DESC, dpo.jam DESC";
+        DefaultTableModel model = new DefaultTableModel(
+                null,
+                new Object[]{"Tanggal", "Jam", "Nama Obat", "Kategori", "Jumlah"}
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        try (PreparedStatement statement = koneksi.prepareStatement(query)) {
+            statement.setString(1, noRawat);
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    model.addRow(new Object[]{
+                        results.getString("tgl_perawatan"),
+                        results.getString("jam"),
+                        results.getString("nama_brng"),
+                        results.getString("kategori"),
+                        results.getString("jml")
+                    });
+                }
+            }
+        }
+
+        if (model.getRowCount() == 0) {
+            return true;
+        }
+
+        JTable table = new JTable(model);
+        table.setRowHeight(22);
+        table.setFont(tbObat.getFont());
+        table.setForeground(tbObat.getForeground());
+        table.setBackground(tbObat.getBackground());
+        table.setGridColor(tbObat.getGridColor());
+        table.getTableHeader().setFont(tbObat.getTableHeader().getFont());
+        table.getColumnModel().getColumn(0).setPreferredWidth(70);
+        table.getColumnModel().getColumn(1).setPreferredWidth(50);
+        table.getColumnModel().getColumn(2).setPreferredWidth(180);
+        table.getColumnModel().getColumn(3).setPreferredWidth(150);
+        table.getColumnModel().getColumn(4).setPreferredWidth(55);
+
+        javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(table);
+        scroll.setPreferredSize(new Dimension(550, 220));
+        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.BorderLayout(5, 5));
+        panel.setBackground(FormInput.getBackground());
+        panel.add(new javax.swing.JLabel("Riwayat Pemberian Antibiotik Pasien"),
+                java.awt.BorderLayout.NORTH);
+        panel.add(scroll, java.awt.BorderLayout.CENTER);
+
+        JOptionPane.showMessageDialog(
+                this,
+                panel,
+                "Informasi Penggunaan Antibiotik",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+        return true;
+    }
+
+    private void cekResepAntibiotik(int selectedRow) {
+        if (popupAntibiotikSedangTampil
+                || selectedRow < 0
+                || selectedRow >= tbObat.getRowCount()
+                || LblNoRawat.getText().trim().isEmpty()) {
+            return;
+        }
+
+        Object namaObatObject = tbObat.getValueAt(selectedRow, 3);
+        if (namaObatObject == null
+                || !namaObatObject.toString().toUpperCase(Locale.ROOT).contains("*AM")) {
+            return;
+        }
+
+        try {
+            popupAntibiotikSedangTampil = tampilkanPopupAntibiotik(LblNoRawat.getText());
+        } catch (SQLException ex) {
+            LOGGER.log(Level.SEVERE, "Gagal memuat riwayat antibiotik pasien.", ex);
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Riwayat antibiotik pasien tidak dapat dimuat.",
+                    "Kesalahan",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+
+    private void cekGF(int selectedRow) {
+        lblWarningGF.setText("");
+        lblWarningGF.setVisible(false);
+        if (selectedRow < 0 || selectedRow >= tbObat.getRowCount()
+                || tbObat.getColumnCount() <= 7) {
+            return;
+        }
+
+        Object jenisObatObject = tbObat.getValueAt(selectedRow, 7);
+        if (jenisObatObject == null) {
+            return;
+        }
+
+        String jenisObat = jenisObatObject.toString().trim().toLowerCase(Locale.ROOT);
+        if (jenisObat.contains("high alert") || jenisObat.contains("hight alert")) {
+            tampilkanWarningGF();
+        }
+    }
+
+    private void tampilkanWarningGF() {
+        lblWarningGF.setText(
+                "<html><b><font color='#b00020'>"
+                + "Perhatian: Obat ini termasuk High Alert Medicine. "
+                + "Mohon dicek dengan teliti!"
+                + "</font></b></html>"
+        );
+        lblWarningGF.setVisible(true);
+        bunyiAlarmGF();
+    }
+
+    private void bunyiAlarmGF() {
+        URL soundResource = getClass().getResource("/sound/warning_he.wav");
+        try {
+            AudioInputStream sourceStream;
+            if (soundResource != null) {
+                sourceStream = AudioSystem.getAudioInputStream(soundResource);
+            } else {
+                File soundFile = new File("src/sound/warning_he.wav");
+                if (!soundFile.isFile()) {
+                    File codeLocation = new File(
+                            getClass().getProtectionDomain().getCodeSource().getLocation().toURI()
+                    );
+                    if (codeLocation.isFile()) {
+                        soundFile = new File(codeLocation.getParentFile(), "suara/warning_he.wav");
+                    } else if (codeLocation.getParentFile() != null
+                            && codeLocation.getParentFile().getParentFile() != null) {
+                        soundFile = new File(
+                                codeLocation.getParentFile().getParentFile(),
+                                "src/sound/warning_he.wav"
+                        );
+                    }
+                }
+                if (!soundFile.isFile()) {
+                    LOGGER.warning("File alarm High Alert tidak ditemukan: " + soundFile.getPath());
+                    return;
+                }
+                sourceStream = AudioSystem.getAudioInputStream(soundFile);
+            }
+
+            try (AudioInputStream audioStream = sourceStream) {
+                Clip clip = AudioSystem.getClip();
+                clip.addLineListener(event -> {
+                    if (event.getType() == LineEvent.Type.STOP) {
+                        clip.close();
+                    }
+                });
+                clip.open(audioStream);
+                clip.start();
+            }
+        } catch (UnsupportedAudioFileException | IOException | LineUnavailableException
+                | URISyntaxException ex) {
+            LOGGER.log(Level.WARNING, "Tidak dapat memutar alarm High Alert.", ex);
+        }
+    }
 
     private void tbObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyPressed
         if(tbObat.getRowCount()!=0){
@@ -2083,6 +2285,7 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     private widget.Label LPpn;
     private widget.Label LTotal;
     private widget.Label LTotalTagihan;
+    private widget.Label lblWarningGF;
     private widget.TextBox LblNoRawat;
     private widget.PopupMenu Popup;
     private widget.ScrollPane Scroll;

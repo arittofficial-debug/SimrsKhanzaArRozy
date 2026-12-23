@@ -409,6 +409,7 @@ public final class DlgCariDokter extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try {
             file=new File("./cache/dokter.iyem");
+            java.nio.file.Files.createDirectories(file.toPath().getParent());
             file.createNewFile();
             fileWriter = new FileWriter(file);
             StringBuilder iyembuilder = new StringBuilder();

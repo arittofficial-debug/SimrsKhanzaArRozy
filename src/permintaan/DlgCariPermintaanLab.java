@@ -128,6 +128,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
             "Kode Bayar","Jenis Bayar"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              @Override public Object getValueAt(int rowIndex, int colIndex){Object nilai=super.getValueAt(rowIndex,colIndex);return nilai==null?"":nilai;}
         };
         tbLabRalan.setModel(tabMode);
 
@@ -179,6 +180,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                 "Jam","Kode Dokter","Dokter Perujuk","Poli Registrasi","Informasi Tambahan","Diagnosis Klinis","Kode Bayar","Jenis Bayar","Metode"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              @Override public Object getValueAt(int rowIndex, int colIndex){Object nilai=super.getValueAt(rowIndex,colIndex);return nilai==null?"":nilai;}
         };
         tbLabRalan2.setModel(tabMode2);
 
@@ -240,6 +242,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
             "Dokter Perujuk","Kamar Terakhir","Informasi Tambahan","Diagnosis Klinis","Kode Bayar","Jenis Bayar"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              @Override public Object getValueAt(int rowIndex, int colIndex){Object nilai=super.getValueAt(rowIndex,colIndex);return nilai==null?"":nilai;}
         };
         tbLabRanap.setModel(tabMode3);
 
@@ -292,6 +295,7 @@ public class DlgCariPermintaanLab extends javax.swing.JDialog {
                 "Kode Bayar","Jenis Bayar","Metode"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
+              @Override public Object getValueAt(int rowIndex, int colIndex){Object nilai=super.getValueAt(rowIndex,colIndex);return nilai==null?"":nilai;}
         };
         tbLabRanap2.setModel(tabMode4);
 

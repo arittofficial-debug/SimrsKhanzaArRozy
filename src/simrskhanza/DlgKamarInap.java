@@ -333,6 +333,10 @@ public class DlgKamarInap extends javax.swing.JDialog {
             }
         }
         tbKamIn.setDefaultRenderer(Object.class, new WarnaTable());
+        // Badge SEP pada kolom Jenis Bayar
+        tbKamIn.getColumnModel().getColumn(6).setCellRenderer(
+            new RendererJenisBayar(koneksi, new WarnaTable(), 0, "1")
+        );
 
         norawat.setDocument(new batasInput((byte)17).getKata(norawat));
         kdkamar.setDocument(new batasInput((byte)15).getKata(kdkamar));
@@ -803,6 +807,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         TPasienCari = new widget.TextBox();
         jLabel37 = new widget.Label();
         cmbStatusBayar = new widget.ComboBox();
+        BtnInfo = new widget.Button();
 
         WindowInputKamar.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         WindowInputKamar.setName("WindowInputKamar"); // NOI18N
@@ -4621,7 +4626,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
 
         buttonGroup2.add(Rganti3);
         Rganti3.setSelected(true);
-        Rganti3.setText("3. Kamar Inap sebelumnya distatuskan pindah, lama inap dihitung dan pasien dimasukkan Ke Kamar inap yang baru");
+        Rganti3.setText("3. Pilih ini Jika Pindah Kamar. Pasien statusnya pindah, lama inap dihitung dan pasien dimasukkan Ke Kamar yang baru");
         Rganti3.setName("Rganti3"); // NOI18N
         internalFrame3.add(Rganti3);
         Rganti3.setBounds(75, 176, 620, 20);
@@ -4632,7 +4637,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
         jLabel33.setBounds(0, 115, 72, 23);
 
         buttonGroup2.add(Rganti2);
-        Rganti2.setText("2. Kamar Inap sebelumnya diganti kamarnya dengan Kamar Inap terbaru dan harga kamar menyesuaikan harga baru");
+        Rganti2.setText("2. Pilih ini jika pasien salah masuk Kamar. Kamar yang lama dihapus diganti kamar baru");
         Rganti2.setName("Rganti2"); // NOI18N
         internalFrame3.add(Rganti2);
         Rganti2.setBounds(75, 159, 620, 20);
@@ -5393,6 +5398,15 @@ public class DlgKamarInap extends javax.swing.JDialog {
         cmbStatusBayar.setName("cmbStatusBayar"); // NOI18N
         cmbStatusBayar.setPreferredSize(new java.awt.Dimension(120, 23));
         panelGlass9.add(cmbStatusBayar);
+
+        BtnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
+        BtnInfo.setMnemonic('6');
+        BtnInfo.setText("Info Penting Pasien");
+        BtnInfo.setToolTipText("Info");
+        BtnInfo.setName("BtnInfo"); // NOI18N
+        BtnInfo.setPreferredSize(new java.awt.Dimension(200, 30));
+        BtnInfo.addActionListener(this::BtnInfoActionPerformed);
+        panelGlass9.add(BtnInfo);
 
         internalFrame1.add(panelGlass9, java.awt.BorderLayout.PAGE_START);
 
@@ -6697,6 +6711,8 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                           return;
                                       }    
                                       formrawatinap.setVisible(true);
+                                      javax.swing.SwingUtilities.invokeLater(() ->
+                                          formrawatinap.tampilInformasiPasien());
                                 }else{
                                       JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
                                       tbKamIn.requestFocus();
@@ -6762,6 +6778,8 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         return;
                     }    
                     formrawatinap.setVisible(true);
+                    javax.swing.SwingUtilities.invokeLater(() ->
+                        formrawatinap.tampilInformasiPasien());
                }   
           }
       } 
@@ -19302,25 +19320,63 @@ public class DlgKamarInap extends javax.swing.JDialog {
         } 
     }
     
+    private String getNoRawatTerpilih(){
+        int selectedRow=tbKamIn.getSelectedRow();
+        if(selectedRow<0){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih pasien terlebih dahulu...!!!");
+            return null;
+        }
+
+        Object selectedNoRawat=tbKamIn.getValueAt(selectedRow,0);
+        String noRawat=selectedNoRawat==null?"":selectedNoRawat.toString();
+        if(noRawat.trim().equals("")){
+            if(selectedRow==0){
+                JOptionPane.showMessageDialog(null,"Nomor rawat gabungan tidak ditemukan untuk pasien ini.");
+                return null;
+            }
+            Object parentNoRawat=tbKamIn.getValueAt(selectedRow-1,0);
+            String noRawatInduk=parentNoRawat==null?"":parentNoRawat.toString();
+            if(noRawatInduk.trim().equals("")){
+                JOptionPane.showMessageDialog(null,"Nomor rawat gabungan tidak ditemukan untuk pasien ini.");
+                return null;
+            }
+            noRawat=Sequel.cariIsi("select ranap_gabung.no_rawat2 from ranap_gabung where ranap_gabung.no_rawat=?",noRawatInduk);
+            if(noRawat==null||noRawat.trim().equals("")){
+                JOptionPane.showMessageDialog(null,"Nomor rawat gabungan tidak ditemukan untuk pasien ini.");
+                return null;
+            }
+        }
+        return noRawat;
+    }
+
+    private void BtnInfoActionPerformed(java.awt.event.ActionEvent evt){
+        String noRawat=getNoRawatTerpilih();
+        if(noRawat!=null){
+            new DlgInfoPasien(null,false).tampil(noRawat);
+        }
+    }
+
     private void MnPersetujuanBimbinganRohaniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPersetujuanUmumActionPerformed
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{
-            if(tbKamIn.getSelectedRow()>-1){
-                if(tbKamIn.getValueAt(tbKamIn.getSelectedRow(),0).toString().equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
-                }else{
-                    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    SuratPermintaanBinrohtal form=new SuratPermintaanBinrohtal(null,false);
-                    form.isCek();
-                    form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                    form.setLocationRelativeTo(internalFrame1);
-                    form.setVisible(true);
-                    form.emptTeks();
-                    form.setNoRm(norawat.getText(),DTPCari2.getDate());
-                    this.setCursor(Cursor.getDefaultCursor());
-                }
+            String noRawat=getNoRawatTerpilih();
+            if(noRawat==null){
+                return;
+            }
+            Date tanggalRujukan=R1.isSelected()?new Date():(R2.isSelected()?DTPCari2.getDate():DTPCari4.getDate());
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            try{
+                SuratPermintaanBinrohtal form=new SuratPermintaanBinrohtal(null,false);
+                form.isCek();
+                form.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                form.setLocationRelativeTo(internalFrame1);
+                form.emptTeks();
+                form.setNoRm(noRawat,tanggalRujukan);
+                form.setVisible(true);
+            }finally{
+                this.setCursor(Cursor.getDefaultCursor());
             }
         }
     }
@@ -20181,6 +20237,7 @@ public class DlgKamarInap extends javax.swing.JDialog {
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnCari;
+    private widget.Button BtnInfo;
     private widget.Button BtnCloseGabung;
     private widget.Button BtnCloseIn;
     private widget.Button BtnCloseIn4;

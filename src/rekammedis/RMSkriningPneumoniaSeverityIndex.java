@@ -44,7 +44,7 @@ import javax.swing.table.TableColumn;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
-import kepegawaian.DlgCariPetugas;
+import kepegawaian.DlgCariDokter;
 
 
 /**
@@ -60,7 +60,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;    
-    private DlgCariPetugas petugas;
+    private DlgCariDokter dokter;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private String finger="";
@@ -72,6 +72,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     public RMSkriningPneumoniaSeverityIndex(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -84,6 +85,15 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
+            if (!akses.getdokter()) {
+        JOptionPane.showMessageDialog(null,
+            "Maaf, fitur ini hanya dapat diakses oleh akun dokter.",
+            "Akses Ditolak",
+            JOptionPane.WARNING_MESSAGE);
+        dispose();
+        return;
+    }
+        
         tbObat.setModel(tabMode);
 
         //tbObat.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbObat.getBackground()));
@@ -437,7 +447,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Data Skrining Pneumonia Severity Index ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Data Skrining Pneumonia Severity Index ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 0, 12), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setFont(new java.awt.Font("Tahoma", 2, 12)); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setPreferredSize(new java.awt.Dimension(462, 1300));
@@ -605,10 +615,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -619,10 +628,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -706,6 +714,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
 
         scrollInput.setName("scrollInput"); // NOI18N
         scrollInput.setPreferredSize(new java.awt.Dimension(102, 557));
+        PanelInput.add(scrollInput, java.awt.BorderLayout.LINE_END);
 
         FormInput.setBackground(new java.awt.Color(250, 255, 245));
         FormInput.setBorder(null);
@@ -740,10 +749,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         TPasien.setBounds(336, 10, 285, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-12-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
-        Tanggal.setOpaque(false);
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKeyPressed(evt);
@@ -808,7 +816,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         FormInput.add(ChkKejadian);
         ChkKejadian.setBounds(368, 40, 23, 23);
 
-        jLabel18.setText("Petugas :");
+        jLabel18.setText("Dokter :");
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
         jLabel18.setBounds(400, 40, 70, 23);
@@ -1080,7 +1088,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(GinjalKronis);
-        GinjalKronis.setBounds(160, 170, 100, 23);
+        GinjalKronis.setBounds(174, 170, 100, 23);
 
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel25.setText("Penyakit Ginjal Kronis");
@@ -1091,13 +1099,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel28.setText("Nilai :");
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
-        jLabel28.setBounds(262, 170, 50, 23);
+        jLabel28.setBounds(276, 170, 50, 23);
 
         NilaiGinjalKronis.setEditable(false);
         NilaiGinjalKronis.setFocusTraversalPolicyProvider(true);
         NilaiGinjalKronis.setName("NilaiGinjalKronis"); // NOI18N
         FormInput.add(NilaiGinjalKronis);
-        NilaiGinjalKronis.setBounds(316, 170, 40, 23);
+        NilaiGinjalKronis.setBounds(330, 170, 40, 23);
 
         jLabel29.setText("Kanker (Neoplasma) :");
         jLabel29.setName("jLabel29"); // NOI18N
@@ -1154,18 +1162,18 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(PenyakitSerebrovaskular);
-        PenyakitSerebrovaskular.setBounds(177, 200, 100, 23);
+        PenyakitSerebrovaskular.setBounds(174, 200, 100, 23);
 
         jLabel33.setText("Nilai :");
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
-        jLabel33.setBounds(279, 200, 50, 23);
+        jLabel33.setBounds(276, 200, 50, 23);
 
         NilaiPenyakitSerebrovaskular.setEditable(false);
         NilaiPenyakitSerebrovaskular.setFocusTraversalPolicyProvider(true);
         NilaiPenyakitSerebrovaskular.setName("NilaiPenyakitSerebrovaskular"); // NOI18N
         FormInput.add(NilaiPenyakitSerebrovaskular);
-        NilaiPenyakitSerebrovaskular.setBounds(333, 200, 40, 23);
+        NilaiPenyakitSerebrovaskular.setBounds(330, 200, 40, 23);
 
         jSeparator3.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator3.setForeground(new java.awt.Color(239, 244, 234));
@@ -1198,7 +1206,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(DisorentasiMental);
-        DisorentasiMental.setBounds(149, 250, 90, 23);
+        DisorentasiMental.setBounds(174, 250, 90, 23);
 
         jLabel34.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel34.setText("Disorientasi Mental");
@@ -1209,13 +1217,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel36.setText("Nilai :");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
-        jLabel36.setBounds(241, 250, 50, 23);
+        jLabel36.setBounds(276, 250, 50, 23);
 
         NilaiDisorentasiMental.setEditable(false);
         NilaiDisorentasiMental.setFocusTraversalPolicyProvider(true);
         NilaiDisorentasiMental.setName("NilaiDisorentasiMental"); // NOI18N
         FormInput.add(NilaiDisorentasiMental);
-        NilaiDisorentasiMental.setBounds(295, 250, 40, 23);
+        NilaiDisorentasiMental.setBounds(330, 250, 40, 23);
 
         jLabel37.setText("Frekuensi Napas ≥ 30 /menit :");
         jLabel37.setName("jLabel37"); // NOI18N
@@ -1272,18 +1280,18 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(TDSistolik);
-        TDSistolik.setBounds(166, 280, 90, 23);
+        TDSistolik.setBounds(174, 280, 90, 23);
 
         jLabel41.setText("Nilai :");
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
-        jLabel41.setBounds(258, 280, 50, 23);
+        jLabel41.setBounds(276, 280, 50, 23);
 
         NilaiTDSistolik.setEditable(false);
         NilaiTDSistolik.setFocusTraversalPolicyProvider(true);
         NilaiTDSistolik.setName("NilaiTDSistolik"); // NOI18N
         FormInput.add(NilaiTDSistolik);
-        NilaiTDSistolik.setBounds(312, 280, 40, 23);
+        NilaiTDSistolik.setBounds(330, 280, 40, 23);
 
         jLabel42.setText("Suhu < 35°C Atau ≥ 40°C :");
         jLabel42.setName("jLabel42"); // NOI18N
@@ -1334,7 +1342,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(Nadi);
-        Nadi.setBounds(144, 310, 90, 23);
+        Nadi.setBounds(174, 310, 90, 23);
 
         jLabel44.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel44.setText("Nadi ≥ 125 /menit");
@@ -1345,13 +1353,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel46.setText("Nilai :");
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
-        jLabel46.setBounds(236, 310, 50, 23);
+        jLabel46.setBounds(276, 310, 50, 23);
 
         NilaiNadi.setEditable(false);
         NilaiNadi.setFocusTraversalPolicyProvider(true);
         NilaiNadi.setName("NilaiNadi"); // NOI18N
         FormInput.add(NilaiNadi);
-        NilaiNadi.setBounds(290, 310, 40, 23);
+        NilaiNadi.setBounds(330, 310, 40, 23);
 
         jSeparator4.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator4.setForeground(new java.awt.Color(239, 244, 234));
@@ -1384,7 +1392,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(pHDarah);
-        pHDarah.setBounds(135, 360, 90, 23);
+        pHDarah.setBounds(174, 360, 90, 23);
 
         jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel47.setText("pH Darah < 7.35");
@@ -1395,13 +1403,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel49.setText("Nilai :");
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
-        jLabel49.setBounds(227, 360, 50, 23);
+        jLabel49.setBounds(276, 360, 50, 23);
 
         NilaipHDarah.setEditable(false);
         NilaipHDarah.setFocusTraversalPolicyProvider(true);
         NilaipHDarah.setName("NilaipHDarah"); // NOI18N
         FormInput.add(NilaipHDarah);
-        NilaipHDarah.setBounds(281, 360, 40, 23);
+        NilaipHDarah.setBounds(330, 360, 40, 23);
 
         jLabel50.setText("Natrium < 130 mEq/L :");
         jLabel50.setName("jLabel50"); // NOI18N
@@ -1452,7 +1460,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(BUN);
-        BUN.setBounds(135, 390, 90, 23);
+        BUN.setBounds(174, 390, 90, 23);
 
         jLabel52.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel52.setText("BUN ≥ 30 mg/dL");
@@ -1463,13 +1471,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel54.setText("Nilai :");
         jLabel54.setName("jLabel54"); // NOI18N
         FormInput.add(jLabel54);
-        jLabel54.setBounds(227, 390, 50, 23);
+        jLabel54.setBounds(276, 390, 50, 23);
 
         NilaiBUN.setEditable(false);
         NilaiBUN.setFocusTraversalPolicyProvider(true);
         NilaiBUN.setName("NilaiBUN"); // NOI18N
         FormInput.add(NilaiBUN);
-        NilaiBUN.setBounds(281, 390, 40, 23);
+        NilaiBUN.setBounds(330, 390, 40, 23);
 
         jLabel55.setText("PaO₂ < 60 mmHg / SaO₂ < 90% :");
         jLabel55.setName("jLabel55"); // NOI18N
@@ -1520,7 +1528,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(Glukosa);
-        Glukosa.setBounds(160, 420, 90, 23);
+        Glukosa.setBounds(174, 420, 90, 23);
 
         jLabel57.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel57.setText("Glukosa ≥ 250 mg/dL");
@@ -1531,13 +1539,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel59.setText("Nilai :");
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
-        jLabel59.setBounds(252, 420, 50, 23);
+        jLabel59.setBounds(276, 420, 50, 23);
 
         NilaiGlukosa.setEditable(false);
         NilaiGlukosa.setFocusTraversalPolicyProvider(true);
         NilaiGlukosa.setName("NilaiGlukosa"); // NOI18N
         FormInput.add(NilaiGlukosa);
-        NilaiGlukosa.setBounds(306, 420, 40, 23);
+        NilaiGlukosa.setBounds(330, 420, 40, 23);
 
         jLabel60.setText("Efusi Pleura (Foto Toraks) :");
         jLabel60.setName("jLabel60"); // NOI18N
@@ -1588,7 +1596,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             }
         });
         FormInput.add(Hematokrit);
-        Hematokrit.setBounds(147, 450, 90, 23);
+        Hematokrit.setBounds(174, 450, 90, 23);
 
         jLabel62.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel62.setText("Hematokrit < 30%");
@@ -1599,13 +1607,13 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         jLabel64.setText("Nilai :");
         jLabel64.setName("jLabel64"); // NOI18N
         FormInput.add(jLabel64);
-        jLabel64.setBounds(239, 450, 50, 23);
+        jLabel64.setBounds(276, 450, 50, 23);
 
         NilaiHematokrit.setEditable(false);
         NilaiHematokrit.setFocusTraversalPolicyProvider(true);
         NilaiHematokrit.setName("NilaiHematokrit"); // NOI18N
         FormInput.add(NilaiHematokrit);
-        NilaiHematokrit.setBounds(293, 450, 40, 23);
+        NilaiHematokrit.setBounds(330, 450, 40, 23);
 
         jSeparator5.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator5.setForeground(new java.awt.Color(239, 244, 234));
@@ -1665,9 +1673,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         FormInput.add(Rekomendasi);
         Rekomendasi.setBounds(558, 550, 231, 23);
 
-        scrollInput.setViewportView(FormInput);
-
-        PanelInput.add(scrollInput, java.awt.BorderLayout.CENTER);
+        PanelInput.add(FormInput, java.awt.BorderLayout.PAGE_START);
 
         internalFrame1.add(PanelInput, java.awt.BorderLayout.PAGE_START);
 
@@ -2373,35 +2379,35 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
     }//GEN-LAST:event_DetikKeyPressed
 
     private void BtnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPetugasActionPerformed
-        if (petugas == null || !petugas.isDisplayable()) {
-            petugas=new DlgCariPetugas(null,false);
-            petugas.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            petugas.addWindowListener(new WindowAdapter() {
+        if (dokter == null || !dokter.isDisplayable()) {
+            dokter=new DlgCariDokter(null,false);
+            dokter.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            dokter.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosed(WindowEvent e) {
-                    if(petugas.getTable().getSelectedRow()!= -1){                   
-                        KdPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),0).toString());
-                        NmPetugas.setText(petugas.getTable().getValueAt(petugas.getTable().getSelectedRow(),1).toString());
+                    if(dokter.getTable().getSelectedRow()!= -1){                   
+                        KdPetugas.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmPetugas.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     }  
                     BtnPetugas.requestFocus();
-                    petugas=null;
+                    dokter=null;
                 }
             });
 
-            petugas.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-            petugas.setLocationRelativeTo(internalFrame1);
+            dokter.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            dokter.setLocationRelativeTo(internalFrame1);
         }
-        if (petugas == null) return;
-        if (!petugas.isVisible()) {
-            petugas.isCek();    
-            petugas.emptTeks();
+        if (dokter == null) return;
+        if (!dokter.isVisible()) {
+            dokter.isCek();    
+            dokter.emptTeks();
         }
         
-        if (petugas.isVisible()) {
-            petugas.toFront();
+        if (dokter.isVisible()) {
+            dokter.toFront();
             return;
         }
-        petugas.setVisible(true); 
+        dokter.setVisible(true); 
     }//GEN-LAST:event_BtnPetugasActionPerformed
 
     private void BtnPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPetugasKeyPressed
@@ -2421,7 +2427,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Tanggal.getSelectedItem()); 
             Valid.MyReportqry("rptFormulirSkriningPSI.jasper","report","::[ Formulir Skrining Pneumonia Severity Index ]::",
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_pneumonia_severity_index.nip,petugas.nama,skrining_pneumonia_severity_index.tanggal,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_pneumonia_severity_index.kd_dokter,dokter.kd_dokter,skrining_pneumonia_severity_index.tanggal,"+
                     "if(reg_periksa.sttsumur='Th',reg_periksa.umurdaftar,'0') as umur,skrining_pneumonia_severity_index.nilai_umur,skrining_pneumonia_severity_index.tinggal_di_panti_jompo,skrining_pneumonia_severity_index.nilai_tinggal_di_panti_jompo,"+
                     "skrining_pneumonia_severity_index.gagal_jantung,skrining_pneumonia_severity_index.nilai_gagal_jantung,skrining_pneumonia_severity_index.penyakit_hati,skrining_pneumonia_severity_index.nilai_penyakit_hati,skrining_pneumonia_severity_index.penyakit_ginjal,"+
                     "skrining_pneumonia_severity_index.nilai_penyakit_ginjal,skrining_pneumonia_severity_index.kanker,skrining_pneumonia_severity_index.nilai_kanker,skrining_pneumonia_severity_index.penyakit_serebrovaskuler,skrining_pneumonia_severity_index.nilai_penyakit_serebrovaskuler,"+
@@ -2431,7 +2437,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
                     "skrining_pneumonia_severity_index.nilai_pao,skrining_pneumonia_severity_index.glukosa,skrining_pneumonia_severity_index.nilai_glukosa,skrining_pneumonia_severity_index.efusi_pleura,skrining_pneumonia_severity_index.nilai_efusi_pleura,skrining_pneumonia_severity_index.hematokrit,"+
                     "skrining_pneumonia_severity_index.nilai_hematokrit,skrining_pneumonia_severity_index.total_skor,skrining_pneumonia_severity_index.kelas,skrining_pneumonia_severity_index.skor_interpretasi,skrining_pneumonia_severity_index.mortalitas,skrining_pneumonia_severity_index.rekomendasi "+
                     "from skrining_pneumonia_severity_index inner join reg_periksa on skrining_pneumonia_severity_index.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_pneumonia_severity_index.nip=petugas.nip "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on skrining_pneumonia_severity_index.kd_dokter=dokter.kd_dokter "+
                     "where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
         }
     }//GEN-LAST:event_MnSkriningPSIActionPerformed
@@ -2885,7 +2891,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         try{
             if(TCari.getText().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_pneumonia_severity_index.nip,petugas.nama,skrining_pneumonia_severity_index.tanggal,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_pneumonia_severity_index.kd_dokter,dokter.kd_dokter,skrining_pneumonia_severity_index.tanggal,"+
                     "if(reg_periksa.sttsumur='Th',reg_periksa.umurdaftar,'0') as umur,skrining_pneumonia_severity_index.nilai_umur,skrining_pneumonia_severity_index.tinggal_di_panti_jompo,skrining_pneumonia_severity_index.nilai_tinggal_di_panti_jompo,"+
                     "skrining_pneumonia_severity_index.gagal_jantung,skrining_pneumonia_severity_index.nilai_gagal_jantung,skrining_pneumonia_severity_index.penyakit_hati,skrining_pneumonia_severity_index.nilai_penyakit_hati,skrining_pneumonia_severity_index.penyakit_ginjal,"+
                     "skrining_pneumonia_severity_index.nilai_penyakit_ginjal,skrining_pneumonia_severity_index.kanker,skrining_pneumonia_severity_index.nilai_kanker,skrining_pneumonia_severity_index.penyakit_serebrovaskuler,skrining_pneumonia_severity_index.nilai_penyakit_serebrovaskuler,"+
@@ -2895,11 +2901,11 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
                     "skrining_pneumonia_severity_index.nilai_pao,skrining_pneumonia_severity_index.glukosa,skrining_pneumonia_severity_index.nilai_glukosa,skrining_pneumonia_severity_index.efusi_pleura,skrining_pneumonia_severity_index.nilai_efusi_pleura,skrining_pneumonia_severity_index.hematokrit,"+
                     "skrining_pneumonia_severity_index.nilai_hematokrit,skrining_pneumonia_severity_index.total_skor,skrining_pneumonia_severity_index.kelas,skrining_pneumonia_severity_index.skor_interpretasi,skrining_pneumonia_severity_index.mortalitas,skrining_pneumonia_severity_index.rekomendasi "+
                     "from skrining_pneumonia_severity_index inner join reg_periksa on skrining_pneumonia_severity_index.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_pneumonia_severity_index.nip=petugas.nip "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on skrining_pneumonia_severity_index.kd_dokter=dokter.kd_dokter"+
                     "where skrining_pneumonia_severity_index.tanggal between ? and ? order by skrining_pneumonia_severity_index.tanggal ");
             }else{
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_pneumonia_severity_index.nip,petugas.nama,skrining_pneumonia_severity_index.tanggal,"+
+                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,pasien.tgl_lahir,pasien.jk,skrining_pneumonia_severity_index.kd_dokter,dokter.kd_dokter,skrining_pneumonia_severity_index.tanggal,"+
                     "if(reg_periksa.sttsumur='Th',reg_periksa.umurdaftar,'0') as umur,skrining_pneumonia_severity_index.nilai_umur,skrining_pneumonia_severity_index.tinggal_di_panti_jompo,skrining_pneumonia_severity_index.nilai_tinggal_di_panti_jompo,"+
                     "skrining_pneumonia_severity_index.gagal_jantung,skrining_pneumonia_severity_index.nilai_gagal_jantung,skrining_pneumonia_severity_index.penyakit_hati,skrining_pneumonia_severity_index.nilai_penyakit_hati,skrining_pneumonia_severity_index.penyakit_ginjal,"+
                     "skrining_pneumonia_severity_index.nilai_penyakit_ginjal,skrining_pneumonia_severity_index.kanker,skrining_pneumonia_severity_index.nilai_kanker,skrining_pneumonia_severity_index.penyakit_serebrovaskuler,skrining_pneumonia_severity_index.nilai_penyakit_serebrovaskuler,"+
@@ -2909,9 +2915,9 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
                     "skrining_pneumonia_severity_index.nilai_pao,skrining_pneumonia_severity_index.glukosa,skrining_pneumonia_severity_index.nilai_glukosa,skrining_pneumonia_severity_index.efusi_pleura,skrining_pneumonia_severity_index.nilai_efusi_pleura,skrining_pneumonia_severity_index.hematokrit,"+
                     "skrining_pneumonia_severity_index.nilai_hematokrit,skrining_pneumonia_severity_index.total_skor,skrining_pneumonia_severity_index.kelas,skrining_pneumonia_severity_index.skor_interpretasi,skrining_pneumonia_severity_index.mortalitas,skrining_pneumonia_severity_index.rekomendasi "+
                     "from skrining_pneumonia_severity_index inner join reg_periksa on skrining_pneumonia_severity_index.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join petugas on skrining_pneumonia_severity_index.nip=petugas.nip "+
+                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dokter on skrining_pneumonia_severity_index.kd_dokter=dokter.kd_dokter "+
                     "where skrining_pneumonia_severity_index.tanggal between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or "+
-                    "pasien.nm_pasien like ? or skrining_pneumonia_severity_index.nip like ? or petugas.nama like ? or skrining_pneumonia_severity_index.rekomendasi like ?) "+
+                    "pasien.nm_pasien like ? or skrining_pneumonia_severity_index.kd_dokter like ? or dokter.kd_dokter like ? or skrining_pneumonia_severity_index.rekomendasi like ?) "+
                     "order by skrining_pneumonia_severity_index.tanggal ");
             }
                 
@@ -2934,7 +2940,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getDate("tgl_lahir"),rs.getString("jk"),rs.getString("nip"),rs.getString("nama"),rs.getString("tanggal"),
+                        rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getDate("tgl_lahir"),rs.getString("jk"),rs.getString("kd_dokter"),rs.getString("nama"),rs.getString("tanggal"),
                         rs.getString("umur"),rs.getString("nilai_umur"),rs.getString("tinggal_di_panti_jompo"),rs.getString("nilai_tinggal_di_panti_jompo"),rs.getString("gagal_jantung"),rs.getString("nilai_gagal_jantung"),
                         rs.getString("penyakit_hati"),rs.getString("nilai_penyakit_hati"),rs.getString("penyakit_ginjal"),rs.getString("nilai_penyakit_ginjal"),rs.getString("kanker"),rs.getString("nilai_kanker"),
                         rs.getString("penyakit_serebrovaskuler"),rs.getString("nilai_penyakit_serebrovaskuler"),rs.getString("disorentasi_mental"),rs.getString("nilai_disorentasi_mental"),rs.getString("frekuensi_napas"),
@@ -3204,16 +3210,16 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         BtnHapus.setEnabled(akses.getskrining_pneumonia_severity_index());
         BtnEdit.setEnabled(akses.getskrining_pneumonia_severity_index());
         BtnPrint.setEnabled(akses.getskrining_pneumonia_severity_index()); 
-        if(akses.getjml2()>=1){
-            KdPetugas.setEditable(false);
-            BtnPetugas.setEnabled(false);
-            KdPetugas.setText(akses.getkode());
-            NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
-            if(NmPetugas.getText().equals("")){
-                KdPetugas.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
-            }
-        }    
+    //   if(akses.getjml2()>=1){
+      //      KdPetugas.setEditable(false);
+      //      BtnPetugas.setEnabled(false);
+      //      KdPetugas.setText(akses.getkode());
+       //     NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
+       //     if(NmPetugas.getText().equals("")){
+       //         KdPetugas.setText("");
+       //         JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
+       //     }
+      //  }    
 
         if(TANGGALMUNDUR.equals("no")){
             if(!akses.getkode().equals("Admin Utama")){
@@ -3285,7 +3291,7 @@ public final class RMSkriningPneumoniaSeverityIndex extends javax.swing.JDialog 
         if(Sequel.mengedittf("skrining_pneumonia_severity_index","no_rawat=?","no_rawat=?,tanggal=?,nilai_umur=?,tinggal_di_panti_jompo=?,nilai_tinggal_di_panti_jompo=?,gagal_jantung=?,nilai_gagal_jantung=?,penyakit_hati=?,nilai_penyakit_hati=?,"+
                 "penyakit_ginjal=?,nilai_penyakit_ginjal=?,kanker=?,nilai_kanker=?,penyakit_serebrovaskuler=?,nilai_penyakit_serebrovaskuler=?,disorentasi_mental=?,nilai_disorentasi_mental=?,frekuensi_napas=?,nilai_frekuensi_napas=?,td_sistolik=?,"+
                 "nilai_td_sistolik=?,suhu=?,nilai_suhu=?,nadi=?,nilai_nadi=?,ph_darah=?,nilai_ph_darah=?,natrium=?,nilai_natrium=?,bun=?,nilai_bun=?,pao=?,nilai_pao=?,glukosa=?,nilai_glukosa=?,efusi_pleura=?,nilai_efusi_pleura=?,hematokrit=?,"+
-                "nilai_hematokrit=?,total_skor=?,kelas=?,skor_interpretasi=?,mortalitas=?,rekomendasi=?,nip=?",46,new String[]{
+                "nilai_hematokrit=?,total_skor=?,kelas=?,skor_interpretasi=?,mortalitas=?,rekomendasi=?,kd_dokter=?",46,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 NilaiUmur.getText(),TinggalDiPanti.getSelectedItem().toString(),NilaiTinggalDiPanti.getText(),GagalJantung.getSelectedItem().toString(),NilaiGagalJantung.getText(),PenyakitHati.getSelectedItem().toString(),NilaiPenyakitHati.getText(), 
                 GinjalKronis.getSelectedItem().toString(),NilaiGinjalKronis.getText(),KankerNeoplasma.getSelectedItem().toString(),NilaiKankerNeoplasma.getText(),PenyakitSerebrovaskular.getSelectedItem().toString(),NilaiPenyakitSerebrovaskular.getText(), 

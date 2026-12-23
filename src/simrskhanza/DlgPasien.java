@@ -42,16 +42,21 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.awt.Cursor;
+import java.awt.Component;
+import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.sql.ResultSet;
 import java.util.Date;
+import java.util.IdentityHashMap;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import java.sql.PreparedStatement;
@@ -116,6 +121,8 @@ public class DlgPasien extends javax.swing.JDialog {
     private LocalDate birthday;
     private Period p;
     private boolean ceksukses=false;
+    private boolean statusInputTersimpan = false;
+    private final Map<Component, Boolean> statusInput = new IdentityHashMap<>();
 
     /** Creates new form DlgPas
      * @param parent
@@ -594,6 +601,20 @@ public class DlgPasien extends javax.swing.JDialog {
         
         Document doc = kit.createDefaultDocument();
         LoadHTML.setDocument(doc);
+        
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (visible && statusInput != null && FormInput != null) {
+            if (!statusInputTersimpan) {
+                simpanStatusInput(FormInput);
+                statusInputTersimpan = true;
+            }
+            kunciInputSelainNIK();
+            SwingUtilities.invokeLater(() -> TKtp.requestFocusInWindow());
+        }
+        super.setVisible(visible);
     }
     
 
@@ -794,8 +815,8 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel27 = new widget.Label();
         AlamatPj = new widget.TextBox();
         KecamatanPj = new widget.TextBox();
-        BtnKecamatanPj = new widget.Button();
         KabupatenPj = new widget.TextBox();
+        BtnKecamatanPj = new widget.Button();
         BtnKabupatenPj = new widget.Button();
         BtnKelurahanPj = new widget.Button();
         KelurahanPj = new widget.TextBox();
@@ -856,6 +877,12 @@ public class DlgPasien extends javax.swing.JDialog {
         NIP = new widget.TextBox();
         ChkAlamatPJ = new widget.CekBox();
         CmbKeluarga = new widget.ComboBox();
+        jLabel5 = new widget.Label();
+        jLabel45 = new widget.Label();
+        jLabel46 = new widget.Label();
+        jLabel47 = new widget.Label();
+        jLabel48 = new widget.Label();
+        jPanel1 = new javax.swing.JPanel();
         internalFrame4 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbPasien = new widget.Table();
@@ -2357,15 +2384,17 @@ public class DlgPasien extends javax.swing.JDialog {
         FormInput.setPreferredSize(new java.awt.Dimension(560, 168));
         FormInput.setLayout(null);
 
-        jLabel3.setText("No.Rekam Medis :");
+        jLabel3.setForeground(new java.awt.Color(255, 0, 0));
+        jLabel3.setText("Masukkan NIK kemudian Tekan Enter");
+        jLabel3.setFont(new java.awt.Font("Tahoma", 3, 10)); // NOI18N
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
-        jLabel3.setBounds(4, 12, 95, 23);
+        jLabel3.setBounds(210, 20, 200, 20);
 
         jLabel4.setText("Nama Pasien :");
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
-        jLabel4.setBounds(4, 42, 95, 23);
+        jLabel4.setBounds(0, 70, 95, 23);
 
         TTmp.setName("TTmp"); // NOI18N
         TTmp.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2374,7 +2403,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TTmp);
-        TTmp.setBounds(102, 102, 187, 23);
+        TTmp.setBounds(100, 130, 180, 23);
 
         CmbJk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "LAKI-LAKI", "PEREMPUAN" }));
         CmbJk.setName("CmbJk"); // NOI18N
@@ -2384,7 +2413,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbJk);
-        CmbJk.setBounds(102, 72, 110, 23);
+        CmbJk.setBounds(100, 100, 110, 23);
 
         TNm.setHighlighter(null);
         TNm.setName("TNm"); // NOI18N
@@ -2394,12 +2423,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNm);
-        TNm.setBounds(102, 42, 290, 23);
+        TNm.setBounds(100, 70, 290, 23);
 
         jLabel8.setText("J.K. :");
         jLabel8.setName("jLabel8"); // NOI18N
         FormInput.add(jLabel8);
-        jLabel8.setBounds(4, 72, 95, 23);
+        jLabel8.setBounds(0, 100, 95, 23);
 
         CMbGd.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "A", "B", "AB", "O" }));
         CMbGd.setName("CMbGd"); // NOI18N
@@ -2409,17 +2438,17 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(CMbGd);
-        CMbGd.setBounds(322, 72, 70, 23);
+        CMbGd.setBounds(320, 100, 70, 23);
 
         jLabel9.setText("Gol. Darah :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(247, 72, 72, 23);
+        jLabel9.setBounds(240, 100, 70, 23);
 
         jLabel13.setText("Tmp/Tgl. Lahir :");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(4, 102, 95, 23);
+        jLabel13.setBounds(0, 130, 95, 23);
 
         DTPLahir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-11-2026" }));
         DTPLahir.setDisplayFormat("dd-MM-yyyy");
@@ -2435,12 +2464,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(DTPLahir);
-        DTPLahir.setBounds(292, 102, 100, 23);
+        DTPLahir.setBounds(290, 130, 100, 23);
 
         jLabel18.setText("Agama :");
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
-        jLabel18.setBounds(402, 12, 90, 23);
+        jLabel18.setBounds(50, 190, 40, 23);
 
         cmbAgama.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "ISLAM", "KRISTEN", "KATOLIK", "HINDU", "BUDHA", "KONG HU CHU", "-" }));
         cmbAgama.setLightWeightPopupEnabled(false);
@@ -2451,12 +2480,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(cmbAgama);
-        cmbAgama.setBounds(496, 12, 130, 23);
+        cmbAgama.setBounds(100, 190, 100, 23);
 
         jLabel19.setText("Stts. Nikah :");
         jLabel19.setName("jLabel19"); // NOI18N
         FormInput.add(jLabel19);
-        jLabel19.setBounds(629, 12, 100, 23);
+        jLabel19.setBounds(190, 190, 100, 23);
 
         CmbStts.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "MENIKAH", "BELUM MENIKAH", "JANDA", "DUDHA" }));
         CmbStts.setLightWeightPopupEnabled(false);
@@ -2467,7 +2496,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbStts);
-        CmbStts.setBounds(733, 12, 140, 23);
+        CmbStts.setBounds(290, 190, 100, 23);
 
         jLabel20.setText("Alamat Pasien :");
         jLabel20.setName("jLabel20"); // NOI18N
@@ -2477,7 +2506,7 @@ public class DlgPasien extends javax.swing.JDialog {
         jLabel21.setText("No.Telp :");
         jLabel21.setName("jLabel21"); // NOI18N
         FormInput.add(jLabel21);
-        jLabel21.setBounds(402, 102, 90, 23);
+        jLabel21.setBounds(190, 250, 90, 23);
 
         Pekerjaan.setName("Pekerjaan"); // NOI18N
         Pekerjaan.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2486,12 +2515,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Pekerjaan);
-        Pekerjaan.setBounds(496, 132, 150, 23);
+        Pekerjaan.setBounds(300, 280, 90, 23);
 
         jLabel12.setText("Pekerjaan :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(402, 132, 90, 23);
+        jLabel12.setBounds(210, 280, 90, 23);
 
         Alamat.setText("ALAMAT");
         Alamat.setHighlighter(null);
@@ -2512,7 +2541,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Alamat);
-        Alamat.setBounds(496, 162, 377, 23);
+        Alamat.setBounds(500, 220, 377, 23);
 
         TTlp.setHighlighter(null);
         TTlp.setName("TTlp"); // NOI18N
@@ -2522,7 +2551,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TTlp);
-        TTlp.setBounds(496, 102, 150, 23);
+        TTlp.setBounds(280, 250, 110, 23);
 
         TNo.setEditable(false);
         TNo.setBackground(new java.awt.Color(245, 250, 240));
@@ -2535,14 +2564,15 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNo);
-        TNo.setBounds(102, 12, 160, 23);
+        TNo.setBounds(100, 40, 110, 23);
 
-        jLabel15.setText("No.KTP/SIM :");
+        jLabel15.setText("NIK :");
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
-        jLabel15.setBounds(659, 132, 80, 23);
+        jLabel15.setBounds(0, 10, 30, 23);
 
         TKtp.setComponentPopupMenu(jPopupMenu2);
+        TKtp.setToolTipText("Masukkan NIK lalu tekan Enter untuk memeriksa data pasien.");
         TKtp.setName("TKtp"); // NOI18N
         TKtp.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -2550,7 +2580,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TKtp);
-        TKtp.setBounds(743, 132, 130, 23);
+        TKtp.setBounds(40, 10, 170, 23);
 
         DTPDaftar.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-11-2026" }));
         DTPDaftar.setDisplayFormat("dd-MM-yyyy");
@@ -2561,22 +2591,22 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(DTPDaftar);
-        DTPDaftar.setBounds(753, 102, 93, 23);
+        DTPDaftar.setBounds(100, 310, 101, 23);
 
         jLabel22.setText("Pertama Daftar :");
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
-        jLabel22.setBounds(649, 102, 100, 23);
+        jLabel22.setBounds(0, 310, 90, 23);
 
         jLabel17.setText("Umur :");
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
-        jLabel17.setBounds(4, 132, 95, 23);
+        jLabel17.setBounds(0, 160, 95, 23);
 
         jLabel23.setText("Pendidikan :");
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
-        jLabel23.setBounds(247, 132, 72, 23);
+        jLabel23.setBounds(270, 160, 60, 23);
 
         CMbPnd.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "TS", "TK", "SD", "SMP", "SMA", "SLTA/SEDERAJAT", "D1", "D2", "D3", "D4", "S1", "S2", "S3" }));
         CMbPnd.setName("CMbPnd"); // NOI18N
@@ -2586,7 +2616,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(CMbPnd);
-        CMbPnd.setBounds(322, 132, 70, 23);
+        CMbPnd.setBounds(330, 160, 60, 23);
 
         Saudara.setName("Saudara"); // NOI18N
         Saudara.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2595,12 +2625,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Saudara);
-        Saudara.setBounds(102, 222, 290, 23);
+        Saudara.setBounds(550, 100, 330, 23);
 
-        jLabel24.setText("Askes/Asuransi :");
+        jLabel24.setText("Asuransi :");
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
-        jLabel24.setBounds(402, 42, 90, 23);
+        jLabel24.setBounds(0, 220, 90, 23);
 
         Kdpnj.setText("-");
         Kdpnj.setHighlighter(null);
@@ -2611,13 +2641,13 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kdpnj);
-        Kdpnj.setBounds(496, 42, 80, 23);
+        Kdpnj.setBounds(100, 220, 80, 23);
 
         nmpnj.setEditable(false);
         nmpnj.setText("-");
         nmpnj.setName("nmpnj"); // NOI18N
         FormInput.add(nmpnj);
-        nmpnj.setBounds(578, 42, 265, 23);
+        nmpnj.setBounds(190, 220, 170, 23);
 
         BtnPenjab.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPenjab.setMnemonic('1');
@@ -2629,7 +2659,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPenjab);
-        BtnPenjab.setBounds(845, 42, 28, 23);
+        BtnPenjab.setBounds(360, 220, 28, 23);
 
         Kelurahan.setText("KELURAHAN");
         Kelurahan.setHighlighter(null);
@@ -2650,7 +2680,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kelurahan);
-        Kelurahan.setBounds(496, 192, 152, 23);
+        Kelurahan.setBounds(690, 190, 190, 23);
 
         Kecamatan.setText("KECAMATAN");
         Kecamatan.setHighlighter(null);
@@ -2671,7 +2701,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kecamatan);
-        Kecamatan.setBounds(690, 192, 152, 23);
+        Kecamatan.setBounds(500, 190, 180, 23);
 
         Kabupaten.setText("KABUPATEN");
         Kabupaten.setHighlighter(null);
@@ -2692,11 +2722,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kabupaten);
-        Kabupaten.setBounds(496, 222, 152, 23);
+        Kabupaten.setBounds(690, 160, 190, 23);
 
         BtnKelurahan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnKelurahan.setMnemonic('2');
         BtnKelurahan.setToolTipText("ALt+2");
+        BtnKelurahan.setEnabled(false);
         BtnKelurahan.setName("BtnKelurahan"); // NOI18N
         BtnKelurahan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2704,11 +2735,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnKelurahan);
-        BtnKelurahan.setBounds(651, 192, 28, 23);
+        BtnKelurahan.setBounds(470, 280, 28, 23);
 
         BtnKecamatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnKecamatan.setMnemonic('3');
         BtnKecamatan.setToolTipText("ALt+3");
+        BtnKecamatan.setEnabled(false);
         BtnKecamatan.setName("BtnKecamatan"); // NOI18N
         BtnKecamatan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2716,11 +2748,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnKecamatan);
-        BtnKecamatan.setBounds(845, 192, 28, 23);
+        BtnKecamatan.setBounds(470, 280, 28, 23);
 
         BtnKabupaten.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnKabupaten.setMnemonic('4');
         BtnKabupaten.setToolTipText("ALt+4");
+        BtnKabupaten.setEnabled(false);
         BtnKabupaten.setName("BtnKabupaten"); // NOI18N
         BtnKabupaten.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2728,7 +2761,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnKabupaten);
-        BtnKabupaten.setBounds(651, 222, 28, 23);
+        BtnKabupaten.setBounds(470, 280, 28, 23);
 
         ChkDaftar.setBorder(null);
         ChkDaftar.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
@@ -2741,12 +2774,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(ChkDaftar);
-        ChkDaftar.setBounds(850, 102, 23, 23);
+        ChkDaftar.setBounds(210, 310, 23, 23);
 
         jLabel14.setText("Nama Ibu :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
-        jLabel14.setBounds(4, 162, 95, 23);
+        jLabel14.setBounds(0, 340, 90, 23);
 
         NmIbu.setName("NmIbu"); // NOI18N
         NmIbu.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2755,17 +2788,17 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(NmIbu);
-        NmIbu.setBounds(102, 162, 290, 23);
+        NmIbu.setBounds(100, 340, 290, 23);
 
         jLabel16.setText("Png. Jawab :");
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
-        jLabel16.setBounds(4, 192, 95, 23);
+        jLabel16.setBounds(470, 130, 70, 23);
 
         jLabel25.setText("Nama P.J. :");
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
-        jLabel25.setBounds(4, 222, 95, 23);
+        jLabel25.setBounds(460, 100, 80, 23);
 
         PekerjaanPj.setName("PekerjaanPj"); // NOI18N
         PekerjaanPj.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2774,17 +2807,17 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(PekerjaanPj);
-        PekerjaanPj.setBounds(102, 252, 290, 23);
+        PekerjaanPj.setBounds(780, 130, 100, 23);
 
         jLabel26.setText("Pekerjaan P.J. :");
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
-        jLabel26.setBounds(4, 252, 95, 23);
+        jLabel26.setBounds(680, 130, 95, 23);
 
         jLabel27.setText("Alamat P.J. :");
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
-        jLabel27.setBounds(402, 252, 90, 23);
+        jLabel27.setBounds(400, 250, 70, 23);
 
         AlamatPj.setText("ALAMAT");
         AlamatPj.setHighlighter(null);
@@ -2805,7 +2838,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(AlamatPj);
-        AlamatPj.setBounds(496, 252, 346, 23);
+        AlamatPj.setBounds(500, 310, 380, 23);
 
         KecamatanPj.setText("KECAMATAN");
         KecamatanPj.setHighlighter(null);
@@ -2826,19 +2859,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(KecamatanPj);
-        KecamatanPj.setBounds(690, 282, 152, 23);
-
-        BtnKecamatanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
-        BtnKecamatanPj.setMnemonic('3');
-        BtnKecamatanPj.setToolTipText("ALt+3");
-        BtnKecamatanPj.setName("BtnKecamatanPj"); // NOI18N
-        BtnKecamatanPj.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnKecamatanPjActionPerformed(evt);
-            }
-        });
-        FormInput.add(BtnKecamatanPj);
-        BtnKecamatanPj.setBounds(845, 282, 28, 23);
+        KecamatanPj.setBounds(500, 280, 180, 23);
 
         KabupatenPj.setText("KABUPATEN");
         KabupatenPj.setHighlighter(null);
@@ -2859,11 +2880,25 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(KabupatenPj);
-        KabupatenPj.setBounds(496, 312, 152, 23);
+        KabupatenPj.setBounds(690, 250, 190, 23);
+
+        BtnKecamatanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        BtnKecamatanPj.setMnemonic('3');
+        BtnKecamatanPj.setToolTipText("ALt+3");
+        BtnKecamatanPj.setEnabled(false);
+        BtnKecamatanPj.setName("BtnKecamatanPj"); // NOI18N
+        BtnKecamatanPj.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKecamatanPjActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnKecamatanPj);
+        BtnKecamatanPj.setBounds(470, 280, 28, 23);
 
         BtnKabupatenPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnKabupatenPj.setMnemonic('4');
         BtnKabupatenPj.setToolTipText("ALt+4");
+        BtnKabupatenPj.setEnabled(false);
         BtnKabupatenPj.setName("BtnKabupatenPj"); // NOI18N
         BtnKabupatenPj.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2871,11 +2906,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnKabupatenPj);
-        BtnKabupatenPj.setBounds(651, 312, 28, 23);
+        BtnKabupatenPj.setBounds(470, 280, 28, 23);
 
         BtnKelurahanPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnKelurahanPj.setMnemonic('2');
         BtnKelurahanPj.setToolTipText("ALt+2");
+        BtnKelurahanPj.setEnabled(false);
         BtnKelurahanPj.setName("BtnKelurahanPj"); // NOI18N
         BtnKelurahanPj.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -2883,7 +2919,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnKelurahanPj);
-        BtnKelurahanPj.setBounds(651, 282, 28, 23);
+        BtnKelurahanPj.setBounds(470, 280, 28, 23);
 
         KelurahanPj.setText("KELURAHAN");
         KelurahanPj.setHighlighter(null);
@@ -2904,12 +2940,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(KelurahanPj);
-        KelurahanPj.setBounds(496, 282, 152, 23);
+        KelurahanPj.setBounds(690, 280, 190, 23);
 
         jLabel28.setText("No.Peserta :");
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
-        jLabel28.setBounds(392, 72, 100, 23);
+        jLabel28.setBounds(0, 250, 90, 23);
 
         TNoPeserta.setComponentPopupMenu(jPopupMenu2);
         TNoPeserta.setHighlighter(null);
@@ -2920,7 +2956,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TNoPeserta);
-        TNoPeserta.setBounds(496, 72, 150, 23);
+        TNoPeserta.setBounds(100, 250, 130, 23);
 
         ChkRM.setBorder(null);
         ChkRM.setSelected(true);
@@ -2934,7 +2970,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(ChkRM);
-        ChkRM.setBounds(266, 12, 23, 23);
+        ChkRM.setBounds(210, 40, 20, 23);
 
         TUmurTh.setName("TUmurTh"); // NOI18N
         TUmurTh.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2943,12 +2979,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TUmurTh);
-        TUmurTh.setBounds(102, 132, 35, 23);
+        TUmurTh.setBounds(100, 160, 35, 23);
 
         jLabel31.setText("Th");
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
-        jLabel31.setBounds(131, 132, 20, 23);
+        jLabel31.setBounds(130, 160, 20, 23);
 
         TUmurBl.setName("TUmurBl"); // NOI18N
         TUmurBl.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2957,12 +2993,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TUmurBl);
-        TUmurBl.setBounds(153, 132, 35, 23);
+        TUmurBl.setBounds(155, 160, 30, 23);
 
         jLabel29.setText("Bl");
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
-        jLabel29.setBounds(178, 132, 20, 23);
+        jLabel29.setBounds(180, 160, 20, 23);
 
         TUmurHr.setName("TUmurHr"); // NOI18N
         TUmurHr.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2971,22 +3007,22 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(TUmurHr);
-        TUmurHr.setBounds(200, 132, 35, 23);
+        TUmurHr.setBounds(210, 160, 30, 23);
 
         jLabel30.setText("Hr");
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
-        jLabel30.setBounds(229, 132, 20, 23);
+        jLabel30.setBounds(230, 160, 30, 23);
 
         jLabel32.setText("Suku/Bangsa :");
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
-        jLabel32.setBounds(4, 282, 95, 23);
+        jLabel32.setBounds(450, 10, 90, 23);
 
         nmsukubangsa.setEditable(false);
         nmsukubangsa.setName("nmsukubangsa"); // NOI18N
         FormInput.add(nmsukubangsa);
-        nmsukubangsa.setBounds(102, 282, 259, 23);
+        nmsukubangsa.setBounds(550, 10, 300, 23);
 
         BtnSuku.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnSuku.setMnemonic('1');
@@ -3003,12 +3039,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnSuku);
-        BtnSuku.setBounds(364, 282, 28, 23);
+        BtnSuku.setBounds(850, 10, 28, 23);
 
         nmbahasa.setEditable(false);
         nmbahasa.setName("nmbahasa"); // NOI18N
         FormInput.add(nmbahasa);
-        nmbahasa.setBounds(102, 312, 259, 23);
+        nmbahasa.setBounds(550, 40, 300, 23);
 
         BtnBahasa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnBahasa.setMnemonic('1');
@@ -3025,12 +3061,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnBahasa);
-        BtnBahasa.setBounds(364, 312, 28, 23);
+        BtnBahasa.setBounds(850, 40, 28, 23);
 
         jLabel36.setText("Bahasa Dipakai :");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
-        jLabel36.setBounds(4, 312, 95, 23);
+        jLabel36.setBounds(450, 40, 90, 23);
 
         jLabel37.setText("Instansi Pasien :");
         jLabel37.setName("jLabel37"); // NOI18N
@@ -3268,6 +3304,7 @@ public class DlgPasien extends javax.swing.JDialog {
         BtnPropinsi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPropinsi.setMnemonic('4');
         BtnPropinsi.setToolTipText("ALt+4");
+        BtnPropinsi.setEnabled(false);
         BtnPropinsi.setName("BtnPropinsi"); // NOI18N
         BtnPropinsi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -3275,7 +3312,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPropinsi);
-        BtnPropinsi.setBounds(845, 222, 28, 23);
+        BtnPropinsi.setBounds(470, 280, 28, 23);
 
         Propinsi.setText("PROPINSI");
         Propinsi.setHighlighter(null);
@@ -3296,7 +3333,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(Propinsi);
-        Propinsi.setBounds(690, 222, 152, 23);
+        Propinsi.setBounds(500, 160, 180, 23);
 
         PropinsiPj.setText("PROPINSI");
         PropinsiPj.setHighlighter(null);
@@ -3317,11 +3354,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(PropinsiPj);
-        PropinsiPj.setBounds(690, 312, 152, 23);
+        PropinsiPj.setBounds(500, 250, 180, 23);
 
         btnPropinsiPj.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnPropinsiPj.setMnemonic('4');
         btnPropinsiPj.setToolTipText("ALt+4");
+        btnPropinsiPj.setEnabled(false);
         btnPropinsiPj.setName("btnPropinsiPj"); // NOI18N
         btnPropinsiPj.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -3329,17 +3367,17 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnPropinsiPj);
-        btnPropinsiPj.setBounds(845, 312, 28, 23);
+        btnPropinsiPj.setBounds(470, 280, 28, 23);
 
         jLabel38.setText("Cacat Fisik :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(4, 342, 95, 23);
+        jLabel38.setBounds(450, 70, 90, 23);
 
         nmcacat.setEditable(false);
         nmcacat.setName("nmcacat"); // NOI18N
         FormInput.add(nmcacat);
-        nmcacat.setBounds(102, 342, 259, 23);
+        nmcacat.setBounds(550, 70, 300, 23);
 
         BtnCacat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnCacat.setMnemonic('1');
@@ -3356,12 +3394,12 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCacat);
-        BtnCacat.setBounds(364, 342, 28, 23);
+        BtnCacat.setBounds(850, 70, 28, 23);
 
         jLabel39.setText("Email :");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(648, 72, 60, 23);
+        jLabel39.setBounds(30, 280, 60, 23);
 
         EMail.setHighlighter(null);
         EMail.setName("EMail"); // NOI18N
@@ -3371,7 +3409,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(EMail);
-        EMail.setBounds(712, 72, 161, 23);
+        EMail.setBounds(101, 280, 130, 23);
 
         jLabel40.setText("NIP/NRP :");
         jLabel40.setName("jLabel40"); // NOI18N
@@ -3399,7 +3437,7 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(ChkAlamatPJ);
-        ChkAlamatPJ.setBounds(845, 252, 28, 23);
+        ChkAlamatPJ.setBounds(470, 250, 28, 23);
 
         CmbKeluarga.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "AYAH", "IBU", "ISTRI", "SUAMI", "SAUDARA", "ANAK", "DIRI SENDIRI", "LAIN-LAIN" }));
         CmbKeluarga.setName("CmbKeluarga"); // NOI18N
@@ -3409,7 +3447,47 @@ public class DlgPasien extends javax.swing.JDialog {
             }
         });
         FormInput.add(CmbKeluarga);
-        CmbKeluarga.setBounds(102, 192, 290, 23);
+        CmbKeluarga.setBounds(550, 130, 110, 23);
+
+        jLabel5.setText("No.RM :");
+        jLabel5.setName("jLabel5"); // NOI18N
+        FormInput.add(jLabel5);
+        jLabel5.setBounds(40, 40, 50, 23);
+
+        jLabel45.setForeground(new java.awt.Color(255, 0, 0));
+        jLabel45.setText("Cara Input Alamat :");
+        jLabel45.setFont(new java.awt.Font("Tahoma", 3, 10)); // NOI18N
+        jLabel45.setName("jLabel45"); // NOI18N
+        FormInput.add(jLabel45);
+        jLabel45.setBounds(890, 150, 130, 30);
+
+        jLabel46.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel46.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel46.setText("Data Provinsi, Kabupaten, Kecamatan dan Kelurahan");
+        jLabel46.setFont(new java.awt.Font("Tahoma", 1, 10)); // NOI18N
+        jLabel46.setName("jLabel46"); // NOI18N
+        FormInput.add(jLabel46);
+        jLabel46.setBounds(900, 190, 280, 30);
+
+        jLabel47.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel47.setText("Tekan Panah Atas di keyboard untuk menampilkan");
+        jLabel47.setFont(new java.awt.Font("Tahoma", 1, 10)); // NOI18N
+        jLabel47.setName("jLabel47"); // NOI18N
+        FormInput.add(jLabel47);
+        jLabel47.setBounds(900, 170, 270, 30);
+
+        jLabel48.setForeground(new java.awt.Color(255, 0, 0));
+        jLabel48.setText("Cek Data Pasien Dulu");
+        jLabel48.setFont(new java.awt.Font("Tahoma", 3, 10)); // NOI18N
+        jLabel48.setName("jLabel48"); // NOI18N
+        FormInput.add(jLabel48);
+        jLabel48.setBounds(200, 0, 130, 30);
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 204));
+        jPanel1.setName("jPanel1"); // NOI18N
+        FormInput.add(jPanel1);
+        jPanel1.setBounds(890, 150, 290, 90);
 
         Scroll1.setViewportView(FormInput);
 
@@ -6108,10 +6186,86 @@ private void TNoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoKe
 
 private void TKtpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKtpKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            if(Alamat.getText().equals("ALAMAT")){
-                Alamat.setText("");
+            String nik = TKtp.getText().trim();
+            if (nik.isEmpty()) {
+                int lanjut = JOptionPane.showConfirmDialog(
+                        this,
+                        "NIK tidak diisi. Lanjutkan tanpa pemeriksaan data duplikat?",
+                        "Konfirmasi NIK",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE
+                );
+                if (lanjut == JOptionPane.YES_OPTION) {
+                    aktifkanInputPasien();
+                    if (Alamat.getText().equals("ALAMAT")) {
+                        Alamat.setText("");
+                    }
+                    Alamat.requestFocusInWindow();
+                } else {
+                    TKtp.requestFocusInWindow();
+                }
+                return;
             }
-            Alamat.requestFocus();
+
+            boolean sudahAda;
+            try (PreparedStatement cekNik = koneksi.prepareStatement(
+                    "SELECT COUNT(*) FROM pasien WHERE no_ktp = ?")) {
+                cekNik.setString(1, nik);
+                try (ResultSet hasilNik = cekNik.executeQuery()) {
+                    sudahAda = hasilNik.next() && hasilNik.getInt(1) > 0;
+                }
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Gagal memeriksa NIK pasien: " + e.getMessage(),
+                        "Kesalahan Pemeriksaan NIK",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                TKtp.requestFocusInWindow();
+                return;
+            }
+
+            if (sudahAda) {
+                Object[] pilihan = {"Edit Data Pasien", "Pilih Data Ini"};
+                int jawab = JOptionPane.showOptionDialog(
+                        this,
+                        "Data pasien dengan NIK tersebut sudah ada.\n"
+                        + "Pilih Edit Data Pasien untuk memperbarui data, atau "
+                        + "Pilih Data Ini untuk menggunakan pasien yang sudah terdaftar.",
+                        "Konfirmasi Data Pasien",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE,
+                        null,
+                        pilihan,
+                        pilihan[0]
+                );
+
+                if (jawab == 0) {
+                    muatDataPasienBerdasarkanNIK(nik, true);
+                } else if (jawab == 1) {
+                    muatDataPasienBerdasarkanNIK(nik, false);
+                } else {
+                    TKtp.requestFocusInWindow();
+                }
+            } else {
+                int lanjut = JOptionPane.showConfirmDialog(
+                        this,
+                        "NIK ini belum pernah terdaftar.\nApakah Anda ingin meneruskan registrasi pasien baru?",
+                        "Konfirmasi Registrasi Pasien",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.QUESTION_MESSAGE
+                );
+
+                if (lanjut == JOptionPane.YES_OPTION) {
+                    aktifkanInputPasien();
+                    if (Alamat.getText().equals("ALAMAT")) {
+                        Alamat.setText("");
+                    }
+                    TNm.requestFocusInWindow();
+                } else {
+                    TKtp.requestFocusInWindow();
+                }
+            }
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
             Pekerjaan.requestFocus();
         }
@@ -9882,14 +10036,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             try {
                 rs=ps.executeQuery();
                 if(rs.next()){
-                    Kelurahan.setEditable(rs.getBoolean("kelurahan"));
-                    KelurahanPj.setEditable(rs.getBoolean("kelurahan"));
-                    Kecamatan.setEditable(rs.getBoolean("kecamatan"));
-                    KecamatanPj.setEditable(rs.getBoolean("kecamatan"));                    
-                    Kabupaten.setEditable(rs.getBoolean("kabupaten"));
-                    KabupatenPj.setEditable(rs.getBoolean("kabupaten"));                    
-                    Propinsi.setEditable(rs.getBoolean("propinsi"));
-                    PropinsiPj.setEditable(rs.getBoolean("propinsi"));
+                    Kelurahan.setEditable(false);
+                    KelurahanPj.setEditable(false);
+                    Kecamatan.setEditable(false);
+                    KecamatanPj.setEditable(false);                    
+                    Kabupaten.setEditable(false);
+                    KabupatenPj.setEditable(false);                    
+                    Propinsi.setEditable(false);
+                    PropinsiPj.setEditable(false);
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);
@@ -9982,6 +10136,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             });
         } 
     }//GEN-LAST:event_formWindowOpened
+
+    private void ChkAlamatPJActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkAlamatPJActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ChkAlamatPJActionPerformed
+
+    private void PropinsiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PropinsiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PropinsiActionPerformed
 
     /**
      * @data args the command line arguments
@@ -10246,12 +10408,18 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.Label jLabel40;
     private widget.Label jLabel41;
     private widget.Label jLabel42;
+    private widget.Label jLabel45;
+    private widget.Label jLabel46;
+    private widget.Label jLabel47;
+    private widget.Label jLabel48;
+    private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
     private widget.Label jLabel9;
     private widget.Menu jMenu1;
     private widget.Menu jMenu2;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private widget.PopupMenu jPopupMenu1;
     private widget.PopupMenu jPopupMenu2;
@@ -10980,6 +11148,14 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         BtnSatuanTNI.setEnabled(false);
         BtnJabatanTNI.setEnabled(false);
         BtnPangkatTNI.setEnabled(false);
+        BtnKelurahan.setEnabled(false);
+        BtnKecamatan.setEnabled(false);
+        BtnKabupaten.setEnabled(false);
+        BtnPropinsi.setEnabled(false);
+        BtnKelurahanPj.setEnabled(false);
+        BtnKecamatanPj.setEnabled(false);
+        BtnKabupatenPj.setEnabled(false);
+        btnPropinsiPj.setEnabled(false);
         PanelAccor.setVisible(false);
         kdkel="";
         kdkec="";
@@ -10990,7 +11166,10 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         KdKec.setText("");
         KdKel.setText("");
         autoNomor();
-        TNm.requestFocus();
+        // Kunci kembali seluruh input selain NIK
+        kunciInputSelainNIK();
+        // Fokus kembali ke NIK
+        TKtp.requestFocusInWindow();
     }
 
     private void getData() {
@@ -11338,6 +11517,94 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         }
     }
 
+    private void simpanStatusInput(Container parent) {
+        for (Component komponen : parent.getComponents()) {
+            statusInput.put(komponen, komponen.isEnabled());
+            if (komponen instanceof Container) {
+                simpanStatusInput((Container) komponen);
+            }
+        }
+    }
+
+    private void kunciInputSelainNIK() {
+        for (Component komponen : statusInput.keySet()) {
+            if (komponen != TKtp) {
+                komponen.setEnabled(false);
+            }
+        }
+        TKtp.setEnabled(true);
+        jLabel3.setEnabled(true);
+        jLabel15.setEnabled(true);
+        jLabel48.setEnabled(true);
+    }
+
+    private void aktifkanInputPasien() {
+        for (Map.Entry<Component, Boolean> entry : statusInput.entrySet()) {
+            entry.getKey().setEnabled(entry.getValue());
+        }
+    }
+
+    private void muatDataPasienBerdasarkanNIK(String nik, boolean kembaliKeInput) {
+        TabRawat.setSelectedIndex(1);
+        Carialamat.setText("");
+        TCari.setText(nik);
+        cmbHlm.setSelectedItem("Semua");
+
+        javax.swing.Timer tunggu = new javax.swing.Timer(100, null);
+        tunggu.addActionListener(e -> {
+            if (!ceksukses) {
+                tunggu.stop();
+                pilihantampil();
+
+                javax.swing.Timer timer = new javax.swing.Timer(100, null);
+                timer.addActionListener(ev -> {
+                    if (!ceksukses) {
+                        timer.stop();
+                        int barisDitemukan = -1;
+
+                        for (int i = 0; i < tbPasien.getRowCount(); i++) {
+                            Object nilaiNIK = tbPasien.getValueAt(i, 3);
+                            if (nilaiNIK != null && nik.equals(nilaiNIK.toString().trim())) {
+                                barisDitemukan = i;
+                                break;
+                            }
+                        }
+
+                        if (barisDitemukan >= 0) {
+                            tbPasien.setRowSelectionInterval(barisDitemukan, barisDitemukan);
+                            getData();
+                            PanelAccor.setVisible(true);
+
+                            if (kembaliKeInput) {
+                                TabRawat.setSelectedIndex(0);
+                                aktifkanInputPasien();
+                                TNm.requestFocusInWindow();
+                            } else {
+                                TabRawat.setSelectedIndex(1);
+                                tbPasien.requestFocusInWindow();
+                            }
+                        } else {
+                            JOptionPane.showMessageDialog(
+                                    this,
+                                    "Data pasien dengan NIK tersebut tidak ditemukan pada tabel!",
+                                    "Data Pasien Tidak Ditemukan",
+                                    JOptionPane.WARNING_MESSAGE
+                            );
+                            TKtp.requestFocusInWindow();
+                        }
+                    }
+                });
+                timer.start();
+            }
+        });
+
+        if (ceksukses) {
+            tunggu.start();
+        } else {
+            tunggu.getActionListeners()[0].actionPerformed(null);
+        }
+    }
+
     private void autoNomor() {  
         if(Kd2.getText().equals("")){
             if(ChkRM.isSelected()==true){
@@ -11423,6 +11690,8 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             ChkAccor.setVisible(true);
         }
     }
+
+
 
     private void panggilPhoto() {
         if(FormPhotoPass.isVisible()==true){

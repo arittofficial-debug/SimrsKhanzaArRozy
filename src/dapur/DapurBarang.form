@@ -600,9 +600,10 @@
                 <Component class="widget.ComboBox" name="Jenis">
                   <Properties>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="2">
+                      <StringArray count="3">
                         <StringItem index="0" value="Kering"/>
                         <StringItem index="1" value="Basah"/>
+                        <StringItem index="2" value="Non Makanan"/>
                       </StringArray>
                     </Property>
                     <Property name="name" type="java.lang.String" value="Jenis" noResource="true"/>
