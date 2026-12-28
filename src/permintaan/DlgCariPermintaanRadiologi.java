@@ -4120,7 +4120,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
 
                     if(permintaanbaru>0){
                         try {
-                            music = new BackgroundMusic("./suara/alarm.mp3");
+                            music = new BackgroundMusic(new java.io.File("./suara/notifikasi-radiologi.mpeg").exists()?"./suara/notifikasi-radiologi.mpeg":"./suara/alarm.mp3");
                             music.start();
                         } catch (Exception ex) {
                             System.out.println(ex);
