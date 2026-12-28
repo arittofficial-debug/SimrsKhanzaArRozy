@@ -371,7 +371,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             }else if(i==8){
                 column.setPreferredWidth(60);
             }else if(i==9){
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(150);
             }else if(i==10){
                 column.setPreferredWidth(75);
             }else if(i==11){

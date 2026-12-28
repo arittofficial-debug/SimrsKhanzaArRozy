@@ -54,6 +54,8 @@ import fungsi.closingkasir;
 import inventory.DlgCopyResep;
 import inventory.DlgPeresepanDokter;
 import java.awt.Desktop;
+import java.awt.Color;
+import java.awt.Component;
 import java.io.BufferedWriter;
 import java.io.File;
 import javax.swing.text.Document;
@@ -82,7 +84,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -268,12 +273,25 @@ import surat.SuratSerahTerimaBarangAnggotaTubuh;
  * @author dosen
  */
 public final class DlgIGD extends javax.swing.JDialog {
-    private Timer timerJam;
+private Timer timerJam;
+
+private Timer timerPeringatanIGD = new javax.swing.Timer(
+    30000,
+    e -> cekPeringatanBatasWaktuIGD()
+);
+
+private boolean sedangCekPeringatanIGD = false;
+    private final Map<String, Long> waktuPeringatanIGD = new HashMap<>();
+    private static final long BATAS_PERINGATAN_IGD_MENIT = 330L;
+    private static final long INTERVAL_PERINGATAN_IGD_MENIT = 10L;
 
     @Override
     public void dispose() {
         if (timerJam != null) {
             timerJam.stop();
+        }
+        if (timerPeringatanIGD != null) {
+            timerPeringatanIGD.stop();
         }
         super.dispose();
     }
@@ -359,7 +377,7 @@ public final class DlgIGD extends javax.swing.JDialog {
 
         Object[] row={"P","No.Reg","No.Rawat","Tanggal","Jam","Kd.Dokter","Dokter Dituju","Nomer RM",
             "Pasien","J.K.","Umur","Poli","Penanggung Jawab","Alamat P.J.","Hubungan dg P.J.",
-            "Biaya Regristrasi","Status","Jenis Bayar","Stts Rawat","Kd PJ","Status Bayar"};
+            "Biaya Regristrasi","Status","Jenis Bayar","Stts Rawat","Kd PJ","Status Bayar","WarnaTriase"};
         tabMode=new DefaultTableModel(null,row){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -374,7 +392,7 @@ public final class DlgIGD extends javax.swing.JDialog {
                  java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                  java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                  java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
-                 java.lang.Object.class
+                 java.lang.Object.class, java.lang.Object.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -386,7 +404,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         tbPetugas.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbPetugas.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 21; i++) {
+        for (i = 0; i < 22; i++) {
             TableColumn column = tbPetugas.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -431,9 +449,14 @@ public final class DlgIGD extends javax.swing.JDialog {
                 column.setMaxWidth(0);
             }else if(i==20){
                 column.setPreferredWidth(70);
+            }else if(i==21){
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
+                column.setPreferredWidth(0);
             }
         }
         tbPetugas.setDefaultRenderer(Object.class, new WarnaTable());
+        tbPetugas.getColumnModel().getColumn(1).setCellRenderer(new RendererNoRegTriase());
         tbPetugas.getColumnModel().getColumn(17).setPreferredWidth(150);
         tbPetugas.getColumnModel().getColumn(17).setCellRenderer(
                 new RendererJenisBayar(koneksi, new WarnaTable(), 2, "2")
@@ -450,7 +473,8 @@ public final class DlgIGD extends javax.swing.JDialog {
         TAlmt.setDocument(new batasInput((byte)60).getKata(TAlmt));
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
-        jam();                        
+        jam();
+timerPeringatanIGD.setInitialDelay(5000);
         
         ChkInput.setSelected(false);
         isForm(); 
@@ -4575,6 +4599,21 @@ public final class DlgIGD extends javax.swing.JDialog {
         LCount.setPreferredSize(new java.awt.Dimension(72, 30));
         panelGlass6.add(LCount);
 
+        // Legenda warna triase IGD, ditempatkan di panel bawah sebelum tombol Keluar.
+        JPanel panelLegendaTriase = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 3, 0));
+        panelLegendaTriase.setOpaque(false);
+        panelLegendaTriase.setPreferredSize(new java.awt.Dimension(610, 30));
+
+        JLabel labelPanduanTriase = new JLabel("Panduan Triase:");
+        labelPanduanTriase.setFont(new java.awt.Font("Tahoma", java.awt.Font.BOLD, 11));
+        labelPanduanTriase.setForeground(new java.awt.Color(50, 50, 50));
+        panelLegendaTriase.add(labelPanduanTriase);
+
+        panelLegendaTriase.add(buatLabelLegendaTriase("Skala 1 - Segera", new java.awt.Color(210, 120, 120)));
+        panelLegendaTriase.add(buatLabelLegendaTriase("Skala 2 - Emergensi", new java.awt.Color(242, 182, 182)));
+        panelLegendaTriase.add(buatLabelLegendaTriase("Zona Kuning", new java.awt.Color(255, 230, 163)));
+        panelLegendaTriase.add(buatLabelLegendaTriase("Zona Hijau", new java.awt.Color(200, 230, 204)));
+        panelLegendaTriase.add(buatLabelLegendaTriase("Belum Triase", new java.awt.Color(225, 228, 232)));
         BtnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/exit.png"))); // NOI18N
         BtnKeluar.setMnemonic('K');
         BtnKeluar.setText("Keluar");
@@ -4592,6 +4631,7 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         panelGlass6.add(BtnKeluar);
+        panelGlass6.add(panelLegendaTriase); // Legenda berada setelah tombol Keluar.
 
         jPanel2.add(panelGlass6, java.awt.BorderLayout.PAGE_END);
 
@@ -13520,6 +13560,74 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                                   MnHasilPemeriksaanSpirometri,MnSuratPernyataanBersediaDirujuk,MnSuratPernyataanBersediaMenungguDiIGD,MnLaporanMESO;
     private widget.Menu MnRMSkrining,MnEdukasi,MnRMSkriningRisikoKanker,MnRMSkriningKesehatanGigiMulut,MnSuratPersetujuan,MnSkriningInstrumen,MnSkriningParu,MnCatatanObservasi,MnHasilPemeriksaanAlat;
     
+    /** Membuat label ringkas untuk legenda warna triase di panel bawah. */
+    private JLabel buatLabelLegendaTriase(String teks, Color warna) {
+        JLabel label = new JLabel(teks);
+        label.setOpaque(true);
+        label.setBackground(warna);
+        label.setForeground(new Color(50, 50, 50));
+        label.setFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 10));
+        label.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+            javax.swing.BorderFactory.createLineBorder(new Color(150, 150, 150)),
+            javax.swing.BorderFactory.createEmptyBorder(3, 5, 3, 5)
+        ));
+        return label;
+    }
+
+    /** Renderer khusus kolom No.Reg berdasarkan hasil triase IGD. */
+    private class RendererNoRegTriase extends DefaultTableCellRenderer {
+        // Palet soft mengikuti kategori triase pada RMTriaseIGD.
+        private final Color warnaMerahTua = new Color(210, 120, 120); // Skala 1 - Immediate/Segera
+        private final Color warnaMerah = new Color(242, 182, 182);    // Skala 2 - Emergensi
+        private final Color warnaKuning = new Color(255, 230, 163);   // Zona Kuning
+        private final Color warnaHijau = new Color(200, 230, 204);    // Zona Hijau
+        private final Color warnaBelumTriase = new Color(225, 228, 232);
+
+        @Override
+        public Component getTableCellRendererComponent(
+                JTable table, Object value, boolean isSelected,
+                boolean hasFocus, int row, int column) {
+            super.getTableCellRendererComponent(
+                table, value, isSelected, hasFocus, row, column
+            );
+
+            // Teks No.Reg tetap menggunakan nilai asli kolom No.Reg.
+            setText(value == null ? "" : value.toString());
+
+            if (isSelected) {
+                setBackground(table.getSelectionBackground());
+                setForeground(table.getSelectionForeground());
+            } else {
+                int modelRow = table.convertRowIndexToModel(row);
+                Object statusTriase = table.getModel().getValueAt(modelRow, 21);
+                String status = statusTriase == null ? "" : statusTriase.toString();
+
+                if ("MERAH_TUA".equals(status)) {
+                    setBackground(warnaMerahTua);
+                } else if ("MERAH".equals(status)) {
+                    setBackground(warnaMerah);
+                } else if ("KUNING".equals(status)) {
+                    setBackground(warnaKuning);
+                } else if ("HIJAU".equals(status)) {
+                    setBackground(warnaHijau);
+                } else if ("BELUM TRIASE".equals(status)) {
+                    setBackground(warnaBelumTriase);
+                } else {
+                    setBackground(table.getBackground());
+                }
+                // Teks gelap agar tetap terbaca pada seluruh warna pastel.
+                setForeground(new Color(50, 50, 50));
+            }
+
+            if (hasFocus) {
+                setBorder(javax.swing.UIManager.getBorder("Table.focusCellHighlightBorder"));
+            } else {
+                setBorder(javax.swing.UIManager.getBorder("Table.cellNoFocusBorder"));
+            }
+            return this;
+        }
+    }
+
     private void tampil() {
         if(ceksukses==false){
             ceksukses=true;
@@ -13530,7 +13638,17 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                     try{  
                         ps=koneksi.prepareStatement("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
                                "reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,poliklinik.nm_poli,"+
-                               "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab,reg_periksa.stts,reg_periksa.kd_pj,reg_periksa.status_bayar "+
+                               "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab,reg_periksa.stts,reg_periksa.kd_pj,reg_periksa.status_bayar, "+
+                               "CASE "+
+                               // Skala 2 diprioritaskan jika kedua kelompok detail tercatat,
+                               // sesuai urutan penentuan warna keputusan pada laporan RMTriaseIGD.
+                               "WHEN EXISTS (SELECT 1 FROM data_triase_igddetail_skala2 s2 WHERE s2.no_rawat=reg_periksa.no_rawat) THEN 'MERAH' "+
+                               "WHEN EXISTS (SELECT 1 FROM data_triase_igddetail_skala1 s1 WHERE s1.no_rawat=reg_periksa.no_rawat) THEN 'MERAH_TUA' "+
+                               // Fallback: pasien dengan keputusan Zona Merah tetapi tanpa detail skala.
+                               "WHEN EXISTS (SELECT 1 FROM data_triase_igdprimer tp WHERE tp.no_rawat=reg_periksa.no_rawat AND tp.plan IN ('Ruang Resusitasi','Ruang Kritis')) THEN 'MERAH_TUA' "+
+                               "WHEN EXISTS (SELECT 1 FROM data_triase_igdsekunder ts WHERE ts.no_rawat=reg_periksa.no_rawat AND ts.plan='Zona Kuning') THEN 'KUNING' "+
+                               "WHEN EXISTS (SELECT 1 FROM data_triase_igdsekunder ts WHERE ts.no_rawat=reg_periksa.no_rawat AND ts.plan='Zona Hijau') THEN 'HIJAU' "+
+                               "ELSE 'BELUM TRIASE' END AS warna_triase "+
                                "from reg_periksa inner join dokter inner join pasien inner join poliklinik inner join penjab "+
                                "on reg_periksa.kd_dokter=dokter.kd_dokter and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                "and reg_periksa.kd_pj=penjab.kd_pj and reg_periksa.kd_poli=poliklinik.kd_poli  where  "+
@@ -13567,7 +13685,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                                     rs.getString(5),rs.getString(6),rs.getString(7),rs.getString(8),rs.getString(9),
                                     rs.getString(10),rs.getString(11),rs.getString(12),rs.getString(13),rs.getString(14),
                                     Valid.SetAngka(rs.getDouble(15)),rs.getString(16),rs.getString(17),rs.getString(18),
-                                    rs.getString("kd_pj"),rs.getString("status_bayar")
+                                    rs.getString("kd_pj"),rs.getString("status_bayar"),rs.getString("warna_triase")
                                 });
                             }
                         } catch (Exception e) {
@@ -13695,6 +13813,184 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         // Timer
         timerJam = new javax.swing.Timer(1000, taskPerformer);
         timerJam.start();
+    }
+
+    /**
+     * Memeriksa pasien IGD yang telah mencapai 5 jam 30 menit.
+     * Peringatan hanya berlaku untuk kunjungan yang belum memenuhi salah satu
+     * kombinasi status keluar IGD dan belum memiliki alasan perpanjangan.
+     */
+    private void cekPeringatanBatasWaktuIGD() {
+        if (sedangCekPeringatanIGD || !isShowing()) {
+            return;
+        }
+
+        sedangCekPeringatanIGD = true;
+        new SwingWorker<java.util.List<String[]>, Void>() {
+            @Override
+            protected java.util.List<String[]> doInBackground() throws Exception {
+                java.util.List<String[]> pasienTerlambat = new java.util.ArrayList<>();
+                String sql = "SELECT reg_periksa.no_rawat, pasien.nm_pasien, " +
+                    "TIMESTAMPDIFF(MINUTE, " +
+                    "TIMESTAMP(reg_periksa.tgl_registrasi, reg_periksa.jam_reg), NOW()) AS lama_menit " +
+                    "FROM reg_periksa " +
+                    "INNER JOIN pasien ON reg_periksa.no_rkm_medis = pasien.no_rkm_medis " +
+                    "WHERE reg_periksa.kd_poli = 'IGDK' " +
+                    "AND reg_periksa.tgl_registrasi >= '2026-12-01' " +    
+                    "AND TIMESTAMP(reg_periksa.tgl_registrasi, reg_periksa.jam_reg) <= NOW() " +
+                    "AND TIMESTAMPDIFF(MINUTE, " +
+                    "TIMESTAMP(reg_periksa.tgl_registrasi, reg_periksa.jam_reg), NOW()) >= ? " +
+                    "AND NOT (" +
+                    "(COALESCE(reg_periksa.stts, '') = 'Sudah' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ralan' AND COALESCE(reg_periksa.status_bayar, '') = 'Sudah Bayar') OR " +
+                    "(COALESCE(reg_periksa.stts, '') = 'Sudah' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ranap' AND COALESCE(reg_periksa.status_bayar, '') = 'Belum Bayar') OR " +
+                    "(COALESCE(reg_periksa.stts, '') = 'Sudah' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ranap' AND COALESCE(reg_periksa.status_bayar, '') = 'Sudah Bayar') OR " +
+                    "(COALESCE(reg_periksa.stts, '') = 'Belum' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ranap' AND COALESCE(reg_periksa.status_bayar, '') = 'Sudah Bayar') OR " + 
+                    "(COALESCE(reg_periksa.stts, '') = 'Belum' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ranap' AND COALESCE(reg_periksa.status_bayar, '') = 'Belum Bayar') OR " + 
+                    "(COALESCE(reg_periksa.stts, '') = 'Belum' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ralan' AND COALESCE(reg_periksa.status_bayar, '') = 'Sudah Bayar') OR " + 
+                    "(COALESCE(reg_periksa.stts, '') = 'Batal' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ralan' AND COALESCE(reg_periksa.status_bayar, '') = 'Belum Bayar') OR " +  
+                    "(COALESCE(reg_periksa.stts, '') = 'Dirujuk' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ralan' AND COALESCE(reg_periksa.status_bayar, '') = 'Belum Bayar') OR " +
+                    "(COALESCE(reg_periksa.stts, '') = 'Dirujuk' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ralan' AND COALESCE(reg_periksa.status_bayar, '') = 'Sudah Bayar') OR " +
+                    "(COALESCE(reg_periksa.stts, '') = 'Pulang Paksa' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ralan' AND COALESCE(reg_periksa.status_bayar, '') = 'Sudah Bayar') OR " +
+                    "(COALESCE(reg_periksa.stts, '') = 'Meninggal' AND COALESCE(reg_periksa.status_lanjut, '') = 'Ralan' AND COALESCE(reg_periksa.status_bayar, '') = 'Sudah Bayar')) " +
+                    "AND NOT EXISTS (" +
+                    "SELECT 1 FROM igd_alasan_perpanjangan a " +
+                    "WHERE a.no_rawat = reg_periksa.no_rawat) " +
+                    "ORDER BY reg_periksa.tgl_registrasi, reg_periksa.jam_reg";
+
+                try (PreparedStatement statement = koneksi.prepareStatement(sql)) {
+                    statement.setLong(1, BATAS_PERINGATAN_IGD_MENIT);
+                    try (ResultSet hasil = statement.executeQuery()) {
+                        while (hasil.next()) {
+                            pasienTerlambat.add(new String[]{
+                                hasil.getString("no_rawat"),
+                                hasil.getString("nm_pasien"),
+                                hasil.getString("lama_menit")
+                            });
+                        }
+                    }
+                }
+                return pasienTerlambat;
+            }
+
+            @Override
+            protected void done() {
+                sedangCekPeringatanIGD = false;
+                try {
+                    long sekarang = System.currentTimeMillis();
+                    for (String[] pasien : get()) {
+                        String noRawat = pasien[0];
+                        Long terakhir = waktuPeringatanIGD.get(noRawat);
+
+                        // Ingatkan kembali setelah 10 menit jika alasan belum disimpan.
+                        if (terakhir == null || sekarang - terakhir >= INTERVAL_PERINGATAN_IGD_MENIT * 60_000L) {
+                            waktuPeringatanIGD.put(noRawat, sekarang);
+                            tampilkanFormAlasanPerpanjanganIGD(
+                                noRawat,
+                                pasien[1],
+                                Long.parseLong(pasien[2])
+                            );
+                            break;
+                        }
+                    }
+                } catch (Exception ex) {
+                    System.out.println("Gagal memeriksa peringatan batas waktu IGD: " + ex);
+                }
+            }
+        }.execute();
+    }
+
+    /** Menampilkan formulir alasan dan menyimpan jawaban ke tabel khusus IGD. */
+    private void tampilkanFormAlasanPerpanjanganIGD(
+        String noRawat,
+        String namaPasien,
+        long lamaMenit
+    ) {
+        final String[] pilihan = {
+            "Stabilisasi",
+            "Menunggu Hasil Lab",
+            "Menunggu Hasil Radiologi",
+            "Menunggu Hasil Konsultasi",
+            "Menunggu Pembiayaan Administrasi",
+            "Sedang Proses Rujukan",
+            "Menunggu Kesiapan Kamar",
+            "Lain-lain"
+        };
+        javax.swing.JPanel panel = new javax.swing.JPanel();
+        panel.setLayout(new javax.swing.BoxLayout(panel, javax.swing.BoxLayout.Y_AXIS));
+        long jam = lamaMenit / 60;
+        long menit = lamaMenit % 60;
+        String lamaIGD = jam + " jam " + menit + " menit";
+
+        javax.swing.JLabel pesan = new javax.swing.JLabel(
+            "<html>" +
+            "<b>Pasien atas nama: " + namaPasien + "</b><br>" +
+            "No. Rawat: <b>" + noRawat + "</b><br>" +
+            "Lama pelayanan di IGD: <b>" + lamaIGD + "</b><br><br>" +
+            "Jika Anda tetap menghendaki pasien di IGD, mohon isi data berikut." +
+            "</html>"
+        );
+        pesan.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 12, 0));
+        panel.add(pesan);
+        panel.add(new javax.swing.JLabel("Masih di IGD dikarenakan:"));
+        javax.swing.ButtonGroup grup = new javax.swing.ButtonGroup();
+        java.util.List<javax.swing.JRadioButton> radio = new java.util.ArrayList<>();
+        for (int i = 0; i < pilihan.length; i++) {
+            javax.swing.JRadioButton item = new javax.swing.JRadioButton((i + 1) + ". " + pilihan[i]);
+            if (i == 0) {
+                item.setSelected(true);
+            }
+            grup.add(item);
+            radio.add(item);
+            panel.add(item);
+        }
+        javax.swing.JTextArea keterangan = new javax.swing.JTextArea(3, 30);
+        keterangan.setLineWrap(true);
+        keterangan.setWrapStyleWord(true);
+        javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(keterangan);
+        scroll.setBorder(javax.swing.BorderFactory.createTitledBorder("Keterangan tambahan (wajib jika Lain-lain)"));
+        panel.add(scroll);
+
+        int hasil = javax.swing.JOptionPane.showConfirmDialog(
+            this, panel, "Peringatan Batas Waktu Pelayanan IGD",
+            javax.swing.JOptionPane.OK_CANCEL_OPTION, javax.swing.JOptionPane.WARNING_MESSAGE);
+        if (hasil != javax.swing.JOptionPane.OK_OPTION) {
+            return; // Akan diingatkan kembali setelah 10 menit.
+        }
+
+        int indeks = -1;
+        for (int i = 0; i < radio.size(); i++) {
+            if (radio.get(i).isSelected()) {
+                indeks = i;
+                break;
+            }
+        }
+        if (indeks < 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Silakan pilih alasan pasien masih berada di IGD.");
+            return;
+        }
+        String alasan = pilihan[indeks];
+        String catatan = keterangan.getText().trim();
+        if ("Lain-lain".equals(alasan) && catatan.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Keterangan wajib diisi jika memilih Lain-lain.");
+            return;
+        }
+        String sql = "INSERT INTO igd_alasan_perpanjangan " +
+            "(no_rawat,alasan,keterangan,nip_petugas,tanggal_simpan) VALUES (?,?,?,?,NOW()) " +
+            "ON DUPLICATE KEY UPDATE alasan=VALUES(alasan),keterangan=VALUES(keterangan)," +
+            "nip_petugas=VALUES(nip_petugas),tanggal_simpan=NOW()";
+        try (PreparedStatement statement = koneksi.prepareStatement(sql)) {
+            statement.setString(1, noRawat);
+            statement.setString(2, alasan);
+            statement.setString(3, catatan);
+            statement.setString(4, akses.getkode());
+            statement.executeUpdate();
+            waktuPeringatanIGD.remove(noRawat);
+            javax.swing.JOptionPane.showMessageDialog(this, "Alasan perpanjangan pelayanan IGD berhasil disimpan.");
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Gagal menyimpan alasan perpanjangan IGD:\n" + ex.getMessage(),
+                "Kesalahan", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void isPas(){
@@ -15535,8 +15831,13 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     @Override
     public void addNotify() {
         super.addNotify();
+
         if (timerJam != null && !timerJam.isRunning()) {
             timerJam.start();
+        }
+
+        if (timerPeringatanIGD != null && !timerPeringatanIGD.isRunning()) {
+            timerPeringatanIGD.start();
         }
     }
 }

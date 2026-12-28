@@ -2275,7 +2275,7 @@ public class frmUtama extends javax.swing.JFrame {
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "19/12/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23/12/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
 
@@ -7355,7 +7355,8 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setPreferredSize(new java.awt.Dimension(40, 42));
         internalFrame1.setVerifyInputWhenFocusTarget(false);
-        internalFrame1.setWarnaBawah(new java.awt.Color(239, 239, 239));
+        internalFrame1.setWarnaAtas(new java.awt.Color(245, 245, 255));
+        internalFrame1.setWarnaBawah(new java.awt.Color(245, 245, 255));
         internalFrame1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 2));
 
         BtnMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/menu.png"))); // NOI18N
@@ -7463,8 +7464,8 @@ public class frmUtama extends javax.swing.JFrame {
         BtnToolKasir.setText("Rawat Jalan");
         BtnToolKasir.setToolTipText("");
         BtnToolKasir.setEnabled(false);
-        BtnToolKasir.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnToolKasir.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnToolKasir.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnToolKasir.setIconTextGap(2);
         BtnToolKasir.setMargin(new java.awt.Insets(0, 0, 0, 0));
         BtnToolKasir.setName("BtnToolKasir"); // NOI18N
@@ -7614,7 +7615,8 @@ public class frmUtama extends javax.swing.JFrame {
         internalFrame4.setBorder(null);
         internalFrame4.setName("internalFrame4"); // NOI18N
         internalFrame4.setPreferredSize(new java.awt.Dimension(330, 25));
-        internalFrame4.setWarnaBawah(new java.awt.Color(243, 243, 243));
+        internalFrame4.setWarnaAtas(new java.awt.Color(245, 245, 255));
+        internalFrame4.setWarnaBawah(new java.awt.Color(245, 245, 255));
         internalFrame4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 4, 1));
 
         lblStts.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
@@ -7780,11 +7782,10 @@ public class frmUtama extends javax.swing.JFrame {
         MenuBar.setToolTipText("");
         MenuBar.setName("MenuBar"); // NOI18N
         MenuBar.setPreferredSize(new java.awt.Dimension(227, 25));
-        MenuBar.setWarnaAtas(new java.awt.Color(0, 153, 153));
-        MenuBar.setWarnaBawah(new java.awt.Color(0, 102, 102));
-        MenuBar.setWarnaGaris(new java.awt.Color(0, 51, 51));
+        MenuBar.setWarnaAtas(new java.awt.Color(23, 61, 120));
+        MenuBar.setWarnaBawah(new java.awt.Color(23, 61, 120));
+        MenuBar.setWarnaGaris(new java.awt.Color(23, 61, 120));
 
-        jMenu1.setBackground(new java.awt.Color(204, 0, 51));
         jMenu1.setBorder(null);
         jMenu1.setForeground(new java.awt.Color(255, 255, 255));
         jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/user-settings.png"))); // NOI18N
@@ -8464,7 +8465,7 @@ public class frmUtama extends javax.swing.JFrame {
         jMenu4.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jMenu4.setName("jMenu4"); // NOI18N
-        jMenu4.setPreferredSize(new java.awt.Dimension(80, 26));
+        jMenu4.setPreferredSize(new java.awt.Dimension(70, 26));
         jMenu4.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jMenu4MouseClicked(evt);
