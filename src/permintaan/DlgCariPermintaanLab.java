@@ -6068,7 +6068,7 @@ private void tbLabRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
 
                     if(permintaanbaru>0){
                         try {
-                            music = new BackgroundMusic("./suara/alarm.mp3");
+                            music = new BackgroundMusic(new java.io.File("./suara/notifikasi-lab.mpeg").exists()?"./suara/notifikasi-lab.mpeg":"./suara/alarm.mp3");
                             music.start();
                         } catch (Exception ex) {
                             System.out.println(ex);

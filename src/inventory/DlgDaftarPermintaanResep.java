@@ -8205,7 +8205,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
                     if(resepbaru>0){
                         try {
-                            music = new BackgroundMusic("./suara/alarm.mp3");
+                            music = new BackgroundMusic(new java.io.File("./suara/notifikasi-farmasi.mpeg").exists()?"./suara/notifikasi-farmasi.mpeg":"./suara/alarm.mp3");
                             music.start();
                         } catch (Exception ex) {
                             System.out.println(ex);

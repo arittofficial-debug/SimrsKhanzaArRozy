@@ -2010,7 +2010,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     bookingbaru=Sequel.cariInteger("select count(*) from permintaan_ranap where permintaan_ranap.no_rawat not in (select DISTINCT kamar_inap.no_rawat from kamar_inap) ");
                     if(bookingbaru>0){
                         try {
-                            music = new BackgroundMusic("./suara/alarm.mp3");
+                            music = new BackgroundMusic(new java.io.File("./suara/notifikasi-spri.mpeg").exists()?"./suara/notifikasi-spri.mpeg":"./suara/alarm.mp3");
                             music.start();
                         } catch (Exception ex) {
                             System.out.println(ex);
