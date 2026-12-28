@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptLabelIdentitasObat" language="java" pageWidth="262" pageHeight="94" whenNoDataType="AllSectionsNoDetail" columnWidth="254" leftMargin="4" rightMargin="4" topMargin="4" bottomMargin="4" uuid="6f1d2c3a-8b4e-4f7a-9c21-5d3e7a1b2c40">
+	<parameter name="tanggal" class="java.lang.String"/>
+	<parameter name="pasien" class="java.lang.String"/>
+	<parameter name="norm" class="java.lang.String"/>
+	<parameter name="ruang" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="86" splitType="Stretch">
+			<rectangle radius="8">
+				<reportElement x="0" y="0" width="254" height="86" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000001"/>
+				<graphicElement>
+					<pen lineWidth="1.0" lineColor="#000000"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="8" y="5" width="40" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000002"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TGL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="48" y="5" width="8" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000003"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="56" y="5" width="190" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000004"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Dotted"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tanggal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="24" width="40" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000005"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NAMA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="48" y="24" width="8" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000006"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="56" y="24" width="190" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000007"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Dotted"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{pasien}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="43" width="40" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000008"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RM]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="48" y="43" width="8" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000009"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="56" y="43" width="190" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000010"/>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Dotted"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{norm}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="8" y="62" width="40" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000011">
+					<printWhenExpression><![CDATA[$P{ruang}!=null && !$P{ruang}.trim().equals("")]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RUANG]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="48" y="62" width="8" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000012">
+					<printWhenExpression><![CDATA[$P{ruang}!=null && !$P{ruang}.trim().equals("")]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="56" y="62" width="190" height="18" uuid="0a1b2c3d-1111-4a2b-8c3d-000000000013">
+					<printWhenExpression><![CDATA[$P{ruang}!=null && !$P{ruang}.trim().equals("")]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="0.5" lineStyle="Dotted"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ruang}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>
