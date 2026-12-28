@@ -81,6 +81,7 @@ public final class DlgResepObat extends javax.swing.JDialog {
     public DlgResepObat(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        tambahMenuLabelIdentitas();
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -2392,6 +2393,49 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             JOptionPane.showMessageDialog(null,"Silahkan pilih No.Resep..!!!");
         }
     }//GEN-LAST:event_BtnTelaahActionPerformed
+
+    private void tambahMenuLabelIdentitas(){
+        widget.MenuItem ppLabelIdentitas=new widget.MenuItem();
+        ppLabelIdentitas.setBackground(new java.awt.Color(255, 255, 254));
+        ppLabelIdentitas.setFont(new java.awt.Font("Tahoma", 0, 11));
+        ppLabelIdentitas.setForeground(new java.awt.Color(50, 50, 50));
+        ppLabelIdentitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        ppLabelIdentitas.setText("Label Identitas Pasien");
+        ppLabelIdentitas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppLabelIdentitas.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppLabelIdentitas.setName("ppLabelIdentitas");
+        ppLabelIdentitas.setPreferredSize(new java.awt.Dimension(225, 25));
+        ppLabelIdentitas.addActionListener(e->cetakLabelIdentitas());
+        Popup2.insert(ppLabelIdentitas,Popup2.getComponentIndex(ppLembarObat2)+1);
+    }
+
+    private void cetakLabelIdentitas(){
+        if(tabMode.getRowCount()==0){
+            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            TNoRw.requestFocus();
+        }else if(TPasien.getText().trim().equals("")){
+            JOptionPane.showMessageDialog(null,"Maaf, Klik No Resep untuk mencetak label identitas pasien...!!!!");
+        }else{
+            this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            String ruang="";
+            String tglrawat=Sequel.cariIsi("select date_format(reg_periksa.tgl_registrasi,'%d-%m-%Y') from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText());
+            if(Sequel.cariIsi("select reg_periksa.status_lanjut from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()).equals("Ranap")){
+                String tglmasuk=Sequel.cariIsi("select date_format(min(kamar_inap.tgl_masuk),'%d-%m-%Y') from kamar_inap where kamar_inap.no_rawat=?",TNoRw.getText());
+                if(!tglmasuk.equals("")){
+                    tglrawat=tglmasuk;
+                }
+                ruang=Sequel.cariIsi("select concat(kamar_inap.kd_kamar,' ',bangsal.nm_bangsal) from kamar_inap inner join kamar on kamar_inap.kd_kamar=kamar.kd_kamar "+
+                    "inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal where kamar_inap.no_rawat=? order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1",TNoRw.getText());
+            }
+            Map<String, Object> param = new HashMap<>();
+            param.put("tanggal",tglrawat);
+            param.put("pasien",TPasien.getText());
+            param.put("norm",TNoRm.getText());
+            param.put("ruang",ruang);
+            Valid.MyReport("rptLabelIdentitasObat.jasper",param,"::[ Label Identitas Pasien ]::");
+            this.setCursor(Cursor.getDefaultCursor());
+        }
+    }
 
     private void ppLembarObat2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppLembarObat2ActionPerformed
          if(tabMode.getRowCount()==0){
