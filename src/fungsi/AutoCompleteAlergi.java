@@ -142,17 +142,38 @@ public final class AutoCompleteAlergi {
 
     /** Pasang autocomplete dan tampilkan catatan NB di sebelah kanan kolom (panel tanpa layout). */
     public static void pasangDenganCatatan(JTextField field, int lebarCatatan) {
+        if (field == null) {
+            return;
+        }
+        pasangDenganCatatan(field, field.getX() + field.getWidth() + 12, Math.max(0, field.getY() - 4),
+                lebarCatatan, field.getHeight() + 8, false);
+    }
+
+    /**
+     * Pasang autocomplete dan tampilkan catatan NB di posisi tertentu (panel tanpa layout).
+     * sebutAlergi=true menulis "NB Alergi :" (dipakai kalau catatan tidak bersebelahan dengan kolom alergi).
+     */
+    public static void pasangDenganCatatan(JTextField field, int x, int y, int lebar, int tinggi, boolean sebutAlergi) {
         pasang(field);
         if (field == null || field.getParent() == null || field.getParent().getLayout() != null) {
             return;
         }
-        javax.swing.JLabel nb = new javax.swing.JLabel("NB: setelah muncul referensi, tekan Enter");
+        String jarak = sebutAlergi ? "" : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;";
+        javax.swing.JLabel nb = new javax.swing.JLabel("<html>" + (sebutAlergi ? "NB Alergi :<br>" : "NB : ")
+                + "- Setelah muncul referensi, tekan Enter"
+                + "<br>" + jarak + "- Jika tidak memiliki alergi, kosongi saja tanpa diisi apapun</html>") {
+            @Override
+            public void setEnabled(boolean b) {
+                super.setEnabled(true); // tetap jelas walau form di-disable
+            }
+        };
         nb.setName("LblNBAlergi");
-        nb.setFont(field.getFont().deriveFont(java.awt.Font.ITALIC, 11f));
+        nb.setFont(field.getFont().deriveFont(java.awt.Font.ITALIC, 10f));
         nb.setForeground(new java.awt.Color(110, 110, 110));
         nb.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        nb.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         field.getParent().add(nb);
-        nb.setBounds(field.getX() + field.getWidth() + 12, field.getY(), lebarCatatan, field.getHeight());
+        nb.setBounds(x, y, lebar, tinggi);
     }
 
     private static synchronized Map<String, String> muatReferensi() {

@@ -199,8 +199,9 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         RPD.setDocument(new batasInput((int)1000).getKata(RPD));
         RPO.setDocument(new batasInput((int)1000).getKata(RPO));
         Alergi.setDocument(new batasInput((int)80).getKata(Alergi));
-        fungsi.AutoCompleteAlergi.pasang(Alergi);
+        fungsi.AutoCompleteAlergi.pasangDenganCatatan(Alergi,560,212,310,28,false);
         fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu,SPO,GCS);
+        fungsi.WajibIsi.pasangCatatan(FormInput,700,240,170,20); // baris judul II. PEMERIKSAAN FISIK
         fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,SPO,GCS,BB,TB,Alergi);
         GCS.setDocument(new batasInput((byte)10).getKata(GCS));
         TD.setDocument(new batasInput((byte)8).getKata(TD));

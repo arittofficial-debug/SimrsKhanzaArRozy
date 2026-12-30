@@ -6,8 +6,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -67,53 +65,116 @@ public final class NikSementara {
     }
 
     /**
-     * Popup daftar pasien yang masih memakai NIK sementara lebih dari 1 jam.
+     * Keterangan masalah NIK, atau null kalau NIK terlihat valid (16 angka, kode provinsi wajar).
+     * Hanya cek format lokal, tidak menghubungi SATUSEHAT.
+     */
+    public static String masalah(String nik) {
+        String n = nik == null ? "" : nik.trim();
+        if (n.isEmpty() || n.matches("-+")) {
+            return "NIK kosong";
+        }
+        if (cek(n)) {
+            return "NIK sementara (tanpa KTP) sejak " + waktu(n).format(TAMPIL) + ", " + lama(waktu(n));
+        }
+        if (!n.matches("\\d{16}")) {
+            return "NIK bukan 16 angka";
+        }
+        if (Integer.parseInt(n.substring(0, 2)) < 11 || n.matches("(\\d)\\1{15}")) {
+            return "NIK tidak valid";
+        }
+        return null;
+    }
+
+    private static String lama(LocalDateTime sejak) {
+        long menit = Math.max(0, java.time.Duration.between(sejak, LocalDateTime.now()).toMinutes());
+        if (menit < 60) {
+            return menit + " menit lalu";
+        }
+        return (menit / 60) + " jam " + (menit % 60) + " menit lalu";
+    }
+
+    /**
+     * Catatan NB satu baris di sebelah kanan isian form Registrasi / IGD.
+     */
+    public static void pasangCatatanNB(java.awt.Container form, int x, int y, int lebar, int tinggi) {
+        javax.swing.JLabel label = new javax.swing.JLabel("NB : Jika ada pasien NIK-nya belum valid, akan muncul warning") {
+            @Override
+            public void setEnabled(boolean b) {
+                super.setEnabled(true); // tetap jelas walau form di-disable
+            }
+        };
+        label.setName("LblCatatanNIK");
+        label.setForeground(new java.awt.Color(255, 0, 0));
+        label.setFont(new java.awt.Font("Tahoma", 3, 10));
+        form.add(label);
+        label.setBounds(x, y, lebar, tinggi);
+    }
+
+    /**
+     * Popup daftar pasien yang NIK-nya belum valid, dipisah per kategori:
+     * igd=true  : pasien IGD (poli IGDK), untuk form IGD;
+     * igd=false : pasien registrasi rawat jalan selain IGD, untuk form Registrasi.
+     * Isinya pasien dengan NIK sementara (kategori dari registrasi terakhirnya; belum pernah registrasi = Registrasi),
+     * ditambah pasien yang registrasi hari ini dengan NIK kosong / bukan 16 angka / tidak valid.
      * Dipanggil setiap kali form Registrasi / IGD dibuka. Tidak muncul apa-apa kalau tidak ada.
      */
-    public static void tampilkanPengingat(Component induk) {
-        List<Object[]> data = new ArrayList<>();
-        LocalDateTime batas = LocalDateTime.now().minusHours(1);
+    public static void tampilkanPengingat(Component induk, boolean igd) {
+        java.util.Map<String, Object[]> data = new java.util.LinkedHashMap<>();
         try {
             Connection c = koneksiDB.condb();
             try (PreparedStatement ps = c.prepareStatement(
-                    "select no_rkm_medis,nm_pasien,no_ktp from pasien where no_ktp like '00%' and length(no_ktp)=16 order by no_ktp");
+                    "select pasien.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"
+                    + "(select reg_periksa.kd_poli from reg_periksa where reg_periksa.no_rkm_medis=pasien.no_rkm_medis "
+                    + "order by reg_periksa.tgl_registrasi desc,reg_periksa.jam_reg desc limit 1) "
+                    + "from pasien where pasien.no_ktp like '00%' and length(pasien.no_ktp)=16 order by pasien.no_ktp");
                  ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    LocalDateTime w = waktu(rs.getString(3));
-                    if (w != null && !w.isAfter(batas)) {
-                        data.add(new Object[]{rs.getString(1), rs.getString(2), rs.getString(3), w.format(TAMPIL)});
+                    if (cek(rs.getString(3)) && "IGDK".equals(rs.getString(4)) == igd) {
+                        data.put(rs.getString(1), new Object[]{rs.getString(1), rs.getString(2), rs.getString(3), masalah(rs.getString(3))});
+                    }
+                }
+            }
+            try (PreparedStatement ps = c.prepareStatement(
+                    "select distinct pasien.no_rkm_medis,pasien.nm_pasien,ifnull(pasien.no_ktp,'') from reg_periksa "
+                    + "inner join pasien on pasien.no_rkm_medis=reg_periksa.no_rkm_medis where reg_periksa.tgl_registrasi=curdate() "
+                    + "and reg_periksa.kd_poli" + (igd ? "=" : "<>") + "'IGDK'");
+                 ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String m = masalah(rs.getString(3));
+                    if (m != null && !data.containsKey(rs.getString(1))) {
+                        data.put(rs.getString(1), new Object[]{rs.getString(1), rs.getString(2), rs.getString(3), m});
                     }
                 }
             }
         } catch (Exception e) {
-            System.out.println("Notif NIK sementara : " + e);
+            System.out.println("Notif NIK belum valid : " + e);
             return;
         }
         if (data.isEmpty()) {
             return;
         }
-        DefaultTableModel model = new DefaultTableModel(new Object[]{"No.RM", "Nama Pasien", "NIK Sementara", "Sejak"}, 0) {
+        DefaultTableModel model = new DefaultTableModel(new Object[]{"No.RM", "Nama Pasien", "NIK", "Keterangan"}, 0) {
             @Override
             public boolean isCellEditable(int r, int k) {
                 return false;
             }
         };
-        for (Object[] baris : data) {
+        for (Object[] baris : data.values()) {
             model.addRow(baris);
         }
         JTable tabel = new JTable(model);
         tabel.getColumnModel().getColumn(0).setPreferredWidth(70);
-        tabel.getColumnModel().getColumn(1).setPreferredWidth(220);
+        tabel.getColumnModel().getColumn(1).setPreferredWidth(200);
         tabel.getColumnModel().getColumn(2).setPreferredWidth(130);
-        tabel.getColumnModel().getColumn(3).setPreferredWidth(110);
+        tabel.getColumnModel().getColumn(3).setPreferredWidth(320);
         JScrollPane gulung = new JScrollPane(tabel);
-        gulung.setPreferredSize(new java.awt.Dimension(560, Math.min(260, 40 + data.size() * 18)));
+        gulung.setPreferredSize(new java.awt.Dimension(720, Math.min(300, 40 + data.size() * 18)));
         Object[] isi = {
-            data.size() + " pasien masih memakai NIK sementara (tanpa KTP) lebih dari 1 jam.\n"
-            + "Minta KTP/KK pasien, lalu edit NIK di Data Pasien.",
+            data.size() + " pasien " + (igd ? "IGD" : "Registrasi Rawat Jalan") + " NIK-nya belum valid (NIK sementara / tanpa KTP / tidak sesuai).\n"
+            + "Minta KTP/KK pasien, lalu edit NIK di Data Pasien supaya data Encounter SATUSEHAT bisa terkirim.",
             gulung
         };
         SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(induk, isi,
-                "Pengingat NIK Sementara", JOptionPane.WARNING_MESSAGE));
+                "Pengingat NIK Belum Valid - " + (igd ? "IGD" : "Registrasi"), JOptionPane.WARNING_MESSAGE));
     }
 }

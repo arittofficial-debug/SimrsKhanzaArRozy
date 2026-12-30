@@ -427,7 +427,7 @@ public final class DlgReg extends javax.swing.JDialog {
         initComponents();
         addComponentListener(new java.awt.event.ComponentAdapter(){
             @Override public void componentShown(java.awt.event.ComponentEvent e){
-                fungsi.NikSementara.tampilkanPengingat(DlgReg.this); // pengingat pasien dengan NIK sementara (tanpa KTP)
+                fungsi.NikSementara.tampilkanPengingat(DlgReg.this,false); // pengingat pasien dengan NIK sementara (tanpa KTP)
             }
         });
         initCatatanPetugas();
@@ -606,6 +606,7 @@ public final class DlgReg extends javax.swing.JDialog {
         TNoReg.setDocument(new batasInput((byte)8).getKata(TNoReg));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         TNoRM.setDocument(new batasInput((byte)15).getKata(TNoRM));
+        fungsi.NikSementara.pasangCatatanNB(FormInput,1560,40,340,23); // NB pasien NIK belum valid
         AsalRujukan.setDocument(new batasInput((byte)60).getKata(AsalRujukan));
         KdDokter.setDocument(new batasInput((byte)20).getKata(KdDokter));
         kdpnj.setDocument(new batasInput((byte)3).getKata(kdpnj));

@@ -1043,8 +1043,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPenilaian.setDocument(new batasInput((int)2000).getKata(TPenilaian));    
         TInstruksi.setDocument(new batasInput((int)2000).getKata(TInstruksi));     
         TAlergi.setDocument(new batasInput((int)80).getKata(TAlergi));        
-        fungsi.AutoCompleteAlergi.pasang(TAlergi);
+        fungsi.AutoCompleteAlergi.pasangDenganCatatan(TAlergi,1060,185,330,44,true);
         fungsi.WajibIsi.tandai(TSuhu,TTensi,TRespirasi,TNadi,SpO2,TGCS);
+        fungsi.WajibIsi.pasangCatatan(panelGlass12,1060,232,250,20); // di bawah NB Alergi
         fungsi.WajibIsi.pasangKosongkanStrip(TSuhu,TTensi,TBerat,TTinggi,TRespirasi,TNadi,SpO2,TGCS,TAlergi);
         TCari.setDocument(new batasInput((int)100).getKata(TCari));       
         TGCS.setDocument(new batasInput((byte)10).getKata(TGCS));
