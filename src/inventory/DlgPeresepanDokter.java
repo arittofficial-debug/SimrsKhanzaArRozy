@@ -33,7 +33,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -104,6 +103,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     private boolean popupAntibiotikSedangTampil;
     private final java.util.Set<String> antibiotikTidakDiresepkan = new java.util.HashSet<>();
     private final java.util.Set<String> antibiotikTetapDiresepkan = new java.util.HashSet<>();
+    private DlgCariMetodeRacik metoderacik;
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -1772,8 +1772,8 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(dokter.getTable().getSelectedRow()!= -1){        
-                         KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
-                         NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
+                        KdDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),0).toString());
+                        NmDokter.setText(dokter.getTable().getValueAt(dokter.getTable().getSelectedRow(),1).toString());
                     }  
                     KdDokter.requestFocus();
                     dokter=null;
@@ -1898,46 +1898,45 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                             JOptionPane.showMessageDialog(null,"Silahkan masukkan nama racikan..!!");
                             tbObatResepRacikan.requestFocus();
                         }else{
-                            DlgCariMetodeRacik metoderacik=new DlgCariMetodeRacik(null,false);
-        
-                            metoderacik.addWindowListener(new WindowListener() {
-                                @Override
-                                public void windowOpened(WindowEvent e) {}
-                                @Override
-                                public void windowClosing(WindowEvent e) {}
-                                @Override
-                                public void windowClosed(WindowEvent e) {
-                                    if(metoderacik.getTable().getSelectedRow()!= -1){  
-                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),1).toString(),tbObatResepRacikan.getSelectedRow(),2);
-                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),2).toString(),tbObatResepRacikan.getSelectedRow(),3);
-                                        tbObatResepRacikan.requestFocus();
-                                    }  
-                                }
-                                @Override
-                                public void windowIconified(WindowEvent e) {}
-                                @Override
-                                public void windowDeiconified(WindowEvent e) {}
-                                @Override
-                                public void windowActivated(WindowEvent e) {}
-                                @Override
-                                public void windowDeactivated(WindowEvent e) {}
-                            });
-
-                            metoderacik.getTable().addKeyListener(new KeyListener() {
-                                @Override
-                                public void keyTyped(KeyEvent e) {}
-                                @Override
-                                public void keyPressed(KeyEvent e) {
-                                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                                        metoderacik.dispose();
+                            if (metoderacik == null || !metoderacik.isDisplayable()) {
+                                metoderacik=new DlgCariMetodeRacik(null,false);
+                                metoderacik.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                                metoderacik.addWindowListener(new WindowAdapter() {
+                                    @Override
+                                    public void windowClosed(WindowEvent e) {
+                                        if(metoderacik.getTable().getSelectedRow()!= -1){
+                                            tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),1).toString(),tbObatResepRacikan.getSelectedRow(),2);
+                                            tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),2).toString(),tbObatResepRacikan.getSelectedRow(),3);
+                                            tbObatResepRacikan.requestFocus();
+                                        }
+                                        metoderacik=null;
                                     }
-                                }
-                                @Override
-                                public void keyReleased(KeyEvent e) {}
-                            }); 
-                            metoderacik.isCek();
-                            metoderacik.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                            metoderacik.setLocationRelativeTo(internalFrame1);
+                                });
+
+                                metoderacik.getTable().addKeyListener(new KeyListener() {
+                                    @Override
+                                    public void keyTyped(KeyEvent e) {}
+                                    @Override
+                                    public void keyPressed(KeyEvent e) {
+                                        if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                                            metoderacik.dispose();
+                                        }
+                                    }
+                                    @Override
+                                    public void keyReleased(KeyEvent e) {}
+                                });
+                                metoderacik.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                                metoderacik.setLocationRelativeTo(internalFrame1);
+                            }
+                            if (metoderacik == null) return;
+                            if (!metoderacik.isVisible()) {
+                                metoderacik.isCek();
+                            }
+
+                            if (metoderacik.isVisible()) {
+                                metoderacik.toFront();
+                                return;
+                            }
                             metoderacik.setVisible(true);
                         }
                     }
@@ -1956,7 +1955,9 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     }//GEN-LAST:event_tbObatResepRacikanKeyPressed
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
-        if(tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),1).equals("")&&tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),4).equals("")&&tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),5).equals("")&&tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),6).equals("")){
+        if(tbObatResepRacikan.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),1).equals("")&&tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),4).equals("")&&tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),5).equals("")&&tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),6).equals("")){
             tabModeResepRacikan.removeRow(tbObatResepRacikan.getSelectedRow());
         }else{
             JOptionPane.showMessageDialog(null,"Maaf sudah terisi, gak boleh dihapus..!!");
@@ -2206,7 +2207,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                     psresep.setString(2,bangsal);
                     rsobat=psresep.executeQuery();
                     while(rsobat.next()){
-                        iyembuilder.append("{\"KodeBarang\":\"").append(rsobat.getString("kode_brng")).append("\",\"NamaBarang\":\"").append(rsobat.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(rsobat.getString("kode_sat")).append("\",\"Kandungan\":\"").append(rsobat.getString("letak_barang")).append("\",\"HargaKaryawan\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaRalan\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaBeliLuar\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas1\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas2\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas3\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaVIP\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaVVIP\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaUtama\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"Jenis\":\"").append(rsobat.getString("nama")).append("\",\"IndustriFarmasi\":\"").append(rsobat.getString("nama_industri")).append("\",\"HargaBeli\":\"").append(rsobat.getDouble("h_beli")).append("\",\"Stok\":\"").append(rsobat.getDouble("stok")).append("\",\"Kapasitas\":\"").append(rsobat.getDouble("kapasitas")).append("\"},");
+                        iyembuilder.append("{\"KodeBarang\":\"").append(String.valueOf(rsobat.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaBarang\":\"").append(rsobat.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(String.valueOf(rsobat.getString("kode_sat")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kandungan\":\"").append(String.valueOf(rsobat.getString("letak_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"HargaKaryawan\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaRalan\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaBeliLuar\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas1\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas2\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaKelas3\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaVIP\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaVVIP\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"HargaUtama\":\"").append(Valid.roundUp(rsobat.getDouble("harga"),100)).append("\",\"Jenis\":\"").append(String.valueOf(rsobat.getString("nama")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"IndustriFarmasi\":\"").append(String.valueOf(rsobat.getString("nama_industri")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"HargaBeli\":\"").append(rsobat.getDouble("h_beli")).append("\",\"Stok\":\"").append(rsobat.getDouble("stok")).append("\",\"Kapasitas\":\"").append(rsobat.getDouble("kapasitas")).append("\"},");
                     }  
                 }catch(Exception e){
                     System.out.println("Notifikasi Buat Cache : "+e);
@@ -2248,7 +2249,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                     psresep.setString(1,bangsal);
                     rsobat=psresep.executeQuery();
                     while(rsobat.next()){
-                        iyembuilder.append("{\"KodeBarang\":\"").append(rsobat.getString("kode_brng")).append("\",\"NamaBarang\":\"").append(rsobat.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(rsobat.getString("kode_sat")).append("\",\"Kandungan\":\"").append(rsobat.getString("letak_barang")).append("\",\"HargaKaryawan\":\"").append(Valid.roundUp(rsobat.getDouble("karyawan"),100)).append("\",\"HargaRalan\":\"").append(Valid.roundUp(rsobat.getDouble("ralan"),100)).append("\",\"HargaBeliLuar\":\"").append(Valid.roundUp(rsobat.getDouble("beliluar"),100)).append("\",\"HargaKelas1\":\"").append(Valid.roundUp(rsobat.getDouble("kelas1"),100)).append("\",\"HargaKelas2\":\"").append(Valid.roundUp(rsobat.getDouble("kelas2"),100)).append("\",\"HargaKelas3\":\"").append(Valid.roundUp(rsobat.getDouble("kelas3"),100)).append("\",\"HargaVIP\":\"").append(Valid.roundUp(rsobat.getDouble("vip"),100)).append("\",\"HargaVVIP\":\"").append(Valid.roundUp(rsobat.getDouble("vvip"),100)).append("\",\"HargaUtama\":\"").append(Valid.roundUp(rsobat.getDouble("utama"),100)).append("\",\"Jenis\":\"").append(rsobat.getString("nama")).append("\",\"IndustriFarmasi\":\"").append(rsobat.getString("nama_industri")).append("\",\"HargaBeli\":\"").append(rsobat.getDouble("h_beli")).append("\",\"Stok\":\"").append(rsobat.getDouble("stok")).append("\",\"Kapasitas\":\"").append(rsobat.getDouble("kapasitas")).append("\"},");
+                        iyembuilder.append("{\"KodeBarang\":\"").append(String.valueOf(rsobat.getString("kode_brng")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaBarang\":\"").append(rsobat.getString("nama_brng").replaceAll("\"","")).append("\",\"Satuan\":\"").append(String.valueOf(rsobat.getString("kode_sat")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Kandungan\":\"").append(String.valueOf(rsobat.getString("letak_barang")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"HargaKaryawan\":\"").append(Valid.roundUp(rsobat.getDouble("karyawan"),100)).append("\",\"HargaRalan\":\"").append(Valid.roundUp(rsobat.getDouble("ralan"),100)).append("\",\"HargaBeliLuar\":\"").append(Valid.roundUp(rsobat.getDouble("beliluar"),100)).append("\",\"HargaKelas1\":\"").append(Valid.roundUp(rsobat.getDouble("kelas1"),100)).append("\",\"HargaKelas2\":\"").append(Valid.roundUp(rsobat.getDouble("kelas2"),100)).append("\",\"HargaKelas3\":\"").append(Valid.roundUp(rsobat.getDouble("kelas3"),100)).append("\",\"HargaVIP\":\"").append(Valid.roundUp(rsobat.getDouble("vip"),100)).append("\",\"HargaVVIP\":\"").append(Valid.roundUp(rsobat.getDouble("vvip"),100)).append("\",\"HargaUtama\":\"").append(Valid.roundUp(rsobat.getDouble("utama"),100)).append("\",\"Jenis\":\"").append(String.valueOf(rsobat.getString("nama")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"IndustriFarmasi\":\"").append(String.valueOf(rsobat.getString("nama_industri")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"HargaBeli\":\"").append(rsobat.getDouble("h_beli")).append("\",\"Stok\":\"").append(rsobat.getDouble("stok")).append("\",\"Kapasitas\":\"").append(rsobat.getDouble("kapasitas")).append("\"},");
                     }  
                 }catch(Exception e){
                     System.out.println("Notifikasi Buat Cache : "+e);
