@@ -86,4 +86,18 @@ public final class WajibIsi {
             }
         }
     }
+
+    /** Catatan "Note : * Wajib diisi" (panel tanpa layout). Tetap jelas walau form di-disable. */
+    public static void pasangCatatan(java.awt.Container panel, int x, int y, int lebar, int tinggi) {
+        javax.swing.JLabel catatan = new javax.swing.JLabel("<html>Note : <font color='#ff0000'><b>*</b></font> Wajib diisi</html>") {
+            @Override
+            public void setEnabled(boolean b) {
+                super.setEnabled(true);
+            }
+        };
+        catatan.setName("LblCatatanWajib");
+        catatan.setFont(new java.awt.Font("Tahoma", 2, 11));
+        panel.add(catatan);
+        catatan.setBounds(x, y, lebar, tinggi);
+    }
 }

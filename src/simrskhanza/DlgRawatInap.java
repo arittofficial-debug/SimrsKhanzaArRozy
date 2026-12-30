@@ -763,8 +763,9 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         TRespirasi.setDocument(new batasInput((byte)3).getOnlyAngka(TRespirasi));      
         TGCS.setDocument(new batasInput((byte)10).getKata(TGCS)); 
         TAlergi.setDocument(new batasInput((int)80).getKata(TAlergi));        
-        fungsi.AutoCompleteAlergi.pasangDenganCatatan(TAlergi,230);
+        fungsi.AutoCompleteAlergi.pasangDenganCatatan(TAlergi,340);
         fungsi.WajibIsi.tandai(TSuhu,TTensi,TRespirasi,TNadi,SpO2,TGCS);
+        fungsi.WajibIsi.pasangCatatan(panelGlass12,920,170,250,23); // di bawah tombol Konfirmasi Visite Dokter
         fungsi.WajibIsi.pasangKosongkanStrip(TSuhu,TTensi,TBerat,TTinggi,TRespirasi,TNadi,SpO2,TGCS,TAlergi);
         TCari.setDocument(new batasInput((int)100).getKata(TCari));       
         TInspeksi.setDocument(new batasInput((byte)50).getKata(TInspeksi));

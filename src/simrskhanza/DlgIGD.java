@@ -386,7 +386,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         initComponents();
         addComponentListener(new java.awt.event.ComponentAdapter(){
             @Override public void componentShown(java.awt.event.ComponentEvent e){
-                fungsi.NikSementara.tampilkanPengingat(DlgIGD.this); // pengingat pasien dengan NIK sementara (tanpa KTP)
+                fungsi.NikSementara.tampilkanPengingat(DlgIGD.this,true); // pengingat pasien dengan NIK sementara (tanpa KTP)
             }
         });
         WindowURLSertisign.setSize(570,100);
@@ -486,6 +486,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         TNoReg.setDocument(new batasInput((byte)8).getKata(TNoReg));
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         TNoRM.setDocument(new batasInput((byte)10).getKata(TNoRM));
+        fungsi.NikSementara.pasangCatatanNB(FormInput,900,12,340,23); // NB pasien NIK belum valid
         KdDokter.setDocument(new batasInput((byte)20).getKata(KdDokter));
         kdpnj.setDocument(new batasInput((byte)3).getKata(kdpnj));
         TPngJwb.setDocument(new batasInput((byte)30).getKata(TPngJwb));

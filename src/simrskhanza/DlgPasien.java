@@ -10340,6 +10340,39 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         }
     }
 
+    private void pasangTutorialNIK(){
+        // tutorial input pasien baru di atas "Cara Input Alamat"
+        javax.swing.JLabel tutorial=new javax.swing.JLabel(){
+            @Override public void setEnabled(boolean b){ super.setEnabled(true); } // tetap jelas walau form di-disable
+        };
+        tutorial.setText("<html><div style='width:296px'>"
+            +"<font color='#d00000'><b><i>Cara Input Pasien Baru :</i></b></font>"
+            +"<ol style='margin-top:2px;margin-bottom:0px;margin-left:16px'>"
+            +"<li>Sebelum input data pasien, cek dulu apakah pasien sudah ada di SIMRS dan terdaftar IHS SATUSEHAT.</li>"
+            +"<li>Ketik NIK pasien di kolom NIK, lalu lihat status SIMRS &amp; IHS di sebelahnya.</li>"
+            +"<li>Jika pasien belum punya NIK valid sesuai KTP / tanpa NIK :"
+            +"<br>a. Klik kolom NIK, lalu tekan Enter"
+            +"<br>b. Pilih Yes untuk pendaftaran pasien"
+            +"<br>c. Klik <b>Tanpa KTP</b>, NIK otomatis dibuatkan"
+            +"<br>d. Isi data pasien yang ada dan sesuai</li></ol>"
+            +"<b>NB :</b> IHS (Indonesia Health Services) syarat terkirimnya data Encounter SATUSEHAT."
+            +"</div></html>");
+        tutorial.setName("LblTutorialNIK");
+        tutorial.setFont(new java.awt.Font("Tahoma",0,10));
+        tutorial.setForeground(java.awt.Color.BLACK);
+        tutorial.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        tutorial.setOpaque(true);
+        tutorial.setBackground(new java.awt.Color(255,255,204));
+        tutorial.setBorder(javax.swing.BorderFactory.createEmptyBorder(4,10,4,8));
+        FormInput.add(tutorial);
+        tutorial.setBounds(890,10,400,164);
+        // kotak "Cara Input Alamat" digeser ke bawah tutorial, lebarnya disamakan
+        jPanel1.setBounds(890,182,400,90);
+        jLabel45.setBounds(890,182,130,30);
+        jLabel47.setBounds(900,202,270,30);
+        jLabel46.setBounds(900,222,280,30);
+    }
+
     private void pasangStatusIHS(){
         LblStatusIHS.setName("LblStatusIHS");
         FormInput.add(LblStatusIHS);
@@ -10356,6 +10389,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         BtnTanpaKTP.addActionListener(e->isiNikSementara());
         FormInput.add(BtnTanpaKTP);
         BtnTanpaKTP.setBounds(237,40,85,22);
+        pasangTutorialNIK();
         aturTanpaKTP(!TKtp.getText().trim().matches("\\d{16}"));
         notifPetunjukNIK();
         TKtp.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
