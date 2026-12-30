@@ -88,6 +88,8 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
     public RMPenilaianAwalMedisHemodialisa(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,Suhu);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,Suhu,BB,TB,Alergi);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -4378,6 +4380,15 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,Suhu,BB,TB,Alergi);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "Suhu (\u00b0C)",Suhu
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox Alergi;
     private widget.ComboBox Anamnesis;
@@ -5033,6 +5044,7 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_medis_hemodialisa","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,anamnesis=?,hubungan=?,ruangan=?,alergi=?,nyeri=?,status_nutrisi=?,hipertensi=?,keterangan_hipertensi=?,diabetes=?,"+
                 "keterangan_diabetes=?,batu_saluran_kemih=?,keterangan_batu_saluran_kemih=?,operasi_saluran_kemih=?,keterangan_operasi_saluran_kemih=?,infeksi_saluran_kemih=?,keterangan_infeksi_saluran_kemih=?,bengkak_seluruh_tubuh=?,"+
                 "keterangan_bengkak_seluruh_tubuh=?,urin_berdarah=?,keterangan_urin_berdarah=?,penyakit_ginjal_laom=?,keterangan_penyakit_ginjal_laom=?,penyakit_lain=?,keterangan_penyakit_lain=?,konsumsi_obat_nefro=?,"+
@@ -5158,6 +5170,7 @@ public final class RMPenilaianAwalMedisHemodialisa extends javax.swing.JDialog {
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("penilaian_medis_hemodialisa","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','',''","Data",89,new String[]{
             TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),AsalRuangan.getText(),Alergi.getText(),Nyeri.getSelectedItem().toString(), 
             StatusNutrisi.getText(),Hipertensi.getSelectedItem().toString(),KeteranganHipertensi.getText(),DiabetesMelitus.getSelectedItem().toString(),KeteranganDiabetesMelitus.getText(),BatuSaluranKemih.getSelectedItem().toString(),KeteranganBatuSaluranKemih.getText(),

@@ -384,6 +384,11 @@ public final class DlgIGD extends javax.swing.JDialog {
     public DlgIGD(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        addComponentListener(new java.awt.event.ComponentAdapter(){
+            @Override public void componentShown(java.awt.event.ComponentEvent e){
+                fungsi.NikSementara.tampilkanPengingat(DlgIGD.this); // pengingat pasien dengan NIK sementara (tanpa KTP)
+            }
+        });
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         initIGD();

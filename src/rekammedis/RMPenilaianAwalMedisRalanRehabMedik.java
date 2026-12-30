@@ -87,6 +87,8 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     public RMPenilaianAwalMedisRalanRehabMedik(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,BB,Alergi);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -1922,6 +1924,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
         }else if(RPD.getText().trim().equals("")){
             Valid.textKosong(RPD,"Riwayat Penyakit Dahulu");
         }else{
+            if(!cekWajibTTV()){return;}
             if(Sequel.menyimpantf("penilaian_medis_ralan_rehab_medik","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",48,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                     KeluhanUtama.getText(),RPS.getText(),RPD.getText(),Alergi.getText(),Kesadaran.getSelectedItem().toString(),Nyeri.getSelectedItem().toString(),SkalaNyeri.getSelectedItem().toString(),TD.getText(),
@@ -3115,6 +3118,16 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,BB,Alergi);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.ComboBox Abdomen;
     private widget.TextBox Akupuntur;
@@ -3582,6 +3595,7 @@ public final class RMPenilaianAwalMedisRalanRehabMedik extends javax.swing.JDial
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_medis_ralan_rehab_medik","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,anamnesis=?,hubungan=?,keluhan_utama=?,rps=?,rpd=?,alergi=?,kesadaran=?,nyeri=?,skala_nyeri=?,td=?,nadi=?,suhu=?,rr=?,bb=?,"+
                 "kepala=?,keterangan_kepala=?,thoraks=?,keterangan_thoraks=?,abdomen=?,keterangan_abdomen=?,ekstremitas=?,keterangan_ekstremitas=?,columna=?,keterangan_columna=?,muskulos=?,keterangan_muskulos=?,lainnya=?,resiko_jatuh=?,resiko_nutrisional=?,kebutuhan_fungsional=?,diagnosa_medis=?,diagnosa_fungsi=?,penunjang_lain=?,"+
                 "fisio=?,okupasi=?,wicara=?,akupuntur=?,tatalain=?,frekuensi_terapi=?,fisioterapi=?,terapi_okupasi=?,terapi_wicara=?,terapi_akupuntur=?,terapi_lainnya=?,edukasi=?",49,new String[]{

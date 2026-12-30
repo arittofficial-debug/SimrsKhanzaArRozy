@@ -1043,6 +1043,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPenilaian.setDocument(new batasInput((int)2000).getKata(TPenilaian));    
         TInstruksi.setDocument(new batasInput((int)2000).getKata(TInstruksi));     
         TAlergi.setDocument(new batasInput((int)80).getKata(TAlergi));        
+        fungsi.AutoCompleteAlergi.pasang(TAlergi);
+        fungsi.WajibIsi.tandai(TSuhu,TTensi,TRespirasi,TNadi,SpO2,TGCS);
+        fungsi.WajibIsi.pasangKosongkanStrip(TSuhu,TTensi,TBerat,TTinggi,TRespirasi,TNadi,SpO2,TGCS,TAlergi);
         TCari.setDocument(new batasInput((int)100).getKata(TCari));       
         TGCS.setDocument(new batasInput((byte)10).getKata(TGCS));
         TTinggi.setDocument(new batasInput((byte)5).getKata(TTinggi));
@@ -8755,6 +8758,7 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         }else{
             switch (TabRawat.getSelectedIndex()) {
                 case 3:
+                    if(!cekWajibPemeriksaan()){break;}
                     if(KdPeg.getText().trim().equals("")||TPegawai.getText().trim().equals("")){
                             Valid.textKosong(KdPeg,"Dokter/Paramedis masih kosong...!!");
                     }else if((!TKeluhan.getText().trim().equals(""))||(!TPemeriksaan.getText().trim().equals(""))||(!TSuhu.getText().trim().equals(""))||
@@ -14198,6 +14202,14 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         });
     }
 
+    private boolean cekWajibPemeriksaan(){
+        fungsi.WajibIsi.kosongkanStrip(TSuhu,TTensi,TBerat,TTinggi,TRespirasi,TNadi,SpO2,TGCS,TAlergi);
+        return fungsi.WajibIsi.cek(
+            "Suhu (\u00b0C)",TSuhu,"Tensi (mmHg)",TTensi,
+            "RR (/menit)",TRespirasi,"Nadi (/menit)",TNadi,"SpO2 (%)",SpO2,"GCS (E,V,M)",TGCS
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button Btn5Soap;
     private widget.Button BtnSoapS;
@@ -18507,6 +18519,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 }  
                 break;
             case 3:
+                if(!cekWajibPemeriksaan()){break;}
                 if((!TKeluhan.getText().trim().equals(""))||(!TPemeriksaan.getText().trim().equals(""))||(!TSuhu.getText().trim().equals(""))||
                         (!TTensi.getText().trim().equals(""))||(!TAlergi.getText().trim().equals(""))||(!TTinggi.getText().trim().equals(""))||
                         (!TBerat.getText().trim().equals(""))||(!TRespirasi.getText().trim().equals(""))||(!TNadi.getText().trim().equals(""))||

@@ -103,6 +103,8 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
     public RMPenilaianAwalKeperawatanIntensifAnak(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu,SPO2);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,SPO2,BB,TB,Alergi);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
 
@@ -11146,6 +11148,17 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,SPO2,BB,TB,Alergi);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,
+            "SpO2 (%)",SPO2
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox ASISampai;
     private widget.TextBox Abdomen;
@@ -12857,6 +12870,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_awal_keperawatan_intensif_anak","no_rawat=?","no_rawat=?,tanggal=?,nip=?,kd_dokter=?,cara_masuk=?,keterangan_cara_masuk=?,informasi=?,ket_informasi=?,diagnosis_medis=?,kondisi_tiba=?,"+
                 "keterangan_kondisi_tiba=?,kasus_trauma=?,keterangan_kasus_trauma=?,keluhan_utama=?,lama_keluhan=?,riwayat_penyakit_sekarang=?,rpd_asma=?,rpd_kejang_epilepsi=?,rpd_jantung_bawaan=?,rpd_tbc=?,rpd_thalasemia=?,"+
                 "rpd_diare=?,rpd_dbd=?,rpd_lainnya=?,pernah_dirawat=?,dirawat_kapan=?,dirawat_dimana=?,dirawat_sakit_apa=?,riwayat_operasi=?,riwayat_transfusi=?,reaksi_transfusi=?,obat_saat_ini=?,alergi=?,rpk_asma=?,"+
@@ -13188,6 +13202,7 @@ public final class RMPenilaianAwalKeperawatanIntensifAnak extends javax.swing.JD
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("penilaian_awal_keperawatan_intensif_anak","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,"+
                 "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',"+
                 "'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",220,new String[]{

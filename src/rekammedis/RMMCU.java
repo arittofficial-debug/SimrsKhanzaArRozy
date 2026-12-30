@@ -89,6 +89,8 @@ public final class RMMCU extends javax.swing.JDialog {
     public RMMCU(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,BB,TB);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -5397,6 +5399,16 @@ public final class RMMCU extends javax.swing.JDialog {
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,BB,TB);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextArea AbiKakiKanan;
     private widget.TextArea AbiKakiKiri;
@@ -6152,6 +6164,7 @@ public final class RMMCU extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_mcu","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,informasi=?,rps=?,rpk=?,rpd=?,alergi=?,keadaan=?,kesadaran=?,td=?,nadi=?,rr=?,tb=?,bb=?,suhu=?,bmi=?,kasifikasi_bmi=?,lingkar_pinggang=?,risiko_lingkar_pinggang=?,submandibula=?,"+
                 "axilla=?,supraklavikula=?,leher=?,inguinal=?,oedema=?,sinus_frontalis=?,sinus_maxilaris=?,rambut=?,palpebra=?,sklera=?,cornea=?,buta_warna=?,konjungtiva=?,lensa=?,pupil=?,menggunakan_kacamata=?,visus=?,luas_lapang_pandang=?,keterangan_luas_lapang_pandang=?,"+
                 "lubang_telinga=?,daun_telinga=?,selaput_pendengaran=?,proc_mastoideus=?,septum_nasi=?,lubang_hidung=?,sinus=?,bibir=?,gusi=?,gigi=?,caries=?,lidah=?,faring=?,tonsil=?,kelenjar_limfe=?,kelenjar_gondok=?,gerakan_dada=?,vocal_femitus=?,perkusi_dada=?,bunyi_napas=?,"+
@@ -6285,6 +6298,7 @@ public final class RMMCU extends javax.swing.JDialog {
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("penilaian_mcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",101,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Informasi.getSelectedItem().toString(),RiwayatPenyakitSekarang.getText(),RiwayatPenyakitKeluarga.getText(), 
                 RiwayatPenyakitDahulu.getText(),RiwayatAlergiMakanan.getText(),KeadaanUmum.getSelectedItem().toString(),Kesadaran.getSelectedItem().toString(),TD.getText(),Nadi.getText(),RR.getText(),TB.getText(),BB.getText(),Suhu.getText(),IMT.getText(),KlasifikasiIMT.getText(),

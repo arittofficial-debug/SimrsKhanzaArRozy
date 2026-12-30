@@ -99,6 +99,8 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
     public RMPenilaianAwalKeperawatanRanapNeonatus(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(FisikTD,FisikRR,FisikSuhu,FisikSPO);
+        fungsi.WajibIsi.pasangKosongkanStrip(FisikTD,FisikHR,FisikRR,FisikSuhu,FisikSPO,FisikGCS,FisikBB,FisikTB);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -9927,6 +9929,16 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(FisikTD,FisikHR,FisikRR,FisikSuhu,FisikSPO,FisikGCS,FisikBB,FisikTB);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",FisikTD,
+            "RR (x/menit)",FisikRR,
+            "Suhu (\u00b0C)",FisikSuhu,
+            "SpO2 (%)",FisikSPO
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.ComboBox Abdomen;
     private widget.TextBox Agama;
@@ -11351,6 +11363,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_awal_keperawatan_ranap_neonatus","no_rawat=?","no_rawat=?,tanggal=?,asal_pasien=?,cara_masuk=?,diperoleh_dari=?,hubungan_dengan_pasien=?,keluhan_utama=?,prenatal_g=?,prenatal_p=?,prenatal_a=?,prenatal_uk=?,prenatal_riwayat_penyakit_ibu=?,prenatal_riwayat_penyakit_ibu_keterangan=?,prenatal_riwayat_pengobatan_ibu_selama_hamil=?,prenatal_pernah_dirawat=?,prenatal_pernah_dirawat_keterangan=?,prenatal_status_gizi_ibu=?,intranatal_g=?,intranatal_p=?,intranatal_a=?,intranatal_kondisi_lahir=?,intranatal_cara_persalinan=?,intranatal_cara_persalinan_keterangan=?,intranatal_apgar=?,"+
                 "intranatal_letak=?,intranatal_tali_pusat=?,intranatal_ketuban=?,intranatal_bb=?,intranatal_pb=?,intranatal_lk=?,intranatal_ld=?,intranatal_lp=?,risiko_infeksi_mayor=?,risiko_infeksi_mayor_keterangan=?,risiko_infeksi_minor=?,risiko_infeksi_minor_keterangan=?,kebutuhan_biologis_nutrisi=?,kebutuhan_biologis_nutrisi_keterangan=?,kebutuhan_biologis_nutrisi_frekuensi=?,kebutuhan_biologis_nutrisi_kali=?,kebutuhan_biologis_bak=?,kebutuhan_biologis_bak_keterangan=?,kebutuhan_biologis_bab=?,kebutuhan_biologis_bab_keterangan=?,alergi_obat=?,alergi_obat_keterangan=?,alergi_obat_reaksi=?,alergi_makanan=?,"+
                 "alergi_makanan_keterangan=?,alergi_makanan_reaksi=?,alergi_lainnya=?,alergi_lainnya_keterangan=?,alergi_lainnya_reaksi=?,riwayat_penyakit_keluarga=?,riwayat_penyakit_keluarga_keterangan=?,riwayat_imunisasi=?,riwayat_imunisasi_keterangan=?,riwayat_tranfusi_darah=?,riwayat_tranfusi_darah_keterangan=?,riwayat_tranfusi_darah_reaksi=?,riwayat_tranfusi_darah_reaksi_keterangan=?,kebiasan_ibu_obat_diminum=?,kebiasan_ibu_obat_diminum_keterangan=?,kebiasan_ibu_narkoba=?,kebiasan_ibu_narkoba_keterangan=?,kebiasan_ibu_merokok=?,kebiasan_ibu_merokok_keterangan=?,kebiasan_ibu_alkohol=?,kebiasan_ibu_alkohol_keterangan=?,"+
@@ -11891,6 +11904,7 @@ public final class RMPenilaianAwalKeperawatanRanapNeonatus extends javax.swing.J
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("penilaian_awal_keperawatan_ranap_neonatus","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",236,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),AsalPasien.getSelectedItem().toString(),CaraMasuk.getSelectedItem().toString(),DiperolehDari.getText(),HubunganDenganPasien.getText(),KeluhanUtama.getText(),PrenatalG.getText(),PrenatalP.getText(),PrenatalA.getText(),PrenatalUK.getText(),RiwayatPenyakitIbu.getSelectedItem().toString(),KeteranganRiwayatPenyakitIbu.getText(),RiwayatPengobatanIbu.getText(),PernahDirawat.getSelectedItem().toString(),KeteranganPernahDirawat.getText(),StatusGiziIbu.getSelectedItem().toString(),
                 IntranatalG.getText(),IntranatalP.getText(),IntranatalA.getText(),KondisiSaatLahir.getText(),CaraPersalinan.getSelectedItem().toString(),KeteranganCaraPersalinan.getText(),ApgarScore.getText(),IntranatalLetak.getText(),TaliPusat.getSelectedItem().toString(),Ketuban.getSelectedItem().toString(),AntoBB.getText(),AntoPB.getText(),AntoLK.getText(),AntoLD.getText(),AntoLP.getText(),RisikoInfeksiMayor.getSelectedItem().toString(),KeteranganRisikoInfeksiMayor.getText(),RisikoInfeksiMinor.getSelectedItem().toString(),KeteranganRisikoInfeksiMinor.getText(),Nutrisi.getSelectedItem().toString(),

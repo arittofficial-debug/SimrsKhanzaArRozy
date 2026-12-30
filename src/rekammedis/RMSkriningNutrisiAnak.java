@@ -92,6 +92,8 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
     public RMSkriningNutrisiAnak(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,HR,RR,Suhu,SpO2);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,HR,RR,Suhu,SpO2,BB,Alergi);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         this.setLocation(8,1);
@@ -1397,6 +1399,7 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
         }else if(SpO2.getText().trim().equals("")){
             Valid.textKosong(SpO2,"SpO2");
         }else{
+            if(!cekWajibTTV()){return;}
             if(Sequel.menyimpantf("skrining_nutrisi_anak","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','',''","Data",23,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),BB.getText(),TBPB.getText(),SpO2.getText(),Alergi.getText(),SG1.getSelectedItem().toString(),
@@ -2323,6 +2326,17 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,HR,RR,Suhu,SpO2,BB,Alergi);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",HR,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,
+            "SpO2 (%)",SpO2
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox Alergi;
     private widget.TextBox BB;
@@ -2690,6 +2704,7 @@ public final class RMSkriningNutrisiAnak extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         Sequel.mengedit("skrining_nutrisi_anak","no_rawat=?","no_rawat=?,tanggal=?,td=?,hr=?,rr=?,suhu=?,bb=?,tbpb=?,spo2=?,alergi=?,sg1=?,nilai1=?,sg2=?,"+
                 "nilai2=?,sg3=?,nilai3=?,sg4=?,nilai4=?,total_hasil=?,skor_nutrisi=?,diketahui_dietisien=?,keterangan_diketahui_dietisien=?,nip=?",24,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),

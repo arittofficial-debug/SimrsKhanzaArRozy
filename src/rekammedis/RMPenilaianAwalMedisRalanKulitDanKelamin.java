@@ -88,6 +88,8 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
     public RMPenilaianAwalMedisRalanKulitDanKelamin(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu,GCS);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,GCS,BB);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
               
@@ -2550,6 +2552,17 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,GCS,BB);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,
+            "GCS (E,V,M)",GCS
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.ComboBox Anamnesis;
     private widget.TextBox BB;
@@ -2910,6 +2923,7 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_medis_ralan_kulitdankelamin","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,anamnesis=?,hubungan=?,keluhan_utama=?,rps=?,rpd=?,rpo=?,rpk=?,kesadaran=?,status=?,td=?,nadi=?,suhu=?,rr=?,bb=?,nyeri=?,gcs=?,statusderma=?,pemeriksaan=?,diagnosis=?,diagnosis2=?,permasalahan=?,terapi=?,tindakan=?,edukasi=?",28,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),KeluhanUtama.getText(),RPS.getText(),RPD.getText(),RPO.getText(),RPK.getText(),Kesadaran.getSelectedItem().toString(),StatusNutrisi.getSelectedItem().toString(),TD.getText(),Nadi.getText(),
                 Suhu.getText(),RR.getText(),BB.getText(),Nyeri.getText(),GCS.getText(),
@@ -2953,6 +2967,7 @@ public final class RMPenilaianAwalMedisRalanKulitDanKelamin extends javax.swing.
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("penilaian_medis_ralan_kulitdankelamin","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",27,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                 KeluhanUtama.getText(),RPS.getText(),RPD.getText(),RPO.getText(),RPK.getText(),Kesadaran.getSelectedItem().toString(),StatusNutrisi.getSelectedItem().toString(),TD.getText(),Nadi.getText(),Suhu.getText(),RR.getText(),BB.getText(),Nyeri.getText(),GCS.getText(),

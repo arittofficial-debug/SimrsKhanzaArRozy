@@ -199,6 +199,9 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         RPD.setDocument(new batasInput((int)1000).getKata(RPD));
         RPO.setDocument(new batasInput((int)1000).getKata(RPO));
         Alergi.setDocument(new batasInput((int)80).getKata(Alergi));
+        fungsi.AutoCompleteAlergi.pasang(Alergi);
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu,SPO,GCS);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,SPO,GCS,BB,TB,Alergi);
         GCS.setDocument(new batasInput((byte)10).getKata(GCS));
         TD.setDocument(new batasInput((byte)8).getKata(TD));
         Nadi.setDocument(new batasInput((byte)5).getKata(Nadi));
@@ -1712,6 +1715,8 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             Valid.textKosong(RPD,"Riwayat Penyakit Dahulu");
         }else if(RPO.getText().trim().equals("")){
             Valid.textKosong(RPO,"Riwayat Pengunaan obat");
+        }else if(!cekWajibPemeriksaan()){
+            // pesan kolom wajib sudah ditampilkan
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -1786,6 +1791,8 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             Valid.textKosong(RPD,"Riwayat Penyakit Dahulu");
         }else if(RPO.getText().trim().equals("")){
             Valid.textKosong(RPO,"Riwayat Pengunaan obat");
+        }else if(!cekWajibPemeriksaan()){
+            // pesan kolom wajib sudah ditampilkan
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -2763,6 +2770,14 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             });
             dialog.setVisible(true);
         });
+    }
+
+    private boolean cekWajibPemeriksaan(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,SPO,GCS,BB,TB,Alergi);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,"Nadi (x/menit)",Nadi,"RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,"SpO2 (%)",SPO,"GCS (E,V,M)",GCS
+        );
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

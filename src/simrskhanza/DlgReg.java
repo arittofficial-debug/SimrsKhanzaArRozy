@@ -425,6 +425,11 @@ public final class DlgReg extends javax.swing.JDialog {
     public DlgReg(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        addComponentListener(new java.awt.event.ComponentAdapter(){
+            @Override public void componentShown(java.awt.event.ComponentEvent e){
+                fungsi.NikSementara.tampilkanPengingat(DlgReg.this); // pengingat pasien dengan NIK sementara (tanpa KTP)
+            }
+        });
         initCatatanPetugas();
         infoPasien = new DlgInfoPasien(parent, false);
         WindowURLSertisign.setSize(570,100);

@@ -69,6 +69,8 @@ public final class RMDataCatatanObservasiCHBP extends javax.swing.JDialog {
     public RMDataCatatanObservasiCHBP(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,Suhu);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,Suhu);
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -1458,6 +1460,15 @@ public final class RMDataCatatanObservasiCHBP extends javax.swing.JDialog {
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,Suhu);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "Suhu (\u00b0C)",Suhu
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
@@ -1760,6 +1771,7 @@ public final class RMDataCatatanObservasiCHBP extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("catatan_observasi_chbp","tgl_perawatan=? and jam_rawat=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_rawat=?,td=?,hr=?,suhu=?,djj=?,"+
             "his=?,ppv=?,keterangan=?,nip=?",14,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),TD.getText(),Nadi.getText(),Suhu.getText(),
@@ -1800,6 +1812,7 @@ public final class RMDataCatatanObservasiCHBP extends javax.swing.JDialog {
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("catatan_observasi_chbp","?,?,?,?,?,?,?,?,?,?,?,'','','','','','','',''","Data",11,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             TD.getText(),Nadi.getText(),Suhu.getText(),DJJ.getText(),HIS.getText(),PPV.getText(),Keterangan.getText(),KdPetugas.getText()

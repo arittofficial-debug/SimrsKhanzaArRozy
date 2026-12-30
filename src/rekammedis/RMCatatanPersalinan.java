@@ -89,6 +89,8 @@ public final class RMCatatanPersalinan extends javax.swing.JDialog {
     public RMCatatanPersalinan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,BB);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -3185,6 +3187,16 @@ public final class RMCatatanPersalinan extends javax.swing.JDialog {
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,BB);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.ComboBox Anak;
     private widget.TextBox ApgarScore;
@@ -3589,6 +3601,7 @@ public final class RMCatatanPersalinan extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("catatan_persalinan","no_rawat=?","no_rawat=?,mulai=?,selesai=?,kd_dokter=?,nip=?,catatan=?,waktu_persalinan_kala_1=?,"+
                 "waktu_persalinan_kala_2=?,waktu_persalinan_kala_3=?,waktu_persalinan_jumlah=?,perineum=?,jahitan_luar_1=?,jahitan_luar_2=?,jahitan_dalam_1=?,"+
                 "jahitan_dalam_2=?,anak=?,status_lahir=?,apgar_score=?,bb=?,pb=?,kelainan=?,ketuban=?,placenta=?,ukuran=?,tali_pusat=?,insertio=?,"+
@@ -3675,6 +3688,7 @@ public final class RMCatatanPersalinan extends javax.swing.JDialog {
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("catatan_persalinan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",39,new String[]{
                 TNoRw.getText(),Valid.SetTgl(WaktuMulai.getSelectedItem()+"")+" "+WaktuMulai.getSelectedItem().toString().substring(11,19),
                 Valid.SetTgl(WaktuSelesai.getSelectedItem()+"")+" "+WaktuSelesai.getSelectedItem().toString().substring(11,19),

@@ -70,6 +70,8 @@ public final class RMDataCatatanObservasiRanapPostPartum extends javax.swing.JDi
     public RMDataCatatanObservasiRanapPostPartum(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,HR,RR,Suhu,SPO,GCS);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,HR,RR,Suhu,SPO,GCS);
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -1573,6 +1575,18 @@ public final class RMDataCatatanObservasiRanapPostPartum extends javax.swing.JDi
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,HR,RR,Suhu,SPO,GCS);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",HR,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,
+            "SpO2 (%)",SPO,
+            "GCS (E,V,M)",GCS
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
@@ -1893,6 +1907,7 @@ public final class RMDataCatatanObservasiRanapPostPartum extends javax.swing.JDi
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("catatan_observasi_ranap_postpartum","tgl_perawatan=? and jam_rawat=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_rawat=?,gcs=?,td=?,"+
             "hr=?,rr=?,suhu=?,spo2=?,tfu=?,kontraksi=?,perdarahan=?,keterangan=?,nip=?",17,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),GCS.getText(),
@@ -1936,6 +1951,7 @@ public final class RMDataCatatanObservasiRanapPostPartum extends javax.swing.JDi
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("catatan_observasi_ranap_postpartum","?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','',''","Data",14,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),GCS.getText(),
             TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),TFU.getText(),Kontraksi.getText(),Perdarahan.getText(),Keterangan.getText(),KdPetugas.getText()

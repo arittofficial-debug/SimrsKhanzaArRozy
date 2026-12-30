@@ -87,6 +87,8 @@ public final class RMPenilaianTerapiWicara extends javax.swing.JDialog {
     public RMPenilaianTerapiWicara(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -2291,6 +2293,7 @@ public final class RMPenilaianTerapiWicara extends javax.swing.JDialog {
         }else if(NmPetugas.getText().trim().equals("")){
             Valid.textKosong(BtnPetugas,"Petugas");
         }else{
+           if(!cekWajibTTV()){return;}
            if(Sequel.menyimpantf("penilaian_terapi_wicara","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','',''","No.Rawat",62,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),DiagnosaTerapiWicara.getText(),DiagnosaMedis.getText(),Anamnesa.getText(), 
                     Suhu.getText(),RR.getText(),Nadi.getText(),TD.getText(),KontakMata.getText(),Atensi.getText(),Perilaku.getText(),BicaraSpontan.getText(),PemahamanBahasa.getText(),Pengujaran.getText(),Membaca.getText(), 
@@ -3617,6 +3620,16 @@ public final class RMPenilaianTerapiWicara extends javax.swing.JDialog {
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextArea Adisi;
     private widget.TextArea Anamnesa;
@@ -4138,6 +4151,7 @@ public final class RMPenilaianTerapiWicara extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_terapi_wicara","no_rawat=?","no_rawat=?,tanggal=?,diagnosa_terapi_wicara=?,diagnosa_medis=?,anamnesa=?,suhu=?,rr=?,nadi=?,td=?,perilaku_adaptif_kontak_mata=?,perilaku_adaptif_atensi=?,"+
                 "perilaku_adaptif_perilaku=?,kemampuan_bahasa_bicara_spontan=?,kemampuan_bahasa_pemahaman_bahasa=?,kemampuan_bahasa_pengujaran=?,kemampuan_bahasa_membaca=?,kemampuan_bahasa_penamaan=?,organ_wicara_anatomis_lip=?,"+
                 "organ_wicara_anatomis_tongue=?,organ_wicara_anatomis_hard_palate=?,organ_wicara_anatomis_soft_palate=?,organ_wicara_anatomis_uvula=?,organ_wicara_anatomis_mandibula=?,organ_wicara_anatomis_maxila=?,"+

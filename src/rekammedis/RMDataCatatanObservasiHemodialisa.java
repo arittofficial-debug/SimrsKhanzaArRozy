@@ -71,6 +71,8 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
     public RMDataCatatanObservasiHemodialisa(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(Tensi,Nadi,Suhu,SpO2);
+        fungsi.WajibIsi.pasangKosongkanStrip(Tensi,Nadi,Suhu,SpO2);
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -1595,6 +1597,16 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(Tensi,Nadi,Suhu,SpO2);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",Tensi,
+            "Nadi (x/menit)",Nadi,
+            "Suhu (\u00b0C)",Suhu,
+            "SpO2 (%)",SpO2
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox Arteri;
     private widget.TextBox BarcodeHF;
@@ -1918,6 +1930,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("catatan_observasi_hemodialisa","tgl_perawatan=? and jam_rawat=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_rawat=?,qb=?,qd=?,tekanan_arteri=?,"+
             "tekanan_vena=?,tmp=?,ufr=?,tensi=?,nadi=?,suhu=?,spo2=?,tindakan=?,ufg=?,barcode_hf=?,nip=?",20,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
@@ -1965,6 +1978,7 @@ public final class RMDataCatatanObservasiHemodialisa extends javax.swing.JDialog
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("catatan_observasi_hemodialisa","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','',''","Data",17,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 QB.getText(),QD.getText(),Arteri.getText(),Vena.getText(),TMP.getText(),UFR.getText(),Tensi.getText(),Nadi.getText(),Suhu.getText(),

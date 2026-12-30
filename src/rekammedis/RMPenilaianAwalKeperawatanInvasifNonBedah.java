@@ -96,6 +96,8 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     public RMPenilaianAwalKeperawatanInvasifNonBedah(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu,Saturasi);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,Saturasi,BB,TB,Alergi);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -4563,6 +4565,17 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,Saturasi,BB,TB,Alergi);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,
+            "SpO2 (%)",Saturasi
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox Alergi;
     private widget.ComboBox AllenRadialisKanan;
@@ -5232,6 +5245,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_awal_keperawatan_invasif_non_bedah","no_rawat=?","no_rawat=?,tanggal=?,informasi=?,nip=?,diagnosis_medis=?,tujuan_angiografi=?,tujuan_phlebectomy=?,tujuan_dse_tee_endoskopi=?,tujuan_ptca_cath_standby_pci=?,"+
                 "tujuan_endovenous_laser=?,tujuan_lainnya=?,status_fungsional=?,keluhan_utama=?,status_psikologis=?,keterangan_status_psikologis=?,riwayat_hipertensi=?,riwayat_asma=?,riwayat_diabetes_melitus=?,riwayat_penyakit_jantung_bawaan=?,"+
                 "riwayat_penyakit_ginjal=?,riwayat_kanker=?,riwayat_operasi=?,riwayat_tuberkulosis=?,warna_sputum=?,konsistensi_sputum=?,jumlah_sputum=?,pernafasan_lainnya=?,muntah_darah=?,bab=?,urin_24_jam=?,double_antiplatelet=?,"+
@@ -5360,6 +5374,7 @@ public final class RMPenilaianAwalKeperawatanInvasifNonBedah extends javax.swing
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("penilaian_awal_keperawatan_invasif_non_bedah","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",92,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),KdPetugas.getText(),DiagnosisMedis.getText(),TujuanAngiografi.getSelectedItem().toString(),TujuanPhlebectomy.getSelectedItem().toString(),TujuanDSETEEEndoskopi.getSelectedItem().toString(),
                 TujuanPTCACathStandby.getSelectedItem().toString(),TujuanEndovenousLaser.getSelectedItem().toString(),TujuanLainnya.getText(),StatusFungsional.getSelectedItem().toString(),KeluhanUtama.getText(),StatusPsikologis.getSelectedItem().toString(),KetStatusPsikologis.getText(),RiwayatHipertensi.getSelectedItem().toString(),RiwayatAsma.getSelectedItem().toString(),

@@ -475,6 +475,7 @@ public class DlgPasien extends javax.swing.JDialog {
         TNm.setDocument(new batasInput((byte)40).getKata(TNm));
         NmIbu.setDocument(new batasInput((byte)40).getKata(NmIbu));
         TKtp.setDocument(new batasInput((byte)20).getKata(TKtp));
+        pasangStatusIHS();
         Kdpnj.setDocument(new batasInput((byte)3).getKata(Kdpnj));
         TTlp.setDocument(new batasInput((int)40).getKata(TTlp));
         TTmp.setDocument(new batasInput((byte)15).getKata(TTmp));
@@ -6174,6 +6175,8 @@ private void TKtpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKtp
                 return;
             }
 
+            cekStatusIHS(nik);
+
             boolean sudahAda;
             try (PreparedStatement cekNik = koneksi.prepareStatement(
                     "SELECT COUNT(*) FROM pasien WHERE no_ktp = ?")) {
@@ -10247,6 +10250,182 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             dialog.setVisible(true);
         });
     }
+    /** Notifikasi NIK bergaya "pill": petunjuk cek data pasien dan status IHS SATUSEHAT dalam satu baris. */
+    private final class NotifNIK extends javax.swing.JLabel {
+        private java.awt.Color latar=new java.awt.Color(232,240,254),garis=new java.awt.Color(66,133,244);
+        private String info="";
+        NotifNIK(){
+            setFont(new java.awt.Font("Tahoma",1,10));
+            setOpaque(false);
+            addMouseListener(new java.awt.event.MouseAdapter(){
+                @Override public void mouseClicked(java.awt.event.MouseEvent e){
+                    if(!info.isEmpty()){
+                        JOptionPane.showMessageDialog(DlgPasien.this,info,"Informasi IHS SATUSEHAT",JOptionPane.INFORMATION_MESSAGE);
+                    }
+                }
+            });
+        }
+        @Override public void setEnabled(boolean b){ super.setEnabled(true); } // tetap berwarna walau form dinonaktifkan
+        void tampil(java.awt.Color latar,java.awt.Color garis,java.awt.Color tulisan,String teks,String info){
+            this.latar=latar; this.garis=garis; this.info=info==null?"":info;
+            setForeground(tulisan);
+            setText(teks);
+            setBorder(javax.swing.BorderFactory.createEmptyBorder(0,20,0,this.info.isEmpty()?8:24));
+            setToolTipText(this.info.isEmpty()?null:"Klik untuk informasi");
+            setCursor(java.awt.Cursor.getPredefinedCursor(this.info.isEmpty()?java.awt.Cursor.DEFAULT_CURSOR:java.awt.Cursor.HAND_CURSOR));
+            repaint();
+        }
+        @Override protected void paintComponent(java.awt.Graphics g){
+            java.awt.Graphics2D g2=(java.awt.Graphics2D)g.create();
+            g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING,java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+            int w=getWidth(),h=getHeight();
+            g2.setColor(latar);
+            g2.fillRoundRect(0,0,w-1,h-1,h,h);
+            g2.setColor(garis);
+            g2.drawRoundRect(0,0,w-1,h-1,h,h);
+            g2.fillOval(8,h/2-4,8,8);
+            if(!info.isEmpty()){
+                g2.fillOval(w-19,h/2-7,14,14);
+                g2.setColor(java.awt.Color.WHITE);
+                g2.setFont(new java.awt.Font("Tahoma",1,10));
+                java.awt.FontMetrics fm=g2.getFontMetrics();
+                g2.drawString("i",w-12-fm.stringWidth("i")/2,h/2+fm.getAscent()/2-1);
+            }
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+
+    private final NotifNIK LblStatusIHS=new NotifNIK();
+    private boolean bolehTanpaKTP=false;
+    private final javax.swing.JButton BtnTanpaKTP=new javax.swing.JButton("Tanpa KTP"){
+        // hanya aktif kalau NIK tidak ditemukan, walaupun form mengaktifkan semua isian
+        @Override public void setEnabled(boolean b){ super.setEnabled(b&&bolehTanpaKTP); }
+    };
+
+    private void aturTanpaKTP(boolean boleh){
+        bolehTanpaKTP=boleh;
+        BtnTanpaKTP.setEnabled(true);
+    }
+
+    private void isiNikSementara(){
+        if(!TKtp.isEnabled()||!TKtp.isEditable()){
+            return;
+        }
+        String lama=TKtp.getText().trim();
+        if(!lama.isEmpty()&&!fungsi.NikSementara.cek(lama)){
+            if(JOptionPane.showConfirmDialog(this,"NIK sudah terisi. Ganti dengan NIK sementara (pasien tidak membawa KTP/KK)?",
+                    "NIK Sementara",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION){
+                return;
+            }
+        }
+        TKtp.setText(fungsi.NikSementara.buat());
+        TKtp.requestFocusInWindow();
+        TKtpKeyPressed(new KeyEvent(TKtp,KeyEvent.KEY_PRESSED,System.currentTimeMillis(),0,KeyEvent.VK_ENTER,'\n'));
+    }
+    private String nikStatusIHS="";
+    private int urutCekIHS=0;
+    private final javax.swing.Timer tundaCekIHS=new javax.swing.Timer(700,e->cekIHSOtomatis());
+
+    private static final java.awt.Color BIRU_MUDA=new java.awt.Color(232,240,254),BIRU=new java.awt.Color(66,133,244),BIRU_TUA=new java.awt.Color(25,80,170);
+    private static final java.awt.Color ABU_MUDA=new java.awt.Color(241,243,244),ABU=new java.awt.Color(160,165,170),ABU_TUA=new java.awt.Color(80,85,90);
+    private static final java.awt.Color HIJAU_MUDA=new java.awt.Color(230,246,234),HIJAU=new java.awt.Color(52,168,83),HIJAU_TUA=new java.awt.Color(20,110,45);
+    private static final java.awt.Color ORANYE_MUDA=new java.awt.Color(254,243,224),ORANYE=new java.awt.Color(245,124,0),ORANYE_TUA=new java.awt.Color(165,75,0);
+    private static final java.awt.Color MERAH_MUDA=new java.awt.Color(253,234,234),MERAH=new java.awt.Color(217,48,37),MERAH_TUA=new java.awt.Color(165,20,20);
+
+    private void cekIHSOtomatis(){
+        String n=TKtp.getText().trim();
+        if(n.matches("\\d{16}")&&!n.equals(nikStatusIHS)){
+            cekStatusIHS(n);
+        }
+    }
+
+    private void pasangStatusIHS(){
+        LblStatusIHS.setName("LblStatusIHS");
+        FormInput.add(LblStatusIHS);
+        LblStatusIHS.setBounds(218,10,229,23);
+        // petunjuk lama digabung ke notifikasi di sebelah NIK
+        jLabel48.setVisible(false);
+        jLabel3.setVisible(false);
+        tundaCekIHS.setRepeats(false);
+        BtnTanpaKTP.setFont(new java.awt.Font("Tahoma",1,10));
+        BtnTanpaKTP.setMargin(new java.awt.Insets(0,4,0,4));
+        BtnTanpaKTP.setFocusable(false);
+        BtnTanpaKTP.setToolTipText("Pasien tidak membawa KTP/KK: isi NIK sementara 16 angka");
+        BtnTanpaKTP.setName("BtnTanpaKTP");
+        BtnTanpaKTP.addActionListener(e->isiNikSementara());
+        FormInput.add(BtnTanpaKTP);
+        BtnTanpaKTP.setBounds(237,40,85,22);
+        aturTanpaKTP(!TKtp.getText().trim().matches("\\d{16}"));
+        notifPetunjukNIK();
+        TKtp.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+            @Override public void insertUpdate(javax.swing.event.DocumentEvent e){ nikBerubah(); }
+            @Override public void removeUpdate(javax.swing.event.DocumentEvent e){ nikBerubah(); }
+            @Override public void changedUpdate(javax.swing.event.DocumentEvent e){ nikBerubah(); }
+        });
+    }
+
+    private void notifPetunjukNIK(){
+        LblStatusIHS.tampil(BIRU_MUDA,BIRU,BIRU_TUA,"Cek data pasien: isi NIK lalu Enter","");
+    }
+
+    private void nikBerubah(){
+        if(!TKtp.getText().trim().equals(nikStatusIHS)){
+            nikStatusIHS="";
+            urutCekIHS++;
+            notifPetunjukNIK();
+            aturTanpaKTP(!TKtp.getText().trim().matches("\\d{16}")); // NIK kosong/tidak valid: boleh pakai NIK sementara
+            tundaCekIHS.restart();
+        }
+    }
+
+    private void cekStatusIHS(final String nik){
+        final int urut=++urutCekIHS;
+        nikStatusIHS=nik;
+        aturTanpaKTP(false);
+        if(fungsi.NikSementara.cek(nik)){
+            LblStatusIHS.tampil(ORANYE_MUDA,ORANYE,ORANYE_TUA,"NIK sementara (tanpa KTP)",
+                "Pasien belum membawa KTP/KK. NIK ini sementara, dibuat "
+                +fungsi.NikSementara.waktu(nik).format(java.time.format.DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm"))+".\n"
+                +"Setelah pasien membawa KTP/KK, edit NIK dengan NIK asli.\n"
+                +"IHS SATUSEHAT belum bisa dicek. Silakan hubungi RM untuk pendaftaran IHS.");
+            return;
+        }
+        LblStatusIHS.tampil(ABU_MUDA,ABU,ABU_TUA,"Mengecek IHS SATUSEHAT...","");
+        new javax.swing.SwingWorker<bridging.SatuSehatCekIHS.Hasil,Void>(){
+            @Override
+            protected bridging.SatuSehatCekIHS.Hasil doInBackground(){
+                return bridging.SatuSehatCekIHS.cekNIK(nik);
+            }
+            @Override
+            protected void done(){
+                if(urut!=urutCekIHS||!TKtp.getText().trim().equals(nik)){
+                    return;
+                }
+                bridging.SatuSehatCekIHS.Hasil h;
+                try{
+                    h=get();
+                }catch(Exception e){
+                    h=null;
+                }
+                aturTanpaKTP(h!=null&&(bridging.SatuSehatCekIHS.BELUM_TERDAFTAR.equals(h.status)
+                        ||bridging.SatuSehatCekIHS.NIK_TIDAK_VALID.equals(h.status)));
+                if(h!=null&&bridging.SatuSehatCekIHS.TERDAFTAR.equals(h.status)){
+                    LblStatusIHS.tampil(HIJAU_MUDA,HIJAU,HIJAU_TUA,"Terdaftar IHS : "+h.ihs,"");
+                }else if(h!=null&&bridging.SatuSehatCekIHS.BELUM_TERDAFTAR.equals(h.status)){
+                    LblStatusIHS.tampil(ORANYE_MUDA,ORANYE,ORANYE_TUA,"Belum terdaftar IHS SATUSEHAT",
+                        "NIK pasien ini belum terdaftar IHS di SATUSEHAT.\nSilakan hubungi RM untuk pendaftaran IHS.");
+                }else if(h!=null&&bridging.SatuSehatCekIHS.NIK_TIDAK_VALID.equals(h.status)){
+                    LblStatusIHS.tampil(MERAH_MUDA,MERAH,MERAH_TUA,"NIK bukan 16 angka",
+                        "NIK harus 16 angka sesuai KTP/KK, sehingga IHS belum bisa dicek.\nPeriksa kembali NIK, lalu silakan hubungi RM untuk pendaftaran IHS.");
+                }else{
+                    LblStatusIHS.tampil(MERAH_MUDA,MERAH,MERAH_TUA,"Gagal cek IHS SATUSEHAT",
+                        "Status IHS gagal dicek ke SATUSEHAT"+(h==null?"":" ("+h.pesan+")")+".\nCoba tekan Enter di kolom NIK lagi.\nJika pasien belum punya IHS, silakan hubungi RM untuk pendaftaran IHS.");
+                }
+            }
+        }.execute();
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.TextBox Alamat;
     private widget.TextBox AlamatPj;

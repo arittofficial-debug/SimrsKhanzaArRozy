@@ -82,6 +82,8 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
     public RMPenilaianAwalMedisRalanUrologi(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,BB,TB,Alergi);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -3071,6 +3073,16 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,BB,TB,Alergi);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.ComboBox Abdomen;
     private widget.TextBox Alergi;
@@ -3512,6 +3524,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_medis_ralan_urologi","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,anamnesis=?,hubungan=?,keluhan_utama=?,rps=?,rpk=?,rpd=?,rpo=?,riwayat_kebiasaan=?,riwayat_operasi_urologi=?,alergi=?,"+
                 "td=?,bb=?,tb=?,suhu=?,nadi=?,rr=?,keadaan_umum=?,nyeri=?,status_nutrisi=?,thoraks=?,keterangan_thoraks=?,abdomen=?,keterangan_abdomen=?,ekstrimitas=?,keterangan_ekstrimitas=?,nyeri_ketok_cva=?,genitalia_eksternal=?,"+
                 "colok_dubur=?,lainnya=?,urinalisis=?,darah=?,usg_urologi=?,radiologi=?,penunjang_lain=?,diagnosis=?,diagnosis2=?,permasalahan=?,terapi=?,tindakan=?,edukasi=?",44,new String[]{
@@ -3579,6 +3592,7 @@ public final class RMPenilaianAwalMedisRalanUrologi extends javax.swing.JDialog 
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("penilaian_medis_ralan_urologi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",43,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                 KeluhanUtama.getText(),RPS.getText(),RPK.getText(),RPD.getText(),RPO.getText(),RiwayatKebiasaan.getText(),RiwayatOperasiUrologi.getText(),Alergi.getText(),TD.getText(),BB.getText(),TB.getText(),

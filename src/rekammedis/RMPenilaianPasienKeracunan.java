@@ -87,6 +87,8 @@ public final class RMPenilaianPasienKeracunan extends javax.swing.JDialog {
     public RMPenilaianPasienKeracunan(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,Nadi,RR,Suhu,SPO);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,Nadi,RR,Suhu,SPO);
         WindowURLSertisign.setSize(570,100);
         WindowPhrase.setSize(320,100);
         
@@ -1560,6 +1562,7 @@ public final class RMPenilaianPasienKeracunan extends javax.swing.JDialog {
         }else if(Diagnosa.getText().trim().equals("")){
             Valid.textKosong(Diagnosa,"Diagnosa");
         }else{
+            if(!cekWajibTTV()){return;}
             if(Sequel.menyimpantf("penilaian_pasien_keracunan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'','','','','','','','','','','','','','','','','','','','','','','',''","No.Rawat",33,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
                     TempatKejadian.getSelectedItem().toString(),KeteranganTempatKejadian.getText(),KeluhanSaatIni.getText(),RiwayatPenyakitSatIni.getText(),Hamil.getSelectedItem().toString(),Menyusui.getSelectedItem().toString(), 
@@ -2575,6 +2578,17 @@ public final class RMPenilaianPasienKeracunan extends javax.swing.JDialog {
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,Nadi,RR,Suhu,SPO);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",Nadi,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,
+            "SpO2 (%)",SPO
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.ComboBox Anamnesis;
     private widget.ComboBox BauBahan;
@@ -2943,6 +2957,7 @@ public final class RMPenilaianPasienKeracunan extends javax.swing.JDialog {
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("penilaian_pasien_keracunan","no_rawat=?","no_rawat=?,tanggal=?,kd_dokter=?,anamnesis=?,hubungan=?,tempat_kejadian=?,keterangan_tempat_kejadian=?,keluhan=?,riwayat_penyakit_sekarang=?,"+
                 "hamil=?,menyusui=?,penyebab=?,nama_bahan=?,jumlah_bahan=?,tipe_pemaparan=?,keterangan_tipe_pemaparan=?,tipe_kejadian=?,bau_bahan=?,keterangan_bau_bahan=?,pupil=?,keterangan_pupil=?,kesadaran=?,td=?,"+
                 "nadi=?,rr=?,suhu=?,spo=?,urine=?,pengobatan_sebelum_igd=?,diagnosis=?,pemeriksaan_penunjang=?,penatalaksanaan_diberikan=?,tindak_lanjut=?",34,new String[]{
