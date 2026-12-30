@@ -424,20 +424,25 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='3' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>LAPORAN KEUANGAN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -451,17 +456,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         f = new File("LaporanKeuangan.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>LAPORAN KEUANGAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -469,20 +464,25 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='3' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>LAPORAN KEUANGAN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -496,17 +496,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         f = new File("LaporanKeuangan.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>LAPORAN KEUANGAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -514,20 +504,25 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                        append("<td valign='top' colspan='3' align='center'>").
+                                            append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                            append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                            append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                            append("<font size='2' face='Tahoma'>LAPORAN KEUANGAN<br><br></font>").
+                                        append("</td>").
+                                    append("</tr>").
+                                    append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b></b></td>").
+                                    append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+Table1.getValueAt(i,2).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,0).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,1).toString()).append("</td>").
+                                            append("<td valign='top'>").append(Table1.getValueAt(i,2).toString()).append("</td>").
+                                        append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -541,17 +536,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         f = new File("LaporanKeuangan.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>LAPORAN KEUANGAN<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
                         LoadHTML.setText("");
@@ -563,9 +548,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             "\"\";\"\";\"\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+Table1.getValueAt(i,0).toString()+"\";\""+Table1.getValueAt(i,1).toString()+"\";\""+Table1.getValueAt(i,2).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(Table1.getValueAt(i,0).toString()).append("\";\"").append(Table1.getValueAt(i,1).toString()).append("\";\"").append(Table1.getValueAt(i,2).toString()).append("\"\n");
                         }
                         f = new File("LaporanKeuangan.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -1945,7 +1928,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     debkret=rs.getDouble("debkret");
                     saldoakhir=saldoawal+debkret;
                     pasiva=pasiva+saldoakhir;
-                    tabMode3.addRow(new Object[]{"",rs.getString(1)+" "+rs.getString(2),"  "+df2.format(saldoakhir)});
+                    tabMode3.addRow(new Object[]{"",rs.getString(1)+" "+rs.getString(2),"  "+df2.format(saldoakhir),rs.getString(1)});
                     try {
                         rs2=koneksi.prepareStatement(
                             "select rekening.kd_rek, rekening.nm_rek, rekening.tipe, rekening.balance, "+

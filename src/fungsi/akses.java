@@ -217,7 +217,8 @@ public final class akses {
             pembayaran_bank_mandiri=false,penilaian_ulang_nyeri=false,penilaian_terapi_wicara=false,bpjs_obat_23hari_apotek=false,pengkajian_restrain=false,
             bpjs_kunjungan_sep_apotek=false,bpjs_monitoring_klaim_apotek=false,bpjs_daftar_pelayanan_obat_apotek=false,penilaian_awal_medis_ralan_paru=false,
             catatan_keperawatan_ralan=false,catatan_persalinan=false,skor_aldrette_pasca_anestesi=false,skor_steward_pasca_anestesi=false,skor_bromage_pasca_anestesi=false,
-            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,satu_sehat_kirim_diet=false,
+            penilaian_pre_induksi=false,hasil_usg_urologi=false,hasil_usg_gynecologi=false,hasil_pemeriksaan_ekg=false,hapus_edit_sep_bpjs=false,
+            satu_sehat_kirim_diet=false,satu_sehat_kirim_nutritionorder=false,satu_sehat_mapping_penjab=false,satu_sehat_coverage=false,satu_sehat_mapping_diet=false,
             satu_sehat_mapping_obat=false,dapur_ringkasan_pembelian=false,satu_sehat_kirim_medication=false,satu_sehat_kirim_medicationrequest=false,
             penatalaksanaan_terapi_okupasi=false,satu_sehat_kirim_medicationdispense=false,hasil_usg_neonatus=false,hasil_endoskopi_faring_laring=false,
             satu_sehat_mapping_radiologi=false,satu_sehat_kirim_servicerequest_radiologi=false,hasil_endoskopi_hidung=false,satu_sehat_kirim_specimen_radiologi=false,
@@ -269,7 +270,15 @@ public final class akses {
             monitoring_tolac=false,hasil_persalinan_tolac=false,laporan_reaksi_transfusi=false,penilaian_grace_scor=false,penilaian_bishop_scor=false,profil_ringkas_rawat_jalan=false,
             hasil_usg_testis=false,hasil_usg_kepala=false,hasil_usg_mammae=false,hasil_spirometri=false,surat_pernyataan_bersedia_dirujuk=false,surat_kesediaan_menunggu_igd=false,
             penilaian_awal_medis_gigi_mulut=false,laporan_meso=false,pcra_icra_kelas_kewaspadaan=false,pcra_icra_matriks_kelas_kewaspadaan=false,pcra_icra_pengkajian_risiko_infeksi=false,
-            pcra_icra_item_monitoring=false,pcra_icra_monitoring=false,pcra_icra_item_evaluasi=false,pcra_icra_evaluasi_akhir=false,
+            pcra_icra_item_monitoring_infeksi=false,pcra_icra_monitoring_infeksi=false,pcra_icra_item_evaluasi=false,pcra_icra_evaluasi_akhir=false,
+            pcra_icra_item_monitoring_konstruksi=false,pcra_icra_monitoring_konstruksi=false,pcra_icra_item_evaluasi_konstruksi=false,pcra_icra_evaluasi_konstruksi=false,
+            pcra_icra_rekap_status_proyek=false,pcra_icra_jadwal_monitoring_konstruksi=false,pcra_icra_jadwal_monitoring_infeksi=false,pcra_icra_pengingat_monitoring_konstruksi=false,
+            pcra_icra_pengingat_monitoring_infeksi=false,pcra_icra_analisis_temuan_konstruksi=false,pcra_icra_analisis_temuan_infeksi=false,pcra_icra_rekap_kinerja_kontraktor=false,
+            pcra_icra_rekap_kepatuhan_konstruksi=false,pcra_icra_rekap_kepatuhan_infeksi=false,rekap_kepatuhan_kebersihan_tangan=false,skp_rekap_kepatuhan_petugas=false,
+            rekap_kepatuhan_bundle_hais=false,rekap_kepatuhan_audit_ppi=false,rekap_pasien_isolasi=false,penilaian_awal_keperawatan_invasif_non_bedah=false,penilaian_awal_fungsi_kognitif_moca_ina=false,
+            penilaian_awal_keperawatan_intensif_dewasa=false,master_masalah_keperawatan_intensif=false,master_rencana_keperawatan_intensif=false,penilaian_awal_keperawatan_intensif_anak=false,
+            master_masalah_keperawatan_intensif_anak=false,master_rencana_keperawatan_intensif_anak=false,penilaian_awal_keperawatan_intensif_neonatus=false,master_masalah_keperawatan_intensif_neonatus=false,
+            master_rencana_keperawatan_intensif_neonatus=false,
             konsultasi_pasien=false,jawaban_konsultasi_pasien=false;
     
     public static void setData(String user, String pass) {
@@ -1295,6 +1304,10 @@ public final class akses {
                         akses.hasil_pemeriksaan_ekg=true;
                         akses.hapus_edit_sep_bpjs=true;
                         akses.satu_sehat_kirim_diet=true;
+                        akses.satu_sehat_kirim_nutritionorder=true;
+                        akses.satu_sehat_mapping_penjab=true;
+                        akses.satu_sehat_coverage=true;
+                        akses.satu_sehat_mapping_diet=true;
                         akses.satu_sehat_mapping_obat=true;
                         akses.dapur_ringkasan_pembelian=true;
                         akses.satu_sehat_kirim_medication=true;
@@ -1530,12 +1543,42 @@ public final class akses {
                         akses.pcra_icra_kelas_kewaspadaan=true;
                         akses.pcra_icra_matriks_kelas_kewaspadaan=true;
                         akses.pcra_icra_pengkajian_risiko_infeksi=true;
-                        akses.pcra_icra_item_monitoring=true;
-                        akses.pcra_icra_monitoring=true;
+                        akses.pcra_icra_item_monitoring_infeksi=true;
+                        akses.pcra_icra_monitoring_infeksi=true;
                         akses.pcra_icra_item_evaluasi=true;
                         akses.pcra_icra_evaluasi_akhir=true;
                         akses.konsultasi_pasien=true;
                         akses.jawaban_konsultasi_pasien=true;
+                        akses.pcra_icra_item_monitoring_konstruksi=true;
+                        akses.pcra_icra_monitoring_konstruksi=true;
+                        akses.pcra_icra_item_evaluasi_konstruksi=true;
+                        akses.pcra_icra_evaluasi_konstruksi=true;
+                        akses.pcra_icra_rekap_status_proyek=true;
+                        akses.pcra_icra_jadwal_monitoring_konstruksi=true;
+                        akses.pcra_icra_jadwal_monitoring_infeksi=true;
+                        akses.pcra_icra_pengingat_monitoring_konstruksi=true;
+                        akses.pcra_icra_pengingat_monitoring_infeksi=true;
+                        akses.pcra_icra_analisis_temuan_konstruksi=true;
+                        akses.pcra_icra_analisis_temuan_infeksi=true;
+                        akses.pcra_icra_rekap_kinerja_kontraktor=true;
+                        akses.pcra_icra_rekap_kepatuhan_konstruksi=true;
+                        akses.pcra_icra_rekap_kepatuhan_infeksi=true;
+                        akses.rekap_kepatuhan_kebersihan_tangan=true;
+                        akses.skp_rekap_kepatuhan_petugas=true;
+                        akses.rekap_kepatuhan_bundle_hais=true;
+                        akses.rekap_kepatuhan_audit_ppi=true;
+                        akses.rekap_pasien_isolasi=true;
+                        akses.penilaian_awal_keperawatan_invasif_non_bedah=true;
+                        akses.penilaian_awal_fungsi_kognitif_moca_ina=true;
+                        akses.penilaian_awal_keperawatan_intensif_dewasa=true;
+                        akses.master_masalah_keperawatan_intensif=true;
+                        akses.master_rencana_keperawatan_intensif=true;
+                        akses.penilaian_awal_keperawatan_intensif_anak=true;
+                        akses.master_masalah_keperawatan_intensif_anak=true;
+                        akses.master_rencana_keperawatan_intensif_anak=true;
+                        akses.penilaian_awal_keperawatan_intensif_neonatus=true;
+                        akses.master_masalah_keperawatan_intensif_neonatus=true;
+                        akses.master_rencana_keperawatan_intensif_neonatus=true;
                     }else if(rs2.getRow()>=1){   
                         rs2.beforeFirst();
                         rs2.next();
@@ -2544,6 +2587,10 @@ public final class akses {
                         akses.hasil_pemeriksaan_ekg=rs2.getBoolean("hasil_pemeriksaan_ekg");
                         akses.hapus_edit_sep_bpjs=rs2.getBoolean("hapus_edit_sep_bpjs");
                         akses.satu_sehat_kirim_diet=rs2.getBoolean("satu_sehat_kirim_diet");
+                        akses.satu_sehat_kirim_nutritionorder=rs2.getBoolean("satu_sehat_kirim_nutritionorder");
+                        akses.satu_sehat_mapping_penjab=rs2.getBoolean("satu_sehat_mapping_penjab");
+                        akses.satu_sehat_coverage=rs2.getBoolean("satu_sehat_coverage");
+                        akses.satu_sehat_mapping_diet=rs2.getBoolean("satu_sehat_mapping_diet");
                         akses.satu_sehat_mapping_obat=rs2.getBoolean("satu_sehat_mapping_obat");
                         akses.dapur_ringkasan_pembelian=rs2.getBoolean("dapur_ringkasan_pembelian");
                         akses.satu_sehat_kirim_medication=rs2.getBoolean("satu_sehat_kirim_medication");
@@ -2779,12 +2826,42 @@ public final class akses {
                         akses.pcra_icra_kelas_kewaspadaan=rs2.getBoolean("pcra_icra_kelas_kewaspadaan");
                         akses.pcra_icra_matriks_kelas_kewaspadaan=rs2.getBoolean("pcra_icra_matriks_kelas_kewaspadaan");
                         akses.pcra_icra_pengkajian_risiko_infeksi=rs2.getBoolean("pcra_icra_pengkajian_risiko_infeksi");
-                        akses.pcra_icra_item_monitoring=rs2.getBoolean("pcra_icra_item_monitoring");
-                        akses.pcra_icra_monitoring=rs2.getBoolean("pcra_icra_monitoring");
+                        akses.pcra_icra_item_monitoring_infeksi=rs2.getBoolean("pcra_icra_item_monitoring_infeksi");
+                        akses.pcra_icra_monitoring_infeksi=rs2.getBoolean("pcra_icra_monitoring_infeksi");
                         akses.pcra_icra_item_evaluasi=rs2.getBoolean("pcra_icra_item_evaluasi");
                         akses.pcra_icra_evaluasi_akhir=rs2.getBoolean("pcra_icra_evaluasi_akhir");
                         akses.konsultasi_pasien=rs2.getBoolean("konsultasi_pasien");
                         akses.jawaban_konsultasi_pasien=rs2.getBoolean("jawaban_konsultasi_pasien");
+                        akses.pcra_icra_item_monitoring_konstruksi=rs2.getBoolean("pcra_icra_item_monitoring_konstruksi");
+                        akses.pcra_icra_monitoring_konstruksi=rs2.getBoolean("pcra_icra_monitoring_konstruksi");
+                        akses.pcra_icra_item_evaluasi_konstruksi=rs2.getBoolean("pcra_icra_item_evaluasi_konstruksi");
+                        akses.pcra_icra_evaluasi_konstruksi=rs2.getBoolean("pcra_icra_evaluasi_konstruksi");
+                        akses.pcra_icra_rekap_status_proyek=rs2.getBoolean("pcra_icra_rekap_status_proyek");
+                        akses.pcra_icra_jadwal_monitoring_konstruksi=rs2.getBoolean("pcra_icra_jadwal_monitoring_konstruksi");
+                        akses.pcra_icra_jadwal_monitoring_infeksi=rs2.getBoolean("pcra_icra_jadwal_monitoring_infeksi");
+                        akses.pcra_icra_pengingat_monitoring_konstruksi=rs2.getBoolean("pcra_icra_pengingat_monitoring_konstruksi");
+                        akses.pcra_icra_pengingat_monitoring_infeksi=rs2.getBoolean("pcra_icra_pengingat_monitoring_infeksi");
+                        akses.pcra_icra_analisis_temuan_konstruksi=rs2.getBoolean("pcra_icra_analisis_temuan_konstruksi");
+                        akses.pcra_icra_analisis_temuan_infeksi=rs2.getBoolean("pcra_icra_analisis_temuan_infeksi");
+                        akses.pcra_icra_rekap_kinerja_kontraktor=rs2.getBoolean("pcra_icra_rekap_kinerja_kontraktor");
+                        akses.pcra_icra_rekap_kepatuhan_konstruksi=rs2.getBoolean("pcra_icra_rekap_kepatuhan_konstruksi");
+                        akses.pcra_icra_rekap_kepatuhan_infeksi=rs2.getBoolean("pcra_icra_rekap_kepatuhan_infeksi");
+                        akses.rekap_kepatuhan_kebersihan_tangan=rs2.getBoolean("rekap_kepatuhan_kebersihan_tangan");
+                        akses.skp_rekap_kepatuhan_petugas=rs2.getBoolean("skp_rekap_kepatuhan_petugas");
+                        akses.rekap_kepatuhan_bundle_hais=rs2.getBoolean("rekap_kepatuhan_bundle_hais");
+                        akses.rekap_kepatuhan_audit_ppi=rs2.getBoolean("rekap_kepatuhan_audit_ppi");
+                        akses.rekap_pasien_isolasi=rs2.getBoolean("rekap_pasien_isolasi");
+                        akses.penilaian_awal_keperawatan_invasif_non_bedah=rs2.getBoolean("penilaian_awal_keperawatan_invasif_non_bedah");
+                        akses.penilaian_awal_fungsi_kognitif_moca_ina=rs2.getBoolean("penilaian_awal_fungsi_kognitif_moca_ina");
+                        akses.penilaian_awal_keperawatan_intensif_dewasa=rs2.getBoolean("penilaian_awal_keperawatan_intensif_dewasa");
+                        akses.master_masalah_keperawatan_intensif=rs2.getBoolean("master_masalah_keperawatan_intensif");
+                        akses.master_rencana_keperawatan_intensif=rs2.getBoolean("master_rencana_keperawatan_intensif");
+                        akses.penilaian_awal_keperawatan_intensif_anak=rs2.getBoolean("penilaian_awal_keperawatan_intensif_anak");
+                        akses.master_masalah_keperawatan_intensif_anak=rs2.getBoolean("master_masalah_keperawatan_intensif_anak");
+                        akses.master_rencana_keperawatan_intensif_anak=rs2.getBoolean("master_rencana_keperawatan_intensif_anak");
+                        akses.penilaian_awal_keperawatan_intensif_neonatus=rs2.getBoolean("penilaian_awal_keperawatan_intensif_neonatus");
+                        akses.master_masalah_keperawatan_intensif_neonatus=rs2.getBoolean("master_masalah_keperawatan_intensif_neonatus");
+                        akses.master_rencana_keperawatan_intensif_neonatus=rs2.getBoolean("master_rencana_keperawatan_intensif_neonatus");
                     }else if((rs.getRow()==0)&&(rs2.getRow()==0)){
                         setLogOut();
                     }
@@ -3815,6 +3892,10 @@ public final class akses {
         akses.hasil_pemeriksaan_ekg=false;
         akses.hapus_edit_sep_bpjs=false;
         akses.satu_sehat_kirim_diet=false;
+        akses.satu_sehat_kirim_nutritionorder=false;
+        akses.satu_sehat_mapping_penjab=false;
+        akses.satu_sehat_coverage=false;
+        akses.satu_sehat_mapping_diet=false;
         akses.satu_sehat_mapping_obat=false;
         akses.dapur_ringkasan_pembelian=false;
         akses.satu_sehat_kirim_medication=false;
@@ -4050,12 +4131,42 @@ public final class akses {
         akses.pcra_icra_kelas_kewaspadaan=false;
         akses.pcra_icra_matriks_kelas_kewaspadaan=false;
         akses.pcra_icra_pengkajian_risiko_infeksi=false;
-        akses.pcra_icra_item_monitoring=false;
-        akses.pcra_icra_monitoring=false;
+        akses.pcra_icra_item_monitoring_infeksi=false;
+        akses.pcra_icra_monitoring_infeksi=false;
         akses.pcra_icra_item_evaluasi=false;
         akses.pcra_icra_evaluasi_akhir=false;
                         akses.konsultasi_pasien=false;
                         akses.jawaban_konsultasi_pasien=false;
+        akses.pcra_icra_item_monitoring_konstruksi=false;
+        akses.pcra_icra_monitoring_konstruksi=false;
+        akses.pcra_icra_item_evaluasi_konstruksi=false;
+        akses.pcra_icra_evaluasi_konstruksi=false;
+        akses.pcra_icra_rekap_status_proyek=false;
+        akses.pcra_icra_jadwal_monitoring_konstruksi=false;
+        akses.pcra_icra_jadwal_monitoring_infeksi=false;
+        akses.pcra_icra_pengingat_monitoring_konstruksi=false;
+        akses.pcra_icra_pengingat_monitoring_infeksi=false;
+        akses.pcra_icra_analisis_temuan_konstruksi=false;
+        akses.pcra_icra_analisis_temuan_infeksi=false;
+        akses.pcra_icra_rekap_kinerja_kontraktor=false;
+        akses.pcra_icra_rekap_kepatuhan_konstruksi=false;
+        akses.pcra_icra_rekap_kepatuhan_infeksi=false;
+        akses.rekap_kepatuhan_kebersihan_tangan=false;
+        akses.skp_rekap_kepatuhan_petugas=false;
+        akses.rekap_kepatuhan_bundle_hais=false;
+        akses.rekap_kepatuhan_audit_ppi=false;
+        akses.rekap_pasien_isolasi=false;
+        akses.penilaian_awal_keperawatan_invasif_non_bedah=false;
+        akses.penilaian_awal_fungsi_kognitif_moca_ina=false;
+        akses.penilaian_awal_keperawatan_intensif_dewasa=false;
+        akses.master_masalah_keperawatan_intensif=false;
+        akses.master_rencana_keperawatan_intensif=false;
+        akses.penilaian_awal_keperawatan_intensif_anak=false;
+        akses.master_masalah_keperawatan_intensif_anak=false;
+        akses.master_rencana_keperawatan_intensif_anak=false;
+        akses.penilaian_awal_keperawatan_intensif_neonatus=false;
+        akses.master_masalah_keperawatan_intensif_neonatus=false;
+        akses.master_rencana_keperawatan_intensif_neonatus=false;
     }
     
     public static int getjml1() {return akses.jml1;}    
@@ -5103,6 +5214,10 @@ public final class akses {
     public static boolean gethasil_pemeriksaan_ekg(){return akses.hasil_pemeriksaan_ekg;}
     public static boolean gethapus_edit_sep_bpjs(){return akses.hapus_edit_sep_bpjs;}
     public static boolean getsatu_sehat_kirim_diet(){return akses.satu_sehat_kirim_diet;}
+    public static boolean getsatu_sehat_kirim_nutritionorder(){return akses.satu_sehat_kirim_nutritionorder;}
+    public static boolean getsatu_sehat_mapping_penjab(){return akses.satu_sehat_mapping_penjab;}
+    public static boolean getsatu_sehat_coverage(){return akses.satu_sehat_coverage;}
+    public static boolean getsatu_sehat_mapping_diet(){return akses.satu_sehat_mapping_diet;}
     public static boolean getsatu_sehat_mapping_obat(){return akses.satu_sehat_mapping_obat;}
     public static boolean getdapur_ringkasan_pembelian(){return akses.dapur_ringkasan_pembelian;}
     public static boolean getsatu_sehat_kirim_medication(){return akses.satu_sehat_kirim_medication;}
@@ -5338,10 +5453,40 @@ public final class akses {
     public static boolean getpcra_icra_kelas_kewaspadaan(){return akses.pcra_icra_kelas_kewaspadaan;}
     public static boolean getpcra_icra_matriks_kelas_kewaspadaan(){return akses.pcra_icra_matriks_kelas_kewaspadaan;}
     public static boolean getpcra_icra_pengkajian_risiko_infeksi(){return akses.pcra_icra_pengkajian_risiko_infeksi;}
-    public static boolean getpcra_icra_item_monitoring(){return akses.pcra_icra_item_monitoring;}
-    public static boolean getpcra_icra_monitoring(){return akses.pcra_icra_monitoring;}
+    public static boolean getpcra_icra_item_monitoring_infeksi(){return akses.pcra_icra_item_monitoring_infeksi;}
+    public static boolean getpcra_icra_monitoring_infeksi(){return akses.pcra_icra_monitoring_infeksi;}
     public static boolean getpcra_icra_item_evaluasi(){return akses.pcra_icra_item_evaluasi;}
     public static boolean getpcra_icra_evaluasi_akhir(){return akses.pcra_icra_evaluasi_akhir;}
     public static boolean getkonsultasi_pasien(){return akses.konsultasi_pasien;}
     public static boolean getjawaban_konsultasi_pasien(){return akses.jawaban_konsultasi_pasien;}
+    public static boolean getpcra_icra_item_monitoring_konstruksi(){return akses.pcra_icra_item_monitoring_konstruksi;}
+    public static boolean getpcra_icra_monitoring_konstruksi(){return akses.pcra_icra_monitoring_konstruksi;}
+    public static boolean getpcra_icra_item_evaluasi_konstruksi(){return akses.pcra_icra_item_evaluasi_konstruksi;}
+    public static boolean getpcra_icra_evaluasi_konstruksi(){return akses.pcra_icra_evaluasi_konstruksi;}
+    public static boolean getpcra_icra_rekap_status_proyek(){return akses.pcra_icra_rekap_status_proyek;}
+    public static boolean getpcra_icra_jadwal_monitoring_konstruksi(){return akses.pcra_icra_jadwal_monitoring_konstruksi;}
+    public static boolean getpcra_icra_jadwal_monitoring_infeksi(){return akses.pcra_icra_jadwal_monitoring_infeksi;}
+    public static boolean getpcra_icra_pengingat_monitoring_konstruksi(){return akses.pcra_icra_pengingat_monitoring_konstruksi;}
+    public static boolean getpcra_icra_pengingat_monitoring_infeksi(){return akses.pcra_icra_pengingat_monitoring_infeksi;}
+    public static boolean getpcra_icra_analisis_temuan_konstruksi(){return akses.pcra_icra_analisis_temuan_konstruksi;}
+    public static boolean getpcra_icra_analisis_temuan_infeksi(){return akses.pcra_icra_analisis_temuan_infeksi;}
+    public static boolean getpcra_icra_rekap_kinerja_kontraktor(){return akses.pcra_icra_rekap_kinerja_kontraktor;}
+    public static boolean getpcra_icra_rekap_kepatuhan_konstruksi(){return akses.pcra_icra_rekap_kepatuhan_konstruksi;}
+    public static boolean getpcra_icra_rekap_kepatuhan_infeksi(){return akses.pcra_icra_rekap_kepatuhan_infeksi;}
+    public static boolean getrekap_kepatuhan_kebersihan_tangan(){return akses.rekap_kepatuhan_kebersihan_tangan;}
+    public static boolean getskp_rekap_kepatuhan_petugas(){return akses.skp_rekap_kepatuhan_petugas;}
+    public static boolean getrekap_kepatuhan_bundle_hais(){return akses.rekap_kepatuhan_bundle_hais;}
+    public static boolean getrekap_kepatuhan_audit_ppi(){return akses.rekap_kepatuhan_audit_ppi;}
+    public static boolean getrekap_pasien_isolasi(){return akses.rekap_pasien_isolasi;}
+    public static boolean getpenilaian_awal_keperawatan_invasif_non_bedah(){return akses.penilaian_awal_keperawatan_invasif_non_bedah;}
+    public static boolean getpenilaian_awal_fungsi_kognitif_moca_ina(){return akses.penilaian_awal_fungsi_kognitif_moca_ina;}
+    public static boolean getpenilaian_awal_keperawatan_intensif_dewasa(){return akses.penilaian_awal_keperawatan_intensif_dewasa;}
+    public static boolean getmaster_masalah_keperawatan_intensif(){return akses.master_masalah_keperawatan_intensif;}
+    public static boolean getmaster_rencana_keperawatan_intensif(){return akses.master_rencana_keperawatan_intensif;}
+    public static boolean getpenilaian_awal_keperawatan_intensif_anak(){return akses.penilaian_awal_keperawatan_intensif_anak;}
+    public static boolean getmaster_masalah_keperawatan_intensif_anak(){return akses.master_masalah_keperawatan_intensif_anak;}
+    public static boolean getmaster_rencana_keperawatan_intensif_anak(){return akses.master_rencana_keperawatan_intensif_anak;}
+    public static boolean getpenilaian_awal_keperawatan_intensif_neonatus(){return akses.penilaian_awal_keperawatan_intensif_neonatus;}
+    public static boolean getmaster_masalah_keperawatan_intensif_neonatus(){return akses.master_masalah_keperawatan_intensif_neonatus;}
+    public static boolean getmaster_rencana_keperawatan_intensif_neonatus(){return akses.master_rencana_keperawatan_intensif_neonatus;}
 }   

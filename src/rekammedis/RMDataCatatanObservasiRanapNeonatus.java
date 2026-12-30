@@ -55,6 +55,8 @@ public final class RMDataCatatanObservasiRanapNeonatus extends javax.swing.JDial
     public RMDataCatatanObservasiRanapNeonatus(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        fungsi.WajibIsi.tandai(TD,HR,RR,Suhu,SPO,GCS);
+        fungsi.WajibIsi.pasangKosongkanStrip(TD,HR,RR,Suhu,SPO,GCS);
         this.setLocation(8,1);
         setSize(628,674);
 
@@ -1164,6 +1166,18 @@ public final class RMDataCatatanObservasiRanapNeonatus extends javax.swing.JDial
         });
     }
 
+    private boolean cekWajibTTV(){
+        fungsi.WajibIsi.kosongkanStrip(TD,HR,RR,Suhu,SPO,GCS);
+        return fungsi.WajibIsi.cek(
+            "TD (mmHg)",TD,
+            "Nadi (x/menit)",HR,
+            "RR (x/menit)",RR,
+            "Suhu (\u00b0C)",Suhu,
+            "SpO2 (%)",SPO,
+            "GCS (E,V,M)",GCS
+        );
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
@@ -1463,6 +1477,7 @@ public final class RMDataCatatanObservasiRanapNeonatus extends javax.swing.JDial
     }
 
     private void ganti() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.mengedittf("catatan_observasi_ranap","tgl_perawatan=? and jam_rawat=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_rawat=?,gcs=?,td=?,hr=?,rr=?,suhu=?,spo2=?,nip=?",13,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
             GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),NIP.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),6).toString(),
@@ -1501,6 +1516,7 @@ public final class RMDataCatatanObservasiRanapNeonatus extends javax.swing.JDial
     }
 
     private void simpan() {
+        if(!cekWajibTTV()){return;}
         if(Sequel.menyimpantf("catatan_observasi_ranap","?,?,?,?,?,?,?,?,?,?","Data",10,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
                 GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),NIP.getText()

@@ -15,6 +15,8 @@ import fungsi.akses;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -26,6 +28,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -48,6 +51,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
     private FileReader myObj;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private PCRAICRAMatriksKelasKewaspadaan pcraicramatriks;
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -278,24 +282,33 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
 
     private void BtnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        PCRAICRAMatriksKelasKewaspadaan pcraicramatriks=new PCRAICRAMatriksKelasKewaspadaan(null,false);
-        pcraicramatriks.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        pcraicramatriks.addWindowListener(new java.awt.event.WindowAdapter() {
-            @Override
-            public void windowClosed(java.awt.event.WindowEvent e) {
-                new File("./cache/pcramatrikskelaskewaspadaan.iyem").delete();
-                if(isDisplayable()){
-                    runBackground(() ->tampil());
+        if (pcraicramatriks == null || !pcraicramatriks.isDisplayable()) {
+            pcraicramatriks=new PCRAICRAMatriksKelasKewaspadaan(null,false);
+            pcraicramatriks.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pcraicramatriks.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    new File("./cache/pcramatrikskelaskewaspadaan.iyem").delete();
+                    if(isDisplayable()){
+                        runBackground(() ->tampil());
+                    }
+                    pcraicramatriks=null;
                 }
-            }
-        });
-        pcraicramatriks.emptTeks();
-        pcraicramatriks.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pcraicramatriks.setLocationRelativeTo(internalFrame1);
-        pcraicramatriks.setAlwaysOnTop(false);
-        pcraicramatriks.setVisible(true);
-        this.setCursor(Cursor.getDefaultCursor());
+            });
 
+            pcraicramatriks.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pcraicramatriks.setLocationRelativeTo(internalFrame1);
+        }
+        if (!pcraicramatriks.isVisible()) {
+            pcraicramatriks.emptTeks();
+        }
+
+        if (pcraicramatriks.isVisible()) {
+            pcraicramatriks.toFront();
+        }else{
+            pcraicramatriks.setVisible(true);
+        }
+        this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnTambahActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
@@ -394,7 +407,7 @@ public final class PCRAICRACariMatriksKelasKewaspadaan extends javax.swing.JDial
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5),rs.getString(6),rs.getString(7)});
-                    iyembuilder.append("{\"KodeAkt\":\"").append(rs.getString(1)).append("\",\"NamaAkt\":\"").append(rs.getString(2)).append("\",\"KodeKelas\":\"").append(rs.getString(3)).append("\",\"NamaKelas\":\"").append(rs.getString(4)).append("\",\"KodeWaspada\":\"").append(rs.getString(5)).append("\",\"NamaWaspada\":\"").append(rs.getString(6)).append("\",\"PerluIzin\":\"").append(rs.getString(7)).append("\"},");
+                    iyembuilder.append("{\"KodeAkt\":\"").append(String.valueOf(rs.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaAkt\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeKelas\":\"").append(String.valueOf(rs.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaKelas\":\"").append(String.valueOf(rs.getString(4)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KodeWaspada\":\"").append(String.valueOf(rs.getString(5)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaWaspada\":\"").append(String.valueOf(rs.getString(6)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PerluIzin\":\"").append(String.valueOf(rs.getString(7)).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi : "+e);

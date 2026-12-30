@@ -24,7 +24,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -46,6 +45,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import simrskhanza.DlgCariBangsal;
 import simrskhanza.DlgCariPoli;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 /**
  *
@@ -68,6 +69,10 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     private JsonNode response;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
+    private SatuSehatCariOrganisasi organisasi;
+    private DlgCariPoli poli;
+    private DlgKamar kamar;
+    private DlgCariBangsal bangsal;
 
     /** Creates new form DlgJnsPerawatanRalan
      * @param parent
@@ -356,6 +361,27 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         Latitude.setDocument(new batasInput((byte)30).getKata(Latitude)); 
         Altitude.setDocument(new batasInput((byte)30).getKata(Altitude)); 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));                  
+        AltitudeKamar.setDocument(new batasInput((byte)30).getKata(AltitudeKamar));
+        LatitudeKamar.setDocument(new batasInput((byte)30).getKata(LatitudeKamar));
+        LongitudeKamar.setDocument(new batasInput((byte)30).getKata(LongitudeKamar));
+        AltitudeRuangOK.setDocument(new batasInput((byte)30).getKata(AltitudeRuangOK));
+        LatitudeRuangOK.setDocument(new batasInput((byte)30).getKata(LatitudeRuangOK));
+        LongitudeRuangOK.setDocument(new batasInput((byte)30).getKata(LongitudeRuangOK));
+        AltitudeRuangLabPK.setDocument(new batasInput((byte)30).getKata(AltitudeRuangLabPK));
+        LatitudeRuangLabPK.setDocument(new batasInput((byte)30).getKata(LatitudeRuangLabPK));
+        LongitudeRuangLabPK.setDocument(new batasInput((byte)30).getKata(LongitudeRuangLabPK));
+        AltitudeRuangLabPA.setDocument(new batasInput((byte)30).getKata(AltitudeRuangLabPA));
+        LatitudeRuangLabPA.setDocument(new batasInput((byte)30).getKata(LatitudeRuangLabPA));
+        LongitudeRuangLabPA.setDocument(new batasInput((byte)30).getKata(LongitudeRuangLabPA));
+        AltitudeRuangLabMB.setDocument(new batasInput((byte)30).getKata(AltitudeRuangLabMB));
+        LatitudeRuangLabMB.setDocument(new batasInput((byte)30).getKata(LatitudeRuangLabMB));
+        LongitudeRuangLabMB.setDocument(new batasInput((byte)30).getKata(LongitudeRuangLabMB));
+        AltitudeRuangRadiologi.setDocument(new batasInput((byte)30).getKata(AltitudeRuangRadiologi));
+        LatitudeRuangRadiologi.setDocument(new batasInput((byte)30).getKata(LatitudeRuangRadiologi));
+        LongitudeRuangRadiologi.setDocument(new batasInput((byte)30).getKata(LongitudeRuangRadiologi));
+        AltitudeFarmasi.setDocument(new batasInput((byte)30).getKata(AltitudeFarmasi));
+        LatitudeFarmasi.setDocument(new batasInput((byte)30).getKata(LatitudeFarmasi));
+        LongitudeFarmasi.setDocument(new batasInput((byte)30).getKata(LongitudeFarmasi));
         
         try {
             link=koneksiDB.URLFHIRSATUSEHAT();
@@ -1783,33 +1809,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDepartemenRSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRSActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemen.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemen.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemen.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
-        organisasi.setVisible(true);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+        }else{
+            organisasi.setVisible(true);
+        }
 }//GEN-LAST:event_btnDepartemenRSActionPerformed
 
     private void btnDepartemenRSKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnDepartemenRSKeyPressed
@@ -3744,7 +3768,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
             if(KodeDepartemen.getText().trim().equals("")||NamaDepartemen.getText().trim().equals("")){
                 Valid.textKosong(KodeDepartemen,"Departemen/Organisasi");
             }else if(KodePoli.getText().trim().equals("")||NamaPoli.getText().trim().equals("")){
-                Valid.textKosong(KodeDepartemen,"Poli/Unit");
+                Valid.textKosong(KodePoli,"Poli/Unit");
             }else if(Longitude.getText().trim().equals("")){
                 Valid.textKosong(Longitude,"Longitude");
             }else if(Latitude.getText().trim().equals("")){
@@ -4793,32 +4817,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Unit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING POLI/LOKASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Unit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -4832,17 +4861,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingPoliLokasiSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING POLI/LOKASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -4851,32 +4870,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Unit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING POLI/LOKASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Unit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -4890,17 +4914,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingPoliLokasiSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING POLI/LOKASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -4909,32 +4923,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Unit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING POLI/LOKASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Unit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Unit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbJnsPerawatan.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -4948,17 +4967,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingPoliLokasiSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING POLI/LOKASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -4971,9 +4980,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"Kode Unit\";\"Nama Unit\";\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabMode.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbJnsPerawatan.getValueAt(i,0).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,1).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,2).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,3).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,4).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,5).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,6).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,7).toString()+"\";\""+tbJnsPerawatan.getValueAt(i,8).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\"\n");
                             }
                             f = new File("MappingPoliLokasiSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -5036,32 +5043,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Ruang</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING KAMAR INAP/RUANG INAP SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Ruang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeKamar.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5075,17 +5087,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingKamarInapRuangInapSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING KAMAR INAP/RUANG INAP SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5094,32 +5096,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Ruang</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING KAMAR INAP/RUANG INAP SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Ruang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeKamar.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5133,17 +5140,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingKamarInapRuangInapSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING KAMAR INAP/RUANG INAP SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5152,32 +5149,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Ruang</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING KAMAR INAP/RUANG INAP SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Ruang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kamar/Ruang</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeKamar.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiKamar.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiKamar.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5191,17 +5193,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingKamarInapRuangInapSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING KAMAR INAP/RUANG INAP SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5214,9 +5206,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"Nomor Ruang\";\"Kamar/Ruang\";\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabModeKamar.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbLokasiKamar.getValueAt(i,0).toString()+"\";\""+tbLokasiKamar.getValueAt(i,1).toString()+"\";\""+tbLokasiKamar.getValueAt(i,2).toString()+"\";\""+tbLokasiKamar.getValueAt(i,3).toString()+"\";\""+tbLokasiKamar.getValueAt(i,4).toString()+"\";\""+tbLokasiKamar.getValueAt(i,5).toString()+"\";\""+tbLokasiKamar.getValueAt(i,6).toString()+"\";\""+tbLokasiKamar.getValueAt(i,7).toString()+"\";\""+tbLokasiKamar.getValueAt(i,8).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbLokasiKamar.getValueAt(i,0).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,1).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,2).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,3).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,4).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,5).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,6).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,7).toString()).append("\";\"").append(tbLokasiKamar.getValueAt(i,8).toString()).append("\"\n");
                             }
                             f = new File("MappingKamarInapRuangInapSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -5279,28 +5269,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG OPERASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangOK.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5314,17 +5309,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangOperasiSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG OPERASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5333,28 +5318,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG OPERASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangOK.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5368,17 +5358,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangOperasiSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG OPERASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5387,28 +5367,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG OPERASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangOK.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangOK.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangOK.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5422,17 +5407,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangOperasiSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG OPERASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5445,9 +5420,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabModeRuangOK.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbLokasiRuangOK.getValueAt(i,0).toString()+"\";\""+tbLokasiRuangOK.getValueAt(i,1).toString()+"\";\""+tbLokasiRuangOK.getValueAt(i,2).toString()+"\";\""+tbLokasiRuangOK.getValueAt(i,3).toString()+"\";\""+tbLokasiRuangOK.getValueAt(i,4).toString()+"\";\""+tbLokasiRuangOK.getValueAt(i,5).toString()+"\";\""+tbLokasiRuangOK.getValueAt(i,6).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbLokasiRuangOK.getValueAt(i,0).toString()).append("\";\"").append(tbLokasiRuangOK.getValueAt(i,1).toString()).append("\";\"").append(tbLokasiRuangOK.getValueAt(i,2).toString()).append("\";\"").append(tbLokasiRuangOK.getValueAt(i,3).toString()).append("\";\"").append(tbLokasiRuangOK.getValueAt(i,4).toString()).append("\";\"").append(tbLokasiRuangOK.getValueAt(i,5).toString()).append("\";\"").append(tbLokasiRuangOK.getValueAt(i,6).toString()).append("\"\n");
                             }
                             f = new File("MappingLokasiRuangOperasiSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -5509,28 +5482,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI KLINIS SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabPK.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5544,17 +5522,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumPatologiKlinisSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI KLINIS SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5563,28 +5531,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI KLINIS SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabPK.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5598,17 +5571,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumPatologiKlinisSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI KLINIS SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5617,28 +5580,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI KLINIS SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabPK.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPK.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPK.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5652,17 +5620,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumPatologiKlinisSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI KLINIS SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5675,9 +5633,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabModeRuangLabPK.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbLokasiRuangLabPK.getValueAt(i,0).toString()+"\";\""+tbLokasiRuangLabPK.getValueAt(i,1).toString()+"\";\""+tbLokasiRuangLabPK.getValueAt(i,2).toString()+"\";\""+tbLokasiRuangLabPK.getValueAt(i,3).toString()+"\";\""+tbLokasiRuangLabPK.getValueAt(i,4).toString()+"\";\""+tbLokasiRuangLabPK.getValueAt(i,5).toString()+"\";\""+tbLokasiRuangLabPK.getValueAt(i,6).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbLokasiRuangLabPK.getValueAt(i,0).toString()).append("\";\"").append(tbLokasiRuangLabPK.getValueAt(i,1).toString()).append("\";\"").append(tbLokasiRuangLabPK.getValueAt(i,2).toString()).append("\";\"").append(tbLokasiRuangLabPK.getValueAt(i,3).toString()).append("\";\"").append(tbLokasiRuangLabPK.getValueAt(i,4).toString()).append("\";\"").append(tbLokasiRuangLabPK.getValueAt(i,5).toString()).append("\";\"").append(tbLokasiRuangLabPK.getValueAt(i,6).toString()).append("\"\n");
                             }
                             f = new File("MappingLokasiRuangLaboratoriumPatologiKlinisSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -5739,28 +5695,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI ANATOMI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabPA.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5774,17 +5735,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumPatologiAnatomiSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI ANATOMI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5793,28 +5744,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI ANATOMI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabPA.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5828,17 +5784,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumPatologiAnatomiSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI ANATOMI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5847,28 +5793,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI ANATOMI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabPA.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabPA.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabPA.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -5882,17 +5833,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumPatologiAnatomiSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM PATOLOGI ANATOMI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -5905,9 +5846,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabModeRuangLabPA.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbLokasiRuangLabPA.getValueAt(i,0).toString()+"\";\""+tbLokasiRuangLabPA.getValueAt(i,1).toString()+"\";\""+tbLokasiRuangLabPA.getValueAt(i,2).toString()+"\";\""+tbLokasiRuangLabPA.getValueAt(i,3).toString()+"\";\""+tbLokasiRuangLabPA.getValueAt(i,4).toString()+"\";\""+tbLokasiRuangLabPA.getValueAt(i,5).toString()+"\";\""+tbLokasiRuangLabPA.getValueAt(i,6).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbLokasiRuangLabPA.getValueAt(i,0).toString()).append("\";\"").append(tbLokasiRuangLabPA.getValueAt(i,1).toString()).append("\";\"").append(tbLokasiRuangLabPA.getValueAt(i,2).toString()).append("\";\"").append(tbLokasiRuangLabPA.getValueAt(i,3).toString()).append("\";\"").append(tbLokasiRuangLabPA.getValueAt(i,4).toString()).append("\";\"").append(tbLokasiRuangLabPA.getValueAt(i,5).toString()).append("\";\"").append(tbLokasiRuangLabPA.getValueAt(i,6).toString()).append("\"\n");
                             }
                             f = new File("MappingLokasiRuangLaboratoriumPatologiAnatomiSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -5969,28 +5908,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabMB.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6004,17 +5948,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumMikrobiologiBioMolekulerSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6023,28 +5957,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabMB.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6058,17 +5997,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumMikrobiologiBioMolekulerSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6077,28 +6006,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangLabMB.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangLabMB.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangLabMB.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6112,17 +6046,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangLaboratoriumMikrobiologiBioMolekulerSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG LABORATORIUM MIKROBIOLOGI & BIO MOLEKULER SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6135,9 +6059,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabModeRuangLabMB.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbLokasiRuangLabMB.getValueAt(i,0).toString()+"\";\""+tbLokasiRuangLabMB.getValueAt(i,1).toString()+"\";\""+tbLokasiRuangLabMB.getValueAt(i,2).toString()+"\";\""+tbLokasiRuangLabMB.getValueAt(i,3).toString()+"\";\""+tbLokasiRuangLabMB.getValueAt(i,4).toString()+"\";\""+tbLokasiRuangLabMB.getValueAt(i,5).toString()+"\";\""+tbLokasiRuangLabMB.getValueAt(i,6).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbLokasiRuangLabMB.getValueAt(i,0).toString()).append("\";\"").append(tbLokasiRuangLabMB.getValueAt(i,1).toString()).append("\";\"").append(tbLokasiRuangLabMB.getValueAt(i,2).toString()).append("\";\"").append(tbLokasiRuangLabMB.getValueAt(i,3).toString()).append("\";\"").append(tbLokasiRuangLabMB.getValueAt(i,4).toString()).append("\";\"").append(tbLokasiRuangLabMB.getValueAt(i,5).toString()).append("\";\"").append(tbLokasiRuangLabMB.getValueAt(i,6).toString()).append("\"\n");
                             }
                             f = new File("MappingLokasiRuangLaboratoriumMikrobiologiBioMolekulerSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -6199,28 +6121,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG RADIOLOGI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangRadiologi.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6234,17 +6161,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangRadiologiSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG RADIOLOGI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6253,28 +6170,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG RADIOLOGI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangRadiologi.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6288,17 +6210,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangRadiologiSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG RADIOLOGI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6307,28 +6219,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='7' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI RUANG RADIOLOGI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangRadiologi.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiRuangRadiologi.getValueAt(i,6).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiRuangRadiologi.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6342,17 +6259,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiRuangRadiologiSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI RUANG RADIOLOGI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6365,9 +6272,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabModeRuangRadiologi.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbLokasiRuangRadiologi.getValueAt(i,0).toString()+"\";\""+tbLokasiRuangRadiologi.getValueAt(i,1).toString()+"\";\""+tbLokasiRuangRadiologi.getValueAt(i,2).toString()+"\";\""+tbLokasiRuangRadiologi.getValueAt(i,3).toString()+"\";\""+tbLokasiRuangRadiologi.getValueAt(i,4).toString()+"\";\""+tbLokasiRuangRadiologi.getValueAt(i,5).toString()+"\";\""+tbLokasiRuangRadiologi.getValueAt(i,6).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbLokasiRuangRadiologi.getValueAt(i,0).toString()).append("\";\"").append(tbLokasiRuangRadiologi.getValueAt(i,1).toString()).append("\";\"").append(tbLokasiRuangRadiologi.getValueAt(i,2).toString()).append("\";\"").append(tbLokasiRuangRadiologi.getValueAt(i,3).toString()).append("\";\"").append(tbLokasiRuangRadiologi.getValueAt(i,4).toString()).append("\";\"").append(tbLokasiRuangRadiologi.getValueAt(i,5).toString()).append("\";\"").append(tbLokasiRuangRadiologi.getValueAt(i,6).toString()).append("\"\n");
                             }
                             f = new File("MappingLokasiRuangRadiologiSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -6429,32 +6334,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Farmasi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Depo Farmasi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI DEPO/FARMASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Farmasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Depo Farmasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangFarmasi.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6468,17 +6378,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiDepoFarmasiSatuSehatKemenkes.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI DEPO/FARMASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6487,32 +6387,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Farmasi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Depo Farmasi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI DEPO/FARMASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Farmasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Depo Farmasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangFarmasi.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6526,17 +6431,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiDepoFarmasiSatuSehatKemenkes.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI DEPO/FARMASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6545,32 +6440,37 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Farmasi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Depo Farmasi</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>MAPPING LOKASI DEPO/FARMASI SATU SEHAT KEMENKES<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Farmasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Depo Farmasi</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Lokasi Satu Sehat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Longitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Latitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Altitude</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Departemen</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ID Organisasi Satu Sehat</b></td>").
+                                        append("</tr>");
                             for(i=0;i<tabModeRuangFarmasi.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,0).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbLokasiFarmasi.getValueAt(i,8).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,0).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbLokasiFarmasi.getValueAt(i,8).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -6584,17 +6484,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             f = new File("MappingLokasiDepoFarmasiSatuSehatKemenkes.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>MAPPING LOKASI DEPO/FARMASI SATU SEHAT KEMENKES<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -6607,9 +6497,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 "\"Kode Farmasi\";\"Nama Depo Farmasi\";\"ID Lokasi Satu Sehat\";\"Longitude\";\"Latitude\";\"Altitude\";\"Kode Departemen\";\"Nama Departemen\";\"ID Organisasi Satu Sehat\"\n"
                             );
                             for(i=0;i<tabModeRuangFarmasi.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbLokasiFarmasi.getValueAt(i,0).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,1).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,2).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,3).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,4).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,5).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,6).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,7).toString()+"\";\""+tbLokasiFarmasi.getValueAt(i,8).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbLokasiFarmasi.getValueAt(i,0).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,1).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,2).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,3).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,4).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,5).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,6).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,7).toString()).append("\";\"").append(tbLokasiFarmasi.getValueAt(i,8).toString()).append("\"\n");
                             }
                             f = new File("MappingLokasiDepoFarmasiSatuSehatKemenkes.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -6734,32 +6622,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbJnsPerawatanKeyReleased
 
     private void btnPoliRSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPoliRSActionPerformed
-        DlgCariPoli poli=new DlgCariPoli(null,false);
-        poli.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(poli.getTable().getSelectedRow()!= -1){                    
-                    KodePoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
-                    NamaPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+        if (poli == null || !poli.isDisplayable()) {
+            poli=new DlgCariPoli(null,false);
+            poli.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            poli.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(poli.getTable().getSelectedRow()!= -1){
+                        KodePoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),0).toString());
+                        NamaPoli.setText(poli.getTable().getValueAt(poli.getTable().getSelectedRow(),1).toString());
+                    }
+                    KodePoli.requestFocus();
+                    poli=null;
                 }
-                KodePoli.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        poli.isCek();
-        poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        poli.setLocationRelativeTo(internalFrame1);
+            });
+
+            poli.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            poli.setLocationRelativeTo(internalFrame1);
+        }
+        if (poli == null) return;
+        if (!poli.isVisible()) {
+            poli.isCek();
+        }
+
+        if (poli.isVisible()) {
+            poli.toFront();
+            return;
+        }
         poli.setVisible(true);
     }//GEN-LAST:event_btnPoliRSActionPerformed
 
@@ -6788,32 +6677,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void btnDepartemenKamarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenKamarActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenKamar.requestFocus();     
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiKamar.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenKamar.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenKamarActionPerformed
 
@@ -6822,48 +6710,48 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_btnDepartemenKamarKeyPressed
 
     private void btnKamarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKamarActionPerformed
-        DlgKamar kamar=new DlgKamar(null,false);
-        kamar.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(kamar.getTable().getSelectedRow()!= -1){   
-                    KodeKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());  
-                    NamaKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),3).toString()); 
-                }  
-                KodeKamar.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        kamar.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    kamar.dispose();
+        if (kamar == null || !kamar.isDisplayable()) {
+            kamar=new DlgKamar(null,false);
+            kamar.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            kamar.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(kamar.getTable().getSelectedRow()!= -1){
+                        KodeKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),1).toString());
+                        NamaKamar.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),3).toString());
+                    }
+                    KodeKamar.requestFocus();
+                    kamar=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        kamar.load();
-        kamar.isCek();
-        kamar.emptTeks();
-        kamar.tampil2();
-        kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        kamar.setLocationRelativeTo(internalFrame1);
+            });
+
+            kamar.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        kamar.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            kamar.setLocationRelativeTo(internalFrame1);
+        }
+        if (kamar == null) return;
+        if (!kamar.isVisible()) {
+            kamar.load();
+            kamar.isCek();
+            kamar.emptTeks();
+            kamar.tampil2();
+        }
+
+        if (kamar.isVisible()) {
+            kamar.toFront();
+            return;
+        }
         kamar.setVisible(true);
     }//GEN-LAST:event_btnKamarActionPerformed
 
@@ -6916,32 +6804,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_AltitudeKamarKeyPressed
 
     private void btnDepartemenRuangOKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangOKActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){    
-                    KodeDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangOK.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangOK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangOK.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangOKActionPerformed
 
@@ -6982,32 +6869,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangOKKeyReleased
 
     private void btnDepartemenRuangLabPKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangLabPKActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){ 
-                    KodeDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangLabPK.requestFocus();         
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangLabPK.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangLabPK.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangLabPKActionPerformed
 
@@ -7048,32 +6934,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangLabPKKeyReleased
 
     private void btnDepartemenRuangLabPAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangLabPAActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){ 
-                    KodeDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangLabPA.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangLabPA.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangLabPA.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangLabPAActionPerformed
 
@@ -7114,32 +6999,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangLabPAKeyReleased
 
     private void btnDepartemenRuangLabMBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangLabMBActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangLabMB.requestFocus();        
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangLabMB.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangLabMB.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangLabMBActionPerformed
 
@@ -7180,32 +7064,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangLabMBKeyReleased
 
     private void btnDepartemenRuangRadiologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenRuangRadiologiActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){   
-                    KodeDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenRuangRadiologi.requestFocus();    
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiRuangRadiologi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenRuangRadiologi.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenRuangRadiologiActionPerformed
 
@@ -7246,32 +7129,31 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_tbLokasiRuangRadiologiKeyReleased
 
     private void btnDepartemenFarmasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDepartemenFarmasiActionPerformed
-        SatuSehatCariOrganisasi organisasi=new SatuSehatCariOrganisasi(null,false);
-        organisasi.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(organisasi.getTable().getSelectedRow()!= -1){ 
-                    KodeDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
-                    NamaDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
-                    IDOrganisasiFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
-                    KodeDepartemenFarmasi.requestFocus();
+        if (organisasi == null || !organisasi.isDisplayable()) {
+            organisasi=new SatuSehatCariOrganisasi(null,false);
+            organisasi.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            organisasi.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(organisasi.getTable().getSelectedRow()!= -1){
+                        KodeDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),0).toString());
+                        NamaDepartemenFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),1).toString());
+                        IDOrganisasiFarmasi.setText(organisasi.getTable().getValueAt(organisasi.getTable().getSelectedRow(),2).toString());
+                        KodeDepartemenFarmasi.requestFocus();
+                    }
+                    organisasi=null;
                 }
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        organisasi.setLocationRelativeTo(internalFrame1);
+            });
+
+            organisasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            organisasi.setLocationRelativeTo(internalFrame1);
+        }
+        if (organisasi == null) return;
+
+        if (organisasi.isVisible()) {
+            organisasi.toFront();
+            return;
+        }
         organisasi.setVisible(true);
     }//GEN-LAST:event_btnDepartemenFarmasiActionPerformed
 
@@ -7280,32 +7162,33 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
     }//GEN-LAST:event_btnDepartemenFarmasiKeyPressed
 
     private void btnFarmasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFarmasiActionPerformed
-        DlgCariBangsal bangsal=new DlgCariBangsal(null,false);
-        bangsal.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(bangsal.getTable().getSelectedRow()!= -1){                    
-                    KodeFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
-                    NamaFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+        if (bangsal == null || !bangsal.isDisplayable()) {
+            bangsal=new DlgCariBangsal(null,false);
+            bangsal.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            bangsal.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(bangsal.getTable().getSelectedRow()!= -1){
+                        KodeFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),0).toString());
+                        NamaFarmasi.setText(bangsal.getTable().getValueAt(bangsal.getTable().getSelectedRow(),1).toString());
+                    }
+                    KodeFarmasi.requestFocus();
+                    bangsal=null;
                 }
-                KodeFarmasi.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        }); 
-        bangsal.isCek();
-        bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        bangsal.setLocationRelativeTo(internalFrame1);
+            });
+
+            bangsal.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            bangsal.setLocationRelativeTo(internalFrame1);
+        }
+        if (bangsal == null) return;
+        if (!bangsal.isVisible()) {
+            bangsal.isCek();
+        }
+
+        if (bangsal.isVisible()) {
+            bangsal.toFront();
+            return;
+        }
         bangsal.setVisible(true);
     }//GEN-LAST:event_btnFarmasiActionPerformed
 

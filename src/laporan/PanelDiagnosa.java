@@ -574,7 +574,7 @@ public class PanelDiagnosa extends widget.panelisi {
             if(akses.getpenyakit()==true){
                 btnTambahPenyakitActionPerformed(null);
             }
-        }else if(evt.getKeyCode()==KeyEvent.VK_UP){
+        }else if(evt.getKeyCode()==KeyEvent.VK_DOWN){
             tbDiagnosa.requestFocus();
         }
     }//GEN-LAST:event_DiagnosaKeyPressed
@@ -601,7 +601,7 @@ public class PanelDiagnosa extends widget.panelisi {
             if(akses.geticd9()==true){
                 btnTambahProsedurActionPerformed(null);
             }
-        }else if(evt.getKeyCode()==KeyEvent.VK_UP){
+        }else if(evt.getKeyCode()==KeyEvent.VK_DOWN){
             tbProsedur.requestFocus();
         }
     }//GEN-LAST:event_ProsedurKeyPressed
@@ -626,22 +626,26 @@ public class PanelDiagnosa extends widget.panelisi {
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void MnStatusBaruActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnStatusBaruActionPerformed
-        if(norawat.equals("")){
+        if(tbDiagnosaPasien.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(norawat.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
-            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Baru' where no_rawat=? and kd_penyakit=?",2,new String[]{
-                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString()
+            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Baru' where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{
+                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),7).toString()
             });
             runBackground(() ->tampil());
         }
     }//GEN-LAST:event_MnStatusBaruActionPerformed
 
     private void MnStatusLamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnStatusLamaActionPerformed
-        if(norawat.equals("")){
+        if(tbDiagnosaPasien.getSelectedRow()== -1){
+            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu...!!!!");
+        }else if(norawat.equals("")){
             JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
-            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Lama' where no_rawat=? and kd_penyakit=?",2,new String[]{
-                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString()
+            Sequel.queryu2("update diagnosa_pasien set status_penyakit='Lama' where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{
+                tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),7).toString()
             });
             runBackground(() ->tampil());
         }
@@ -1395,8 +1399,8 @@ public class PanelDiagnosa extends widget.panelisi {
             }else{
                 for(i=0;i<tbDiagnosaPasien.getRowCount();i++){ 
                     if(tbDiagnosaPasien.getValueAt(i,0).toString().equals("true")){
-                        Sequel.queryu2("delete from diagnosa_pasien where no_rawat=? and kd_penyakit=?",2,new String[]{
-                            tbDiagnosaPasien.getValueAt(i,2).toString(),tbDiagnosaPasien.getValueAt(i,5).toString()
+                        Sequel.queryu2("delete from diagnosa_pasien where no_rawat=? and kd_penyakit=? and status=?",3,new String[]{
+                            tbDiagnosaPasien.getValueAt(i,2).toString(),tbDiagnosaPasien.getValueAt(i,5).toString(),tbDiagnosaPasien.getValueAt(i,7).toString()
                         });
                         norawathapus.add(tbDiagnosaPasien.getValueAt(i,2).toString());
                     }
@@ -1408,8 +1412,8 @@ public class PanelDiagnosa extends widget.panelisi {
             }else{
                 for(i=0;i<tbTindakanPasien.getRowCount();i++){ 
                     if(tbTindakanPasien.getValueAt(i,0).toString().equals("true")){
-                        Sequel.queryu2("delete from prosedur_pasien where no_rawat=? and kode=?",2,new String[]{
-                            tbTindakanPasien.getValueAt(i,2).toString(),tbTindakanPasien.getValueAt(i,5).toString()
+                        Sequel.queryu2("delete from prosedur_pasien where no_rawat=? and kode=? and status=?",3,new String[]{
+                            tbTindakanPasien.getValueAt(i,2).toString(),tbTindakanPasien.getValueAt(i,5).toString(),tbTindakanPasien.getValueAt(i,7).toString()
                         });
                         norawathapus.add(tbTindakanPasien.getValueAt(i,2).toString());
                     }
@@ -1587,32 +1591,37 @@ public class PanelDiagnosa extends widget.panelisi {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasus</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA DIAGNOSA PASIEN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasus</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>").
+                                        append("</tr>");
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,8).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,9).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,9).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1626,17 +1635,7 @@ public class PanelDiagnosa extends widget.panelisi {
                             f = new File("DataDiagnosaPasien.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA DIAGNOSA PASIEN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1645,32 +1644,37 @@ public class PanelDiagnosa extends widget.panelisi {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasus</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA DIAGNOSA PASIEN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasus</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>").
+                                        append("</tr>");
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,8).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,9).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,9).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1684,17 +1688,7 @@ public class PanelDiagnosa extends widget.panelisi {
                             f = new File("DataDiagnosaPasien.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA DIAGNOSA PASIEN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1703,32 +1697,37 @@ public class PanelDiagnosa extends widget.panelisi {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasus</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA DIAGNOSA PASIEN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Penyakit</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kasus</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>").
+                                        append("</tr>");
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,8).toString()+"</td>"+
-                                        "<td valign='top'>"+tbDiagnosaPasien.getValueAt(i,9).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbDiagnosaPasien.getValueAt(i,9).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1742,17 +1741,7 @@ public class PanelDiagnosa extends widget.panelisi {
                             f = new File("DataDiagnosaPasien.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA DIAGNOSA PASIEN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1765,9 +1754,7 @@ public class PanelDiagnosa extends widget.panelisi {
                                 "\"Tgl.Rawat\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Kode\";\"Nama Penyakit\";\"Status\";\"Kasus\";\"Urut\"\n"
                             );
                             for(i=0;i<TabModeDiagnosaPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbDiagnosaPasien.getValueAt(i,1).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,2).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,3).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,4).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,5).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,6).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,7).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,8).toString()+"\";\""+tbDiagnosaPasien.getValueAt(i,9).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbDiagnosaPasien.getValueAt(i,1).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,2).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,3).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,4).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,5).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,6).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,7).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,8).toString()).append("\";\"").append(tbDiagnosaPasien.getValueAt(i,9).toString()).append("\"\n");
                             }
                             f = new File("DataDiagnosaPasien.csv");
                             bw = new BufferedWriter(new FileWriter(f));
@@ -1839,32 +1826,37 @@ public class PanelDiagnosa extends widget.panelisi {
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Prosedur</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PROSEDUR TINDAKAN PASIEN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Prosedur</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml</b></td>").
+                                        append("</tr>");
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,8).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,9).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,9).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1878,17 +1870,7 @@ public class PanelDiagnosa extends widget.panelisi {
                             f = new File("DataProsedurTindakanPasien.html");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PROSEDUR TINDAKAN PASIEN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1897,32 +1879,37 @@ public class PanelDiagnosa extends widget.panelisi {
 
                         case "Laporan 2 (WPS)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Prosedur</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PROSEDUR TINDAKAN PASIEN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Prosedur</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml</b></td>").
+                                        append("</tr>");
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,8).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,9).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,9).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1936,17 +1923,7 @@ public class PanelDiagnosa extends widget.panelisi {
                             f = new File("DataProsedurTindakanPasien.wps");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PROSEDUR TINDAKAN PASIEN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -1955,32 +1932,37 @@ public class PanelDiagnosa extends widget.panelisi {
 
                         case "Laporan 3 (Excel)":
                             htmlContent = new StringBuilder();
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Prosedur</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>"+
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml</b></td>"+
-                                "</tr>"
-                            );
+                            htmlContent.append("<tr class='isi2'>").
+                                            append("<td valign='top' colspan='9' align='center'>").
+                                                append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                                append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                                append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                                append("<font size='2' face='Tahoma'>DATA PROSEDUR TINDAKAN PASIEN<br><br></font>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr class='isi'>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tgl.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.R.M.</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Prosedur</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Urut</b></td>").
+                                            append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jml</b></td>").
+                                        append("</tr>");
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "<tr class='isi'>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,1).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,2).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,3).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,4).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,5).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,6).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,7).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,8).toString()+"</td>"+
-                                        "<td valign='top'>"+tbTindakanPasien.getValueAt(i,9).toString()+"</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,1).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,2).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,3).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,4).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,5).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,6).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,7).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,8).toString()).append("</td>").
+                                                append("<td valign='top'>").append(tbTindakanPasien.getValueAt(i,9).toString()).append("</td>").
+                                            append("</tr>");
                             }
                             LoadHTML.setText(
                                 "<html>"+
@@ -1994,17 +1976,7 @@ public class PanelDiagnosa extends widget.panelisi {
                             f = new File("DataProsedurTindakanPasien.xls");
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                        "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td valign='top' align='center'>"+
-                                                    "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                    akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                    akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                    "<font size='2' face='Tahoma'>DATA PROSEDUR TINDAKAN PASIEN<br><br></font>"+
-                                                "</td>"+
-                                           "</tr>"+
-                                        "</table>")
+                                        "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                             );
                             bw.close();
                             LoadHTML.setText("");
@@ -2017,9 +1989,7 @@ public class PanelDiagnosa extends widget.panelisi {
                                 "\"Tgl.Rawat\";\"No.Rawat\";\"No.R.M.\";\"Nama Pasien\";\"Kode\";\"Nama Prosedur\";\"Status\";\"Urut\";\"Jml\"\n"
                             );
                             for(i=0;i<TabModeTindakanPasien.getRowCount();i++){
-                                htmlContent.append(
-                                    "\""+tbTindakanPasien.getValueAt(i,1).toString()+"\";\""+tbTindakanPasien.getValueAt(i,2).toString()+"\";\""+tbTindakanPasien.getValueAt(i,3).toString()+"\";\""+tbTindakanPasien.getValueAt(i,4).toString()+"\";\""+tbTindakanPasien.getValueAt(i,5).toString()+"\";\""+tbTindakanPasien.getValueAt(i,6).toString()+"\";\""+tbTindakanPasien.getValueAt(i,7).toString()+"\";\""+tbTindakanPasien.getValueAt(i,8).toString()+"\";\""+tbTindakanPasien.getValueAt(i,9).toString()+"\"\n"
-                                );
+                                htmlContent.append("\"").append(tbTindakanPasien.getValueAt(i,1).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,2).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,3).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,4).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,5).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,6).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,7).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,8).toString()).append("\";\"").append(tbTindakanPasien.getValueAt(i,9).toString()).append("\"\n");
                             }
                             f = new File("DataProsedurTindakanPasien.csv");
                             bw = new BufferedWriter(new FileWriter(f));

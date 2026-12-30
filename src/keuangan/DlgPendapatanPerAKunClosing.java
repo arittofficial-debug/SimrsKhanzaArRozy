@@ -323,14 +323,36 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
                 case "Laporan 2 (WPS)":
                     f = new File("PendapatanPerAkunClosing.wps");
                     bw = new BufferedWriter(new FileWriter(f));
-                    bw.write(LoadHTML.getText());
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>PENDAPATAN PER AKUN CLOSING<br>TANGGAL "+Tgl1.getSelectedItem()+"<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
                     bw.close();
                     Valid.panggilUrl2(f.toString());
                     break;
                 case "Laporan 3 (Excel)":
-                    f= new File("PendapatanPerAkunClosing.xls");
+                    f = new File("PendapatanPerAkunClosing.xls");
                     bw = new BufferedWriter(new FileWriter(f));
-                    bw.write(LoadHTML.getText());
+                    bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"fileakunbayar.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                    "<tr class='isi2'>"+
+                                        "<td valign='top' align='center'>"+
+                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                            "<font size='2' face='Tahoma'>PENDAPATAN PER AKUN CLOSING<br>TANGGAL "+Tgl1.getSelectedItem()+"<br><br></font>"+
+                                        "</td>"+
+                                   "</tr>"+
+                                "</table>")
+                    );
                     bw.close();
                     Valid.panggilUrl2(f.toString());
                     break;
@@ -825,7 +847,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             
             ps=koneksi.prepareStatement(
                 "select piutang.nota_piutang,piutang.tgl_piutang,piutang.nm_pasien,piutang.sisapiutang from piutang "+
-                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or pasien.nm_pasien like ?) ":"")+
+                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or piutang.nm_pasien like ?) ":"")+
                 "order by piutang.tgl_piutang,piutang.nota_piutang");
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
@@ -1238,7 +1260,7 @@ public final class DlgPendapatanPerAKunClosing extends javax.swing.JDialog {
             
             ps=koneksi.prepareStatement(
                 "select piutang.nota_piutang,piutang.tgl_piutang,piutang.nm_pasien,piutang.sisapiutang from piutang "+
-                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or pasien.nm_pasien like ?) ":"")+
+                "where piutang.tgl_piutang between ? and ? "+(!TCari.getText().trim().equals("")?" and (piutang.nota_piutang like ? or piutang.nm_pasien like ?) ":"")+
                 "order by piutang.tgl_piutang,piutang.nota_piutang");
             try {
                 ps.setString(1,Valid.SetTgl(Tgl1.getSelectedItem()+""));
