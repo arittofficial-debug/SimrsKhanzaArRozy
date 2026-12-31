@@ -524,6 +524,12 @@ public final class DlgReg extends javax.swing.JDialog {
             }
         }
         tbPetugas.setDefaultRenderer(Object.class, new WarnaTable());
+        // tanda "Rujukan Internal" di sebelah No.Rawat (warna baris tetap seperti biasa)
+        tbPetugas.getColumnModel().getColumn(2).setCellRenderer(fungsi.TandaKolom.rujukanInternal(2));
+        tbPetugas.getColumnModel().getColumn(2).setPreferredWidth(210);
+        // tanda "Data Pasien Tidak Lengkap" di sebelah No.RM (status nikah masih JOMBLO)
+        tbPetugas.getColumnModel().getColumn(7).setCellRenderer(fungsi.TandaKolom.dataPasienTidakLengkap(7));
+        tbPetugas.getColumnModel().getColumn(7).setPreferredWidth(205);
 
         tabMode2=new DefaultTableModel(null,new Object[]{
             "P","No.Rawat","Tanggal","Jam","Kode Dokter","Dokter Rujukan","Nomer RM",
