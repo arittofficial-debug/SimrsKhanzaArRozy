@@ -437,6 +437,9 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         tbKasirRalan.getColumnModel().getColumn(9).setCellRenderer(
             new RendererJenisBayar(koneksi, new WarnaTableKasirRalan(), 11, "2")
         );
+        // tanda "Rujukan Internal" di sebelah No.Rawat (warna baris tetap seperti biasa)
+        tbKasirRalan.getColumnModel().getColumn(11).setCellRenderer(fungsi.TandaKolom.rujukanInternal(11));
+        tbKasirRalan.getColumnModel().getColumn(11).setPreferredWidth(205);
         
         tabModekasir2=new DefaultTableModel(null,new String[]{
             "Kode Dokter","Dokter Rujukan","Nomer RM","Pasien",
