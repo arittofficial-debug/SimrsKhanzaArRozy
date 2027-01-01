@@ -1056,6 +1056,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TEvaluasi.setDocument(new batasInput((int)2000).getKata(TEvaluasi));
         TNadi.setDocument(new batasInput((byte)3).getOnlyAngka(TNadi));
         SpO2.setDocument(new batasInput((byte)3).getOnlyAngka(SpO2));
+        // SATUSEHAT: SOAP dibersihkan dari karakter kontrol ilegal, koma di angka TTV jadi titik, GCS 3 angka tanpa pemisah (456)
+        fungsi.SanitasiSatuSehat.pasangGCS(TGCS);
+        fungsi.SanitasiSatuSehat.pasang(new javax.swing.text.JTextComponent[]{TKeluhan,TPemeriksaan,TPenilaian,TindakLanjut,TInstruksi,TEvaluasi,TAlergi},new javax.swing.text.JTextComponent[]{TSuhu,TBerat,TTinggi,TRespirasi,TNadi,SpO2,LingkarPerut});
         TRespirasi.setDocument(new batasInput((byte)3).getOnlyAngka(TRespirasi));
         TTinggi_uteri.setDocument(new batasInput((byte)5).getKata(TTinggi_uteri));
         TLetak.setDocument(new batasInput((byte)50).getKata(TLetak));
@@ -2422,7 +2425,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass12.add(jLabel20);
         jLabel20.setBounds(-9, 130, 90, 23);
 
-        jLabel22.setText("GCS (E,V,M)");
+        jLabel22.setText("GCS (EVM)");
         jLabel22.setName("jLabel22"); 
         panelGlass12.add(jLabel22);
         jLabel22.setBounds(13, 205, 70, 23);
@@ -14204,10 +14207,13 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     }
 
     private boolean cekWajibPemeriksaan(){
+        fungsi.SanitasiSatuSehat.bersihkan(TKeluhan,TPemeriksaan,TPenilaian,TindakLanjut,TInstruksi,TEvaluasi,TAlergi);
+        fungsi.SanitasiSatuSehat.komaJadiTitik(TSuhu,TBerat,TTinggi,TRespirasi,TNadi,SpO2,LingkarPerut);
+        fungsi.SanitasiSatuSehat.gcsTanpaPemisah(TGCS);
         fungsi.WajibIsi.kosongkanStrip(TSuhu,TTensi,TBerat,TTinggi,TRespirasi,TNadi,SpO2,TGCS,TAlergi);
         return fungsi.WajibIsi.cek(
             "Suhu (\u00b0C)",TSuhu,"Tensi (mmHg)",TTensi,
-            "RR (/menit)",TRespirasi,"Nadi (/menit)",TNadi,"SpO2 (%)",SpO2,"GCS (E,V,M)",TGCS
+            "RR (/menit)",TRespirasi,"Nadi (/menit)",TNadi,"SpO2 (%)",SpO2,"GCS (EVM, 3 angka)",TGCS
         );
     }
 
