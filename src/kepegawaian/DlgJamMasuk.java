@@ -763,7 +763,7 @@ public class DlgJamMasuk extends javax.swing.JDialog {
                             param.put("emailrs",akses.getemailrs());   
                             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
                             Valid.MyReportqry("rptJammasuk.jasper","report","::[ Jadwal Pegawai ]::",
-                                    "select * from jam_masuk where shift like '%"+TCari.getText().trim()+"%'  order by shift",param);            
+                                    "select * from jam_masuk where shift like '%"+Valid.SetCari(TCari.getText().trim())+"%'  order by shift",param);            
                         break;
                 }
             }catch(Exception e){

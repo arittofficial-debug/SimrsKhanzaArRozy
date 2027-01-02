@@ -302,7 +302,7 @@ public class DlgUser extends javax.swing.JDialog {
                 "[J]Rekap Pasien Isolasi","[M]Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah","[L]Kirim Permintaan Diet Satu Sehat","[L]Mapping Diet Satu Sehat",
                 "[M]Pengkajian Awal Fungsi Kognitif MoCA-INA","[L]Mapping Jenis Bayar Satu Sehat","[L]Coverage/Kepesertaan Pasien Satu Sehat","[M]Pengkajian Awal Keperawatan Intensif Dewasa",
                 "[M]Master Masalah Keperawatan HCU/ICU","[M]Master Rencana Keperawatan HCU/ICU","[M]Pengkajian Awal Keperawatan Intensif Anak","[M]Master Masalah Keperawatan PICU",
-                "[M]Master Rencana Keperawatan PICU","[M]Pengkajian Awal Keperawatan Intensif Neonatus","[M]Master Masalah Keperawatan NICU","[M]Master Rencana Keperawatan NICU"
+                "[M]Master Rencana Keperawatan PICU","[M]Pengkajian Awal Keperawatan Intensif Neonatus","[M]Master Masalah Keperawatan NICU","[M]Master Rencana Keperawatan NICU","[D]Suhu Penyimpanan Obat"
         };
         
         tabMode=new DefaultTableModel(null,row){
@@ -637,7 +637,7 @@ public class DlgUser extends javax.swing.JDialog {
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
                 java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, java.lang.Boolean.class, 
-                java.lang.Boolean.class
+                java.lang.Boolean.class, java.lang.Boolean.class
              };
              @Override
              public Class getColumnClass(int columnIndex) {
@@ -651,7 +651,7 @@ public class DlgUser extends javax.swing.JDialog {
         tbUser.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbUser.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 1277;i++) {
+        for (i = 0; i < 1278;i++) {
             TableColumn column = tbUser.getColumnModel().getColumn(i);
             switch (i) {
                 case 0 -> column.setPreferredWidth(130);
@@ -1748,6 +1748,7 @@ public class DlgUser extends javax.swing.JDialog {
                 case 1274 -> column.setPreferredWidth(261);
                 case 1275 -> column.setPreferredWidth(194);
                 case 1276 -> column.setPreferredWidth(196);
+                case 1277 -> column.setPreferredWidth(144);
                 default -> column.setPreferredWidth(133);
             }
         }
@@ -3535,7 +3536,8 @@ public class DlgUser extends javax.swing.JDialog {
                     "master_rencana_keperawatan_intensif_anak='"+tbUser.getValueAt(i,1273).toString()+"',"+
                     "penilaian_awal_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1274).toString()+"',"+
                     "master_masalah_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1275).toString()+"',"+
-                    "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1276).toString()+"'")==true){
+                    "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(i,1276).toString()+"',"+
+                    "suhu_penyimpanan_obat='"+tbUser.getValueAt(i,1277).toString()+"'")==true){
                     emptTeks();
                 }
             }         
@@ -5096,7 +5098,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                         "master_rencana_keperawatan_intensif_anak='"+tbUser.getValueAt(barisdicopy,1273).toString()+"',"+
                                         "penilaian_awal_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1274).toString()+"',"+
                                         "master_masalah_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1275).toString()+"',"+
-                                        "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1276).toString()+"'");
+                                        "master_rencana_keperawatan_intensif_neonatus='"+tbUser.getValueAt(barisdicopy,1276).toString()+"',"+
+                                        "suhu_penyimpanan_obat='"+tbUser.getValueAt(barisdicopy,1277).toString()+"'");
                                 }
                                 userdicopy="";
                                 copyhakakses="";
@@ -5449,7 +5452,7 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                             "user.penilaian_awal_keperawatan_invasif_non_bedah,user.satu_sehat_kirim_nutritionorder,user.satu_sehat_mapping_diet,user.penilaian_awal_fungsi_kognitif_moca_ina,"+
                             "user.satu_sehat_mapping_penjab,user.satu_sehat_coverage,user.penilaian_awal_keperawatan_intensif_dewasa,user.master_masalah_keperawatan_intensif,user.master_rencana_keperawatan_intensif,"+
                             "user.penilaian_awal_keperawatan_intensif_anak,user.master_masalah_keperawatan_intensif_anak,user.master_rencana_keperawatan_intensif_anak,user.penilaian_awal_keperawatan_intensif_neonatus,"+
-                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus from user order by AES_DECRYPT(user.id_user,'nur')");
+                            "user.master_masalah_keperawatan_intensif_neonatus,user.master_rencana_keperawatan_intensif_neonatus,user.suhu_penyimpanan_obat from user order by AES_DECRYPT(user.id_user,'nur')");
                         try {
                             rs=ps.executeQuery();
                             i=0;
@@ -6740,7 +6743,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                            rs.getBoolean("master_rencana_keperawatan_intensif_anak"),
                                            rs.getBoolean("penilaian_awal_keperawatan_intensif_neonatus"),
                                            rs.getBoolean("master_masalah_keperawatan_intensif_neonatus"),
-                                           rs.getBoolean("master_rencana_keperawatan_intensif_neonatus")
+                                           rs.getBoolean("master_rencana_keperawatan_intensif_neonatus"),
+                                           rs.getBoolean("suhu_penyimpanan_obat")
                                         });
                                     }   
                                 } catch (Exception e) {
@@ -8019,7 +8023,8 @@ private void BtnPrintKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                        rs.getBoolean("master_rencana_keperawatan_intensif_anak"),
                                        rs.getBoolean("penilaian_awal_keperawatan_intensif_neonatus"),
                                        rs.getBoolean("master_masalah_keperawatan_intensif_neonatus"),
-                                       rs.getBoolean("master_rencana_keperawatan_intensif_neonatus")
+                                       rs.getBoolean("master_rencana_keperawatan_intensif_neonatus"),
+                                       rs.getBoolean("suhu_penyimpanan_obat")
                                     });
                                 }                                             
                              }

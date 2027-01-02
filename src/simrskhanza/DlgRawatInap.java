@@ -5307,7 +5307,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                String pas=" and reg_periksa.no_rkm_medis like '%"+TCariPasien.getText()+"%' ";
+                                String pas=" and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCariPasien.getText())+"%' ";
                     
                                 String tgl=" rawat_inap_dr.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+pas;
                                 Valid.MyReportqry("rptInapDr.jasper","report","::[ Data Rawat Inap Yang Ditangani Dokter ]::",
@@ -5320,13 +5320,13 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                                 "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                                 "and rawat_inap_dr.kd_jenis_prw=jns_perawatan_inap.kd_jenis_prw "+
                                                 "and rawat_inap_dr.kd_dokter=dokter.kd_dokter "+
-                                                "where "+tgl+" and rawat_inap_dr.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and jns_perawatan_inap.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and rawat_inap_dr.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and tgl_perawatan like '%"+TCari.getText().trim()+"%' "+
+                                                "where "+tgl+" and rawat_inap_dr.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and jns_perawatan_inap.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and rawat_inap_dr.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and tgl_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                                         " order by rawat_inap_dr.no_rawat desc",param);
                                 break;
                         }
@@ -5600,7 +5600,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                String pas=" and reg_periksa.no_rkm_medis like '%"+TCariPasien.getText()+"%' ";
+                                String pas=" and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCariPasien.getText())+"%' ";
                     
                                 String tgl=" rawat_inap_pr.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+pas;
                                 Valid.MyReportqry("rptInapPr.jasper","report","::[ Data Rawat Inap Yang Ditangani Perawat ]::",
@@ -5613,13 +5613,13 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                                 "and reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                                 "and rawat_inap_pr.kd_jenis_prw=jns_perawatan_inap.kd_jenis_prw "+
                                                 "and rawat_inap_pr.nip=petugas.nip where  "+
-                                                tgl+"and rawat_inap_pr.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and jns_perawatan_inap.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and rawat_inap_pr.nip like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and rawat_inap_pr.tgl_perawatan like '%"+TCari.getText().trim()+"%'  "+
+                                                tgl+"and rawat_inap_pr.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and jns_perawatan_inap.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and rawat_inap_pr.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and rawat_inap_pr.tgl_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%'  "+
                                                         "order by rawat_inap_pr.no_rawat desc",param);
                                 break;
                         }
@@ -5910,7 +5910,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                String pas=" and reg_periksa.no_rkm_medis like '%"+TCariPasien.getText()+"%' ";
+                                String pas=" and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCariPasien.getText())+"%' ";
                     
                                 String tgl=" rawat_inap_drpr.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+pas;
                                 Valid.MyReportqry("rptInapDrPr.jasper","report","::[ Data Rawat Inap Yang Ditangani Dokter ]::",
@@ -5924,15 +5924,15 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                                 "and rawat_inap_drpr.kd_jenis_prw=jns_perawatan_inap.kd_jenis_prw "+
                                                 "and rawat_inap_drpr.kd_dokter=dokter.kd_dokter "+
                                                 "and rawat_inap_drpr.nip=petugas.nip "+
-                                                "where "+tgl+" and rawat_inap_drpr.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and jns_perawatan_inap.nm_perawatan like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and rawat_inap_drpr.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and rawat_inap_drpr.nip like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and petugas.nama like '%"+TCari.getText().trim()+"%' or "+
-                                                tgl+"and tgl_perawatan like '%"+TCari.getText().trim()+"%' "+
+                                                "where "+tgl+" and rawat_inap_drpr.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and jns_perawatan_inap.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and rawat_inap_drpr.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and rawat_inap_drpr.nip like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and petugas.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                                tgl+"and tgl_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                                         " order by rawat_inap_drpr.no_rawat desc",param);
                                 break;
                         }
@@ -6259,7 +6259,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                String pas=" and reg_periksa.no_rkm_medis like '%"+TCariPasien.getText()+"%' ";
+                                String pas=" and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCariPasien.getText())+"%' ";
                     
                                 String tgl=" pemeriksaan_ranap.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+pas;
                                 Valid.MyReportqry("rptInapPemeriksaan.jasper","report","::[ Data Pemeriksaan Rawat Inap ]::",
@@ -6272,10 +6272,10 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                         "from pasien inner join reg_periksa on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                                         "inner join pemeriksaan_ranap on pemeriksaan_ranap.no_rawat=reg_periksa.no_rawat "+
                                         "inner join pegawai on pemeriksaan_ranap.nip=pegawai.nik where "+
-                                        tgl+"and (pemeriksaan_ranap.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                        "pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.alergi like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.keluhan like '%"+TCari.getText().trim()+"%' or "+
-                                        "pemeriksaan_ranap.penilaian like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.rtl like '%"+TCari.getText().trim()+"%' or pemeriksaan_ranap.pemeriksaan like '%"+TCari.getText().trim()+"%' or "+
-                                        "pegawai.nama like '%"+TCari.getText().trim()+"%') order by pemeriksaan_ranap.no_rawat desc",param);
+                                        tgl+"and (pemeriksaan_ranap.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        "pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeriksaan_ranap.alergi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeriksaan_ranap.keluhan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        "pemeriksaan_ranap.penilaian like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeriksaan_ranap.rtl like '%"+Valid.SetCari(TCari.getText().trim())+"%' or pemeriksaan_ranap.pemeriksaan like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        "pegawai.nama like '%"+Valid.SetCari(TCari.getText().trim())+"%') order by pemeriksaan_ranap.no_rawat desc",param);
                                 break;
                         }
                     }catch(Exception e){
@@ -6607,7 +6607,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                String pas=" and reg_periksa.no_rkm_medis like '%"+TCariPasien.getText()+"%' ";
+                                String pas=" and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCariPasien.getText())+"%' ";
                     
                                 String tgl=" pemeriksaan_obstetri_ranap.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+pas;
                                 Valid.MyReportqry("rptInapObstetri.jasper","report","::[ Data Pemeriksaan Obstetri Rawat Jalan ]::",
@@ -6619,11 +6619,11 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                         "pemeriksaan_obstetri_ranap.penurunan, pemeriksaan_obstetri_ranap.denominator, pemeriksaan_obstetri_ranap.ketuban, pemeriksaan_obstetri_ranap.feto " +
                                         "from pasien inner join reg_periksa inner join pemeriksaan_obstetri_ranap "+
                                         "on pemeriksaan_obstetri_ranap.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis where  "+
-                                        tgl+"and pemeriksaan_obstetri_ranap.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                        tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or  "+
-                                        tgl+"and pemeriksaan_obstetri_ranap.tinggi_uteri like '%"+TCari.getText().trim()+"%' or "+
-                                        tgl+"and pemeriksaan_obstetri_ranap.janin like '%"+TCari.getText().trim()+"%' or "+
-                                        tgl+"and pemeriksaan_obstetri_ranap.letak like '%"+TCari.getText().trim()+"%' "+
+                                        tgl+"and pemeriksaan_obstetri_ranap.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  "+
+                                        tgl+"and pemeriksaan_obstetri_ranap.tinggi_uteri like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        tgl+"and pemeriksaan_obstetri_ranap.janin like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        tgl+"and pemeriksaan_obstetri_ranap.letak like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                         "order by pemeriksaan_obstetri_ranap.no_rawat desc",param);
                                 break;
                         }
@@ -6938,7 +6938,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                 param.put("kontakrs",akses.getkontakrs());
                                 param.put("emailrs",akses.getemailrs());
                                 param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                                String pas=" and reg_periksa.no_rkm_medis like '%"+TCariPasien.getText()+"%' ";
+                                String pas=" and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCariPasien.getText())+"%' ";
                     
                                 String tgl=" pemeriksaan_ginekologi_ranap.tgl_perawatan between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' "+pas;
                                 Valid.MyReportqry("rptInapGinekologi.jasper","report","::[ Data Pemeriksaan Ginekologi Rawat Inap ]::",
@@ -6950,12 +6950,12 @@ public final class DlgRawatInap extends javax.swing.JDialog {
                                         "pemeriksaan_ginekologi_ranap.cavum_douglas " +
                                         "from pasien inner join reg_periksa inner join pemeriksaan_ginekologi_ranap "+
                                         "on pemeriksaan_ginekologi_ranap.no_rawat=reg_periksa.no_rawat and reg_periksa.no_rkm_medis=pasien.no_rkm_medis where  "+
-                                        tgl+"and pemeriksaan_ginekologi_ranap.no_rawat like '%"+TCari.getText().trim()+"%' or "+
-                                        tgl+"and reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or "+
-                                        tgl+"and pasien.nm_pasien like '%"+TCari.getText().trim()+"%' or  "+
-                                        tgl+"and pemeriksaan_ginekologi_ranap.inspeksi like '%"+TCari.getText().trim()+"%' or "+
-                                        tgl+"and pemeriksaan_ginekologi_ranap.inspeksi_vulva like '%"+TCari.getText().trim()+"%' or "+
-                                        tgl+"and pemeriksaan_ginekologi_ranap.inspekulo_gine like '%"+TCari.getText().trim()+"%' "+
+                                        tgl+"and pemeriksaan_ginekologi_ranap.no_rawat like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        tgl+"and reg_periksa.no_rkm_medis like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        tgl+"and pasien.nm_pasien like '%"+Valid.SetCari(TCari.getText().trim())+"%' or  "+
+                                        tgl+"and pemeriksaan_ginekologi_ranap.inspeksi like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        tgl+"and pemeriksaan_ginekologi_ranap.inspeksi_vulva like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                                        tgl+"and pemeriksaan_ginekologi_ranap.inspekulo_gine like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                         "order by pemeriksaan_ginekologi_ranap.no_rawat desc",param);
                                 break;
                         }

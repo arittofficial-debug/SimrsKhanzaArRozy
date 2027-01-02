@@ -1208,10 +1208,10 @@ public final class DlgSetOtoRalan extends javax.swing.JDialog {
                                "from set_otomatis_tindakan_ralan inner join dokter inner join jns_perawatan on  "+
                                "set_otomatis_tindakan_ralan.kd_dokter=dokter.kd_dokter and "+
                                "set_otomatis_tindakan_ralan.kd_jenis_prw=jns_perawatan.kd_jenis_prw "+
-                               "where set_otomatis_tindakan_ralan.kd_dokter like '%"+TCari.getText().trim()+"%' or "+
-                               "dokter.nm_dokter like '%"+TCari.getText().trim()+"%' or "+
-                               "set_otomatis_tindakan_ralan.kd_jenis_prw like '%"+TCari.getText().trim()+"%' or "+
-                               "jns_perawatan.nm_perawatan like '%"+TCari.getText().trim()+"%' "+
+                               "where set_otomatis_tindakan_ralan.kd_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "dokter.nm_dokter like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "set_otomatis_tindakan_ralan.kd_jenis_prw like '%"+Valid.SetCari(TCari.getText().trim())+"%' or "+
+                               "jns_perawatan.nm_perawatan like '%"+Valid.SetCari(TCari.getText().trim())+"%' "+
                                " order by dokter.nm_dokter",param);
                         break;
                 }
