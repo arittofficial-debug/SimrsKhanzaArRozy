@@ -32,8 +32,9 @@ public class SatuSehatCekNIK {
     private JsonNode root;
     private JsonNode response;
     private FileReader dataPropinsi,dataKabupaten,dataKecamatan,dataKelurahan;
-    private final Map<String,String> cacheIDPasien=new ConcurrentHashMap<>();
-    private final Map<String,String> cacheIDPraktisi=new ConcurrentHashMap<>();
+    //dipakai bersama pengiriman utama dan Composition supaya NIK yang sama tidak dicari dua kali
+    private static final Map<String,String> cacheIDPasien=new ConcurrentHashMap<>();
+    private static final Map<String,String> cacheIDPraktisi=new ConcurrentHashMap<>();
         
     public SatuSehatCekNIK(){
         super();
@@ -53,7 +54,7 @@ public class SatuSehatCekNIK {
             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
             requestEntity = new HttpEntity(headers);
             System.out.println("URL : "+link+"/Patient?identifier=https://fhir.kemkes.go.id/id/nik|"+cari);
-            json=api.getRest().exchange(link+"/Patient?identifier=https://fhir.kemkes.go.id/id/nik|"+cari, HttpMethod.GET, requestEntity, String.class).getBody();
+            json=api.kirim(link+"/Patient?identifier=https://fhir.kemkes.go.id/id/nik|"+cari, HttpMethod.GET, null, headers).getBody();
             System.out.println("JSON : "+json);
             root = mapper.readTree(json);
             for(JsonNode list:root.path("entry")){
@@ -252,7 +253,7 @@ public class SatuSehatCekNIK {
             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
             requestEntity = new HttpEntity(headers);
             System.out.println("URL : "+link+"/Patient?identifier=https://fhir.kemkes.go.id/id/nik|"+cari);
-            json=api.getRest().exchange(link+"/Patient?identifier=https://fhir.kemkes.go.id/id/nik|"+cari, HttpMethod.GET, requestEntity, String.class).getBody();
+            json=api.kirim(link+"/Patient?identifier=https://fhir.kemkes.go.id/id/nik|"+cari, HttpMethod.GET, null, headers).getBody();
             System.out.println("JSON : "+json);
             root = mapper.readTree(json);
             for(JsonNode list:root.path("entry")){
@@ -278,7 +279,7 @@ public class SatuSehatCekNIK {
             headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
             requestEntity = new HttpEntity(headers);
             System.out.println("URL : "+link+"/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|"+cari);
-            json=api.getRest().exchange(link+"/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|"+cari, HttpMethod.GET, requestEntity, String.class).getBody();
+            json=api.kirim(link+"/Practitioner?identifier=https://fhir.kemkes.go.id/id/nik|"+cari, HttpMethod.GET, null, headers).getBody();
             System.out.println("JSON : "+json);
             root = mapper.readTree(json);
             response = root.path("entry");

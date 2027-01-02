@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.5.1  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="0f505995-42c1-4cc5-b34d-0896041d3a11">
 	<property name="ireport.zoom" value="1.5"/>
 	<property name="ireport.x" value="0"/>
@@ -70,82 +69,43 @@ from audit_bundle_ido inner join ruang_audit_kepatuhan on audit_bundle_ido.id_ru
 		<property name="com.jaspersoft.studio.field.tree.path" value="audit_bundle_ido"/>
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
-	<variable name="ttlpenilaian" class="java.lang.Double" calculation="Sum">
-		<variableExpression><![CDATA[(($F{pencukuran_rambut}.equals("NA")?0:1)+($F{antibiotik}.equals("NA")?0:1)+($F{temperature}.equals("NA")?0:1)+($F{sugar}.equals("NA")?0:1))==0 ? null :
-((($F{pencukuran_rambut}.equals("NA")?0.0:Double.parseDouble($F{pencukuran_rambut}.replaceAll("Ya","1").replaceAll("Tidak","0")))+
-($F{antibiotik}.equals("NA")?0.0:Double.parseDouble($F{antibiotik}.replaceAll("Ya","1").replaceAll("Tidak","0")))+
-($F{temperature}.equals("NA")?0.0:Double.parseDouble($F{temperature}.replaceAll("Ya","1").replaceAll("Tidak","0")))+
-($F{sugar}.equals("NA")?0.0:Double.parseDouble($F{sugar}.replaceAll("Ya","1").replaceAll("Tidak","0"))))
-/
-(($F{pencukuran_rambut}.equals("NA")?0:1)+($F{antibiotik}.equals("NA")?0:1)+($F{temperature}.equals("NA")?0:1)+($F{sugar}.equals("NA")?0:1)))*100]]></variableExpression>
+	<variable name="ttlpenilaian" class="java.lang.String" calculation="Sum">
+		<variableExpression><![CDATA[(((Double.parseDouble($F{pencukuran_rambut}.replaceAll("Ya","1").replaceAll("Tidak","0"))+
+Double.parseDouble($F{antibiotik}.replaceAll("Ya","1").replaceAll("Tidak","0"))+
+Double.parseDouble($F{temperature}.replaceAll("Ya","1").replaceAll("Tidak","0"))+
+Double.parseDouble($F{sugar}.replaceAll("Ya","1").replaceAll("Tidak","0")))/4)*100)]]></variableExpression>
 	</variable>
 	<variable name="pencukuran_rambut" class="java.lang.Double" calculation="Average">
-		<variableExpression><![CDATA[$F{pencukuran_rambut}.equals("NA")?null:Double.parseDouble($F{pencukuran_rambut}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
+		<variableExpression><![CDATA[Double.parseDouble($F{pencukuran_rambut}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
 	</variable>
 	<variable name="antibiotik" class="java.lang.Double" calculation="Average">
-		<variableExpression><![CDATA[$F{antibiotik}.equals("NA")?null:Double.parseDouble($F{antibiotik}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
+		<variableExpression><![CDATA[Double.parseDouble($F{antibiotik}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
 	</variable>
 	<variable name="temperature" class="java.lang.Double" calculation="Average">
-		<variableExpression><![CDATA[$F{temperature}.equals("NA")?null:Double.parseDouble($F{temperature}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
+		<variableExpression><![CDATA[Double.parseDouble($F{temperature}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
 	</variable>
 	<variable name="sugar" class="java.lang.Double" calculation="Average">
-		<variableExpression><![CDATA[$F{sugar}.equals("NA")?null:Double.parseDouble($F{sugar}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
+		<variableExpression><![CDATA[Double.parseDouble($F{sugar}.replaceAll("Ya","1").replaceAll("Tidak","0"))]]></variableExpression>
 	</variable>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<title>
-		<band height="75" splitType="Stretch">
+		<band height="97" splitType="Stretch">
 			<staticText>
-				<reportElement x="2" y="52" width="797" height="23" uuid="ac6b5ade-def5-4da3-a9ec-6b5ba71a59b8"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="11" isBold="false"/>
+				<reportElement x="2" y="74" width="797" height="23" uuid="ac6b5ade-def5-4da3-a9ec-6b5ba71a59b8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="11" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[DATA AUDIT BUNDLE IDO (INFEKSI DAERAH OPERASI)]]></text>
 			</staticText>
-			<image scaleImage="FillFrame" onErrorType="Blank">
-				<reportElement x="0" y="2" width="48" height="45" uuid="0b5ac850-d047-49b2-9a74-6249b9e226e8"/>
-				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			<image scaleImage="RetainShape" hAlign="Center" onErrorType="Blank">
+				<reportElement x="192" y="-10" width="417" height="80" uuid="61a8e3e2-00a5-44ac-b4a0-27718fa4a5d8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA["kop-arrozy-baru.png"]]></imageExpression>
 			</image>
-			<textField>
-				<reportElement x="2" y="0" width="798" height="17" uuid="dace3819-932a-480b-b0b1-f5f7e8b4be00"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="12"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="2" y="14" width="798" height="14" uuid="394913e0-9565-49b9-a406-7a5545e19543"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="9"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="2" y="35" width="798" height="14" uuid="80bbf59e-ceb5-4262-91b7-8497f698bbce"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="9"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA["E-mail : "+$P{emailrs}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="2" y="25" width="798" height="14" uuid="4e807905-a6c5-40df-b608-bc62d78efc98"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="9"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
-			</textField>
-			<line>
-				<reportElement x="0" y="48" width="800" height="1" uuid="4fb76038-b325-403c-b1dd-64632d65ad1c"/>
-				<graphicElement>
-					<pen lineWidth="2.0" lineStyle="Double"/>
-				</graphicElement>
-			</line>
 		</band>
 	</title>
 	<pageHeader>
@@ -301,14 +261,10 @@ from audit_bundle_ido inner join ruang_audit_kepatuhan on audit_bundle_ido.id_ru
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[(($F{pencukuran_rambut}.equals("NA")?0:1)+($F{antibiotik}.equals("NA")?0:1)+($F{temperature}.equals("NA")?0:1)+($F{sugar}.equals("NA")?0:1))==0 ? "-" :
-Math.round(((
-($F{pencukuran_rambut}.equals("NA")?0.0:Double.parseDouble($F{pencukuran_rambut}.replaceAll("Ya","1").replaceAll("Tidak","0")))+
-($F{antibiotik}.equals("NA")?0.0:Double.parseDouble($F{antibiotik}.replaceAll("Ya","1").replaceAll("Tidak","0")))+
-($F{temperature}.equals("NA")?0.0:Double.parseDouble($F{temperature}.replaceAll("Ya","1").replaceAll("Tidak","0")))+
-($F{sugar}.equals("NA")?0.0:Double.parseDouble($F{sugar}.replaceAll("Ya","1").replaceAll("Tidak","0"))))
-/
-(($F{pencukuran_rambut}.equals("NA")?0:1)+($F{antibiotik}.equals("NA")?0:1)+($F{temperature}.equals("NA")?0:1)+($F{sugar}.equals("NA")?0:1)))*100)+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Math.round(((Double.parseDouble($F{pencukuran_rambut}.replaceAll("Ya","1").replaceAll("Tidak","0"))+
+Double.parseDouble($F{antibiotik}.replaceAll("Ya","1").replaceAll("Tidak","0"))+
+Double.parseDouble($F{temperature}.replaceAll("Ya","1").replaceAll("Tidak","0"))+
+Double.parseDouble($F{sugar}.replaceAll("Ya","1").replaceAll("Tidak","0")))/4)*100)+" %"]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
@@ -384,7 +340,7 @@ Math.round(((
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{pencukuran_rambut}==null?"-":Math.round($V{pencukuran_rambut}*100)+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Math.round($V{pencukuran_rambut}*100)+" %"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="471" y="0" width="90" height="10" uuid="4055e148-280f-476a-9b86-4050455c4d2c">
@@ -394,7 +350,7 @@ Math.round(((
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{antibiotik}==null?"-":Math.round($V{antibiotik}*100)+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Math.round($V{antibiotik}*100)+" %"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="561" y="0" width="89" height="10" uuid="21682df1-d485-40c7-8020-e751ef9bc6d9">
@@ -404,7 +360,7 @@ Math.round(((
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{temperature}==null?"-":Math.round($V{temperature}*100)+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Math.round($V{temperature}*100)+" %"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="650" y="0" width="90" height="10" uuid="d18467a9-d1b7-4649-ad01-2b6346979b2f">
@@ -414,7 +370,7 @@ Math.round(((
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$V{sugar}==null?"-":Math.round($V{sugar}*100)+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Math.round($V{sugar}*100)+" %"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
 				<reportElement positionType="Float" x="740" y="0" width="59" height="10" uuid="b05f9985-6442-4992-94a2-b6a58eec536c">
@@ -424,7 +380,11 @@ Math.round(((
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[($V{ttlpenilaian}==null || $V{REPORT_COUNT}==0) ? "-" : Math.round($V{ttlpenilaian}/$V{REPORT_COUNT})+" %"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[Math.round((($V{pencukuran_rambut}*100)+
+	($V{antibiotik}*100)+
+	($V{temperature}*100)+
+	($V{sugar}*100)
+)/4)+" %"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement positionType="Float" x="0" y="0" width="145" height="10" uuid="09888425-967b-48f7-b721-d07cc1ecb2dd">

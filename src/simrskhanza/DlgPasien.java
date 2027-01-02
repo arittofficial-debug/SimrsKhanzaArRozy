@@ -3809,7 +3809,9 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             Valid.textKosong(TNm,"nama pasien");
         }else if(nmpnj.getText().trim().equals("")||Kdpnj.getText().trim().equals("")){
             Valid.textKosong(Kdpnj,"Asuransi/Askes/Png.Jawab");
-        }else if(no_ktp.equals("Yes")&&(TKtp.getText().trim().length()<p_no_ktp)){
+        }else if(!bolehSimpanNIK(TNo.getText().trim())){
+            TKtp.requestFocus();
+        }else if(no_ktp.equals("Yes")&&!fungsi.NikSementara.wna(TKtp.getText())&&(TKtp.getText().trim().length()<p_no_ktp)){
             Valid.textKosong(TKtp,"No.KTP/SIM minimal "+p_no_ktp+" karakter dan ");            
         }else if(tmp_lahir.equals("Yes")&&(TTmp.getText().trim().length()<p_tmp_lahir)){
             Valid.textKosong(TTmp,"Tempat Lahir minimal "+p_tmp_lahir+" karakter dan ");            
@@ -4155,7 +4157,9 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             Valid.textKosong(TNm,"nama pasien");
         }else if(nmpnj.getText().trim().equals("")||Kdpnj.getText().trim().equals("")){
             Valid.textKosong(Kdpnj,"Asuransi/Askes/Png.Jawab");
-        }else if(no_ktp.equals("Yes")&&(TKtp.getText().trim().length()<p_no_ktp)){
+        }else if(!bolehSimpanNIK(Kd2.getText().trim())){
+            TKtp.requestFocus();
+        }else if(no_ktp.equals("Yes")&&!fungsi.NikSementara.wna(TKtp.getText())&&(TKtp.getText().trim().length()<p_no_ktp)){
             Valid.textKosong(TKtp,"No.KTP/SIM minimal "+p_no_ktp+" karakter dan ");            
         }else if(tmp_lahir.equals("Yes")&&(TTmp.getText().trim().length()<p_tmp_lahir)){
             Valid.textKosong(TTmp,"Tempat Lahir minimal "+p_tmp_lahir+" karakter dan ");            
@@ -6173,6 +6177,18 @@ private void TKtpKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKtp
                     TKtp.requestFocusInWindow();
                 }
                 return;
+            }
+
+            if (fungsi.NikSementara.wna(nik)) {
+                nik = fungsi.NikSementara.rapikan(nik);
+                if (!nik.equals(TKtp.getText())) {
+                    TKtp.setText(nik);
+                }
+                if (!fungsi.NikSementara.pasporValid(nik)) {
+                    JOptionPane.showMessageDialog(this, fungsi.NikSementara.larangan(null, nik, false));
+                    TKtp.requestFocusInWindow();
+                    return;
+                }
             }
 
             cekStatusIHS(nik);
@@ -10323,6 +10339,123 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         TKtp.requestFocusInWindow();
         TKtpKeyPressed(new KeyEvent(TKtp,KeyEvent.KEY_PRESSED,System.currentTimeMillis(),0,KeyEvent.VK_ENTER,'\n'));
     }
+
+    // ---- paspor WNA & pasien tidak berkenan menunjukkan KTP ----
+    private final javax.swing.JButton BtnWNA=new javax.swing.JButton("WNA"){
+        // tetap aktif walau isian lain masih dikunci, karena nomor identitas diisi paling awal
+        @Override public void setEnabled(boolean b){ super.setEnabled(true); }
+    };
+    private final widget.MenuItem ppTidakBerkenanKTP=new widget.MenuItem();
+    private final widget.MenuItem ppDaftarTidakBerkenanKTP=new widget.MenuItem();
+
+    private void pasangWNA(){
+        BtnWNA.setFont(new java.awt.Font("Tahoma",1,10));
+        BtnWNA.setMargin(new java.awt.Insets(0,4,0,4));
+        BtnWNA.setFocusable(false);
+        BtnWNA.setName("BtnWNA");
+        BtnWNA.addActionListener(e->gantiWNA());
+        FormInput.add(BtnWNA);
+        BtnWNA.setBounds(326,40,64,22);
+        aturModeWNA();
+        pasangMenuRM(ppTidakBerkenanKTP,"Ubah Status Tidak Berkenan Menunjukkan KTP","ppTidakBerkenanKTP");
+        ppTidakBerkenanKTP.addActionListener(e->ubahTidakBerkenan());
+        pasangMenuRM(ppDaftarTidakBerkenanKTP,"Daftar Pasien Tidak Berkenan Menunjukkan KTP","ppDaftarTidakBerkenanKTP");
+        ppDaftarTidakBerkenanKTP.addActionListener(e->fungsi.NikSementara.tampilkanDaftarMenolak(this));
+    }
+
+    private void pasangMenuRM(widget.MenuItem menu,String teks,String nama){
+        menu.setFont(new java.awt.Font("Tahoma",0,11));
+        menu.setForeground(new java.awt.Color(50,50,50));
+        menu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        menu.setText(teks);
+        menu.setName(nama);
+        menu.setPreferredSize(new java.awt.Dimension(290,26));
+        menu.setEnabled(false); // dibuka di isCek() untuk Rekam Medis (hak akses Gabung RM)
+        jPopupMenu1.add(menu);
+    }
+
+    /** Label, lebar isian dan tulisan tombol mengikuti isi kolom: berawalan WNA- berarti paspor. */
+    private void aturModeWNA(){
+        boolean wna=fungsi.NikSementara.wna(TKtp.getText());
+        jLabel15.setText(wna?"Paspor :":"NIK :");
+        jLabel15.setBounds(0,10,wna?48:30,23);
+        TKtp.setBounds(wna?52:40,10,wna?158:170,23);
+        BtnWNA.setText(wna?"Pakai NIK":"WNA");
+        BtnWNA.setToolTipText(wna?"Kembali mengisi NIK 16 angka":"Pasien WNA: isi nomor paspor 6-9 huruf/angka (WNA yang punya NIK tetap pakai NIK)");
+        BtnWNA.setBounds(326,40,wna?76:64,22);
+    }
+
+    private void gantiWNA(){
+        if(!TKtp.isEnabled()||!TKtp.isEditable()){
+            return;
+        }
+        boolean wna=fungsi.NikSementara.wna(TKtp.getText());
+        String isi=TKtp.getText().trim();
+        if(!isi.isEmpty()&&!isi.equalsIgnoreCase(fungsi.NikSementara.AWALAN_WNA)&&!fungsi.NikSementara.cek(isi)){
+            if(JOptionPane.showConfirmDialog(this,(wna?"Nomor paspor":"NIK")+" sudah terisi. Ganti dengan "+(wna?"NIK":"nomor paspor WNA")+"?",
+                    "Jenis Identitas Pasien",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION){
+                return;
+            }
+        }
+        TKtp.setText(wna?"":fungsi.NikSementara.AWALAN_WNA);
+        TKtp.requestFocusInWindow();
+        SwingUtilities.invokeLater(()->TKtp.setCaretPosition(TKtp.getText().length()));
+    }
+
+    /** Dipanggil sebelum simpan/edit: format paspor dan aturan status tidak berkenan (khusus Rekam Medis). */
+    private boolean bolehSimpanNIK(String norm){
+        String baru=fungsi.NikSementara.rapikan(TKtp.getText());
+        if(!baru.equals(TKtp.getText())){
+            TKtp.setText(baru);
+        }
+        String lama=fungsi.NikSementara.tersimpan(norm);
+        String pesan=fungsi.NikSementara.larangan(lama,baru,akses.getgabung_rm());
+        if(pesan!=null){
+            JOptionPane.showMessageDialog(this,pesan,"Nomor Identitas Pasien",JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
+
+    private void ubahTidakBerkenan(){
+        if(!akses.getgabung_rm()){
+            JOptionPane.showMessageDialog(this,"Status ini hanya bisa diubah oleh Rekam Medis.");
+            return;
+        }
+        String norm=Kd2.getText().trim();
+        String lama=norm.equals("")?null:fungsi.NikSementara.tersimpan(norm);
+        if(lama==null){
+            JOptionPane.showMessageDialog(this,"Silahkan pilih dulu pasien pada tabel...!!!");
+            return;
+        }
+        boolean sekarangMenolak=fungsi.NikSementara.menolak(lama);
+        if(!sekarangMenolak&&fungsi.NikSementara.masalah(lama)==null){
+            JOptionPane.showMessageDialog(this,"Pasien "+TNm.getText()+" sudah punya NIK/paspor, status ini tidak diperlukan.");
+            return;
+        }
+        if(JOptionPane.showConfirmDialog(this,"Pasien : "+norm+" "+TNm.getText()+"\n\n"
+                +(sekarangMenolak?"Batalkan status tidak berkenan? Pasien akan muncul lagi di popup pengingat NIK."
+                    :"Tandai pasien tidak berkenan menunjukkan KTP?\nNIK sementara tetap dipakai dan pasien tidak muncul lagi di popup pengingat NIK."),
+                "Tidak Berkenan Menunjukkan KTP",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION){
+            return;
+        }
+        String baru=fungsi.NikSementara.ubahStatus(lama,!sekarangMenolak);
+        Sequel.mengedittf("pasien","no_rkm_medis=? and ifnull(no_ktp,'')=?","no_ktp=?",3,new String[]{baru,norm,lama});
+        if(!baru.equals(fungsi.NikSementara.tersimpan(norm))){
+            JOptionPane.showMessageDialog(this,"Status gagal diubah. Muat ulang data pasien, lalu coba lagi.");
+            return;
+        }
+        for(javax.swing.JTable t:new javax.swing.JTable[]{tbPasien,tbPasien2,tbPasien3}){
+            for(int i=0;i<t.getRowCount();i++){
+                if(t.getValueAt(i,1)!=null&&norm.equals(t.getValueAt(i,1).toString())){
+                    t.setValueAt(baru,i,3);
+                }
+            }
+        }
+        TKtp.setText(baru);
+        JOptionPane.showMessageDialog(this,sekarangMenolak?"Status tidak berkenan dibatalkan.":"Pasien ditandai tidak berkenan menunjukkan KTP.");
+    }
+
     private String nikStatusIHS="";
     private int urutCekIHS=0;
     private final javax.swing.Timer tundaCekIHS=new javax.swing.Timer(700,e->cekIHSOtomatis());
@@ -10335,7 +10468,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
 
     private void cekIHSOtomatis(){
         String n=TKtp.getText().trim();
-        if(n.matches("\\d{16}")&&!n.equals(nikStatusIHS)){
+        if((n.matches("\\d{16}")||fungsi.NikSementara.wna(n)&&n.length()>fungsi.NikSementara.AWALAN_WNA.length())&&!n.equals(nikStatusIHS)){
             cekStatusIHS(n);
         }
     }
@@ -10354,7 +10487,9 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
             +"<br>a. Klik kolom NIK, lalu tekan Enter"
             +"<br>b. Pilih Yes untuk pendaftaran pasien"
             +"<br>c. Klik <b>Tanpa KTP</b>, NIK otomatis dibuatkan"
-            +"<br>d. Isi data pasien yang ada dan sesuai</li></ol>"
+            +"<br>d. Isi data pasien yang ada dan sesuai</li>"
+            +"<li>Pasien WNA : klik <b>WNA</b>, lalu isi nomor paspor (6-9 huruf/angka).</li>"
+            +"<li>Pasien tidak berkenan menunjukkan KTP : pakai <b>Tanpa KTP</b>, lalu hubungi Rekam Medis.</li></ol>"
             +"<b>NB :</b> IHS (Indonesia Health Services) syarat terkirimnya data Encounter SATUSEHAT."
             +"</div></html>");
         tutorial.setName("LblTutorialNIK");
@@ -10365,12 +10500,12 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         tutorial.setBackground(new java.awt.Color(255,255,204));
         tutorial.setBorder(javax.swing.BorderFactory.createEmptyBorder(4,10,4,8));
         FormInput.add(tutorial);
-        tutorial.setBounds(890,10,400,164);
+        tutorial.setBounds(890,10,400,216);
         // kotak "Cara Input Alamat" digeser ke bawah tutorial, lebarnya disamakan
-        jPanel1.setBounds(890,182,400,90);
-        jLabel45.setBounds(890,182,130,30);
-        jLabel47.setBounds(900,202,270,30);
-        jLabel46.setBounds(900,222,280,30);
+        jPanel1.setBounds(890,234,400,90);
+        jLabel45.setBounds(890,234,130,30);
+        jLabel47.setBounds(900,254,270,30);
+        jLabel46.setBounds(900,274,280,30);
     }
 
     private void pasangStatusIHS(){
@@ -10390,6 +10525,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         FormInput.add(BtnTanpaKTP);
         BtnTanpaKTP.setBounds(237,40,85,22);
         pasangTutorialNIK();
+        pasangWNA();
         aturTanpaKTP(!TKtp.getText().trim().matches("\\d{16}"));
         notifPetunjukNIK();
         TKtp.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
@@ -10404,6 +10540,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     }
 
     private void nikBerubah(){
+        aturModeWNA();
         if(!TKtp.getText().trim().equals(nikStatusIHS)){
             nikStatusIHS="";
             urutCekIHS++;
@@ -10417,6 +10554,23 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         final int urut=++urutCekIHS;
         nikStatusIHS=nik;
         aturTanpaKTP(false);
+        if(fungsi.NikSementara.wna(nik)){
+            if(fungsi.NikSementara.pasporValid(fungsi.NikSementara.rapikan(nik))){
+                LblStatusIHS.tampil(BIRU_MUDA,BIRU,BIRU_TUA,"Pasien WNA (paspor)",
+                    "Format nomor paspor sesuai.\nIHS SATUSEHAT untuk paspor belum bisa dicek dari aplikasi. Silakan hubungi RM.");
+            }else{
+                LblStatusIHS.tampil(MERAH_MUDA,MERAH,MERAH_TUA,"Paspor harus 6-9 huruf/angka",
+                    "Isi nomor paspor setelah awalan "+fungsi.NikSementara.AWALAN_WNA+", 6-9 huruf/angka tanpa spasi atau simbol.");
+            }
+            return;
+        }
+        if(fungsi.NikSementara.menolak(nik)){
+            LblStatusIHS.tampil(ABU_MUDA,ABU,ABU_TUA,"Tidak berkenan tunjukkan KTP",
+                "Pasien tidak berkenan menunjukkan KTP, sudah ditandai Rekam Medis.\n"
+                +"Pasien tidak muncul di popup pengingat dan IHS SATUSEHAT tidak bisa dicek.\n"
+                +"Kalau pasien akhirnya memberikan KTP, langsung ganti dengan NIK asli.");
+            return;
+        }
         if(fungsi.NikSementara.cek(nik)){
             LblStatusIHS.tampil(ORANYE_MUDA,ORANYE,ORANYE_TUA,"NIK sementara (tanpa KTP)",
                 "Pasien belum membawa KTP/KK. NIK ini sementara, dibuat "
@@ -11748,6 +11902,8 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         BtnEdit.setEnabled(akses.getpasien());
         BtnPrint.setEnabled(akses.getpasien());
         ppGabungRM.setEnabled(akses.getgabung_rm());
+        ppTidakBerkenanKTP.setEnabled(akses.getgabung_rm());
+        ppDaftarTidakBerkenanKTP.setEnabled(akses.getgabung_rm());
         ppRiwayat.setEnabled(akses.getresume_pasien());
         ppCatatanPasien.setEnabled(akses.getcatatan_pasien());
         ppPasienCorona.setEnabled(akses.getpasien_corona());

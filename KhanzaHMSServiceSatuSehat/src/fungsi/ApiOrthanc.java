@@ -60,9 +60,10 @@ public class ApiOrthanc {
     
     public JsonNode AmbilSeries(String Norm,String Tanggal1,String Tanggal2){
         System.out.println("Percobaan Mengambil Photo Pasien : "+Norm);
+        root=mapper.createArrayNode();
         try{
             headers = new HttpHeaders();
-            System.out.println("Auth : "+authEncrypt);
+            //System.out.println("Auth : "+authEncrypt);
             headers.add("Authorization", "Basic "+authEncrypt);
             requestJson = "{"+
                               "\"Level\": \"Study\","+
@@ -88,7 +89,7 @@ public class ApiOrthanc {
         System.out.println("Percobaan Mengambil Gambar PNG : "+NoRawat+", Series : "+Series);
         try{
             headers = new HttpHeaders();
-            System.out.println("Auth : "+authEncrypt);
+            //System.out.println("Auth : "+authEncrypt);
             headers.add("Authorization", "Basic "+authEncrypt);
             requestEntity = new HttpEntity(headers);
             System.out.println("URL : "+koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/series/"+Series);
@@ -120,7 +121,7 @@ public class ApiOrthanc {
         System.out.println("Percobaan Mengambil Gambar JPG : "+NoRawat+", Series : "+Series);
         try{
             headers = new HttpHeaders();
-            System.out.println("Auth : "+authEncrypt);
+            //System.out.println("Auth : "+authEncrypt);
             headers.add("Authorization", "Basic "+authEncrypt);
             requestEntity = new HttpEntity(headers);
             System.out.println("URL : "+koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/series/"+Series);
@@ -152,7 +153,7 @@ public class ApiOrthanc {
         System.out.println("Percobaan Mengambil Gambar BMP : "+NoRawat+", Series : "+Series);
         try{
             headers = new HttpHeaders();
-            System.out.println("Auth : "+authEncrypt);
+            //System.out.println("Auth : "+authEncrypt);
             headers.add("Authorization", "Basic "+authEncrypt);
             requestEntity = new HttpEntity(headers);
             System.out.println("URL : "+koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/series/"+Series);
@@ -184,7 +185,7 @@ public class ApiOrthanc {
         System.out.println("Percobaan Mengambil Gambar DCM : "+NoRawat+", Series : "+Series);
         try{
             headers = new HttpHeaders();
-            System.out.println("Auth : "+authEncrypt);
+            //System.out.println("Auth : "+authEncrypt);
             headers.add("Authorization", "Basic "+authEncrypt);
             requestEntity = new HttpEntity(headers);
             System.out.println("URL : "+koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/series/"+Series);

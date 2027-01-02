@@ -2830,8 +2830,6 @@ public final class akses {
                         akses.pcra_icra_monitoring_infeksi=rs2.getBoolean("pcra_icra_monitoring_infeksi");
                         akses.pcra_icra_item_evaluasi=rs2.getBoolean("pcra_icra_item_evaluasi");
                         akses.pcra_icra_evaluasi_akhir=rs2.getBoolean("pcra_icra_evaluasi_akhir");
-                        akses.konsultasi_pasien=rs2.getBoolean("konsultasi_pasien");
-                        akses.jawaban_konsultasi_pasien=rs2.getBoolean("jawaban_konsultasi_pasien");
                         akses.pcra_icra_item_monitoring_konstruksi=rs2.getBoolean("pcra_icra_item_monitoring_konstruksi");
                         akses.pcra_icra_monitoring_konstruksi=rs2.getBoolean("pcra_icra_monitoring_konstruksi");
                         akses.pcra_icra_item_evaluasi_konstruksi=rs2.getBoolean("pcra_icra_item_evaluasi_konstruksi");
