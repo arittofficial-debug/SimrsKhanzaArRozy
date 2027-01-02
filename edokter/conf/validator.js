@@ -310,7 +310,7 @@ function validasiIsi()
         var TxtIsi41  		= document.getElementById("TxtIsi41");
         var MsgIsi41 		= document.getElementById("MsgIsi41");
 
- 	if (TxtIsi1.value.length == 0)
+ 	if ((TxtIsi1)&&(TxtIsi1.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi1').style.backgroundColor = ");
   		MsgIsi1.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -318,7 +318,7 @@ function validasiIsi()
   		return false;
  	}
  	else
-        if (TxtIsi2.value.length == 0)
+        if ((TxtIsi2)&&(TxtIsi2.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi2').style.backgroundColor = ");
   		MsgIsi2.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -326,7 +326,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi3.value.length == 0)
+        if ((TxtIsi3)&&(TxtIsi3.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi3').style.backgroundColor = ");
   		MsgIsi3.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -334,7 +334,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi4.value.length == 0)
+        if ((TxtIsi4)&&(TxtIsi4.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi4').style.backgroundColor = ");
   		MsgIsi4.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -342,7 +342,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi5.value.length == 0)
+        if ((TxtIsi5)&&(TxtIsi5.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi5').style.backgroundColor = ");
   		MsgIsi5.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -350,7 +350,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi6.value.length == 0)
+        if ((TxtIsi6)&&(TxtIsi6.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi6').style.backgroundColor = ");
   		MsgIsi6.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -358,7 +358,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi7.value.length == 0)
+        if ((TxtIsi7)&&(TxtIsi7.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi7').style.backgroundColor = ");
   		MsgIsi7.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -366,7 +366,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi8.value.length == 0)
+        if ((TxtIsi8)&&(TxtIsi8.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi8').style.backgroundColor = ");
   		MsgIsi8.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -374,7 +374,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi9.value.length == 0)
+        if ((TxtIsi9)&&(TxtIsi9.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi9').style.backgroundColor = ");
   		MsgIsi9.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -382,7 +382,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi10.value.length == 0)
+        if ((TxtIsi10)&&(TxtIsi10.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi10').style.backgroundColor = ");
   		MsgIsi10.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -390,7 +390,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi11.value.length == 0)
+        if ((TxtIsi11)&&(TxtIsi11.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi11').style.backgroundColor = ");
   		MsgIsi11.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -398,7 +398,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi12.value.length == 0)
+        if ((TxtIsi12)&&(TxtIsi12.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi12').style.backgroundColor = ");
   		MsgIsi12.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -406,7 +406,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi13.value.length == 0)
+        if ((TxtIsi13)&&(TxtIsi13.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi13').style.backgroundColor = ");
   		MsgIsi13.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -414,7 +414,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi14.value.length == 0)
+        if ((TxtIsi14)&&(TxtIsi14.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi14').style.backgroundColor = ");
   		MsgIsi14.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -422,7 +422,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi15.value.length == 0)
+        if ((TxtIsi15)&&(TxtIsi15.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi15').style.backgroundColor = ");
   		MsgIsi15.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -430,7 +430,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi16.value.length == 0)
+        if ((TxtIsi16)&&(TxtIsi16.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi16').style.backgroundColor = ");
   		MsgIsi16.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -438,7 +438,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi17.value.length == 0)
+        if ((TxtIsi17)&&(TxtIsi17.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi17').style.backgroundColor = ");
   		MsgIsi17.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -446,7 +446,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi18.value.length == 0)
+        if ((TxtIsi18)&&(TxtIsi18.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi18').style.backgroundColor = ");
   		MsgIsi18.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -454,7 +454,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi19.value.length == 0)
+        if ((TxtIsi19)&&(TxtIsi19.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi19').style.backgroundColor = ");
   		MsgIsi19.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -462,7 +462,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi20.value.length == 0)
+        if ((TxtIsi20)&&(TxtIsi20.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi20').style.backgroundColor = ");
   		MsgIsi20.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -470,7 +470,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi21.value.length == 0)
+        if ((TxtIsi21)&&(TxtIsi21.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi21').style.backgroundColor = ");
   		MsgIsi21.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -478,7 +478,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi22.value.length == 0)
+        if ((TxtIsi22)&&(TxtIsi22.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi22').style.backgroundColor = ");
   		MsgIsi22.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -486,7 +486,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi23.value.length == 0)
+        if ((TxtIsi23)&&(TxtIsi23.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi23').style.backgroundColor = ");
   		MsgIsi23.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -494,7 +494,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi24.value.length == 0)
+        if ((TxtIsi24)&&(TxtIsi24.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi24').style.backgroundColor = ");
   		MsgIsi24.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -502,7 +502,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi25.value.length == 0)
+        if ((TxtIsi25)&&(TxtIsi25.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi25').style.backgroundColor = ");
   		MsgIsi25.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -510,7 +510,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi26.value.length == 0)
+        if ((TxtIsi26)&&(TxtIsi26.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi26').style.backgroundColor = ");
   		MsgIsi26.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -518,7 +518,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi27.value.length == 0)
+        if ((TxtIsi27)&&(TxtIsi27.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi27').style.backgroundColor = ");
   		MsgIsi27.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -526,7 +526,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi28.value.length == 0)
+        if ((TxtIsi28)&&(TxtIsi28.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi28').style.backgroundColor = ");
   		MsgIsi28.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -534,7 +534,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi29.value.length == 0)
+        if ((TxtIsi29)&&(TxtIsi29.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi29').style.backgroundColor = ");
   		MsgIsi29.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -542,7 +542,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi30.value.length == 0)
+        if ((TxtIsi30)&&(TxtIsi30.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi30').style.backgroundColor = ");
   		MsgIsi30.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -550,7 +550,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi31.value.length == 0)
+        if ((TxtIsi31)&&(TxtIsi31.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi31').style.backgroundColor = ");
   		MsgIsi31.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -558,7 +558,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi32.value.length == 0)
+        if ((TxtIsi32)&&(TxtIsi32.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi32').style.backgroundColor = ");
   		MsgIsi32.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -566,7 +566,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi33.value.length == 0)
+        if ((TxtIsi33)&&(TxtIsi33.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi33').style.backgroundColor = ");
   		MsgIsi33.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -574,7 +574,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi34.value.length == 0)
+        if ((TxtIsi34)&&(TxtIsi34.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi34').style.backgroundColor = ");
   		MsgIsi34.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -582,7 +582,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi35.value.length == 0)
+        if ((TxtIsi35)&&(TxtIsi35.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi35').style.backgroundColor = ");
   		MsgIsi35.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -590,7 +590,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi36.value.length == 0)
+        if ((TxtIsi36)&&(TxtIsi36.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi36').style.backgroundColor = ");
   		MsgIsi36.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -598,7 +598,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi37.value.length == 0)
+        if ((TxtIsi37)&&(TxtIsi37.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi37').style.backgroundColor = ");
   		MsgIsi37.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -606,7 +606,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi38.value.length == 0)
+        if ((TxtIsi38)&&(TxtIsi38.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi38').style.backgroundColor = ");
   		MsgIsi38.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -614,7 +614,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi39.value.length == 0)
+        if ((TxtIsi39)&&(TxtIsi39.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi39').style.backgroundColor = ");
   		MsgIsi39.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -622,7 +622,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi40.value.length == 0)
+        if ((TxtIsi40)&&(TxtIsi40.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi40').style.backgroundColor = ");
   		MsgIsi40.innerHTML = "<br>Maaf, field ini belum diisi";
@@ -630,7 +630,7 @@ function validasiIsi()
   		return false;
  	}
         else
-        if (TxtIsi41.value.length == 0)
+        if ((TxtIsi41)&&(TxtIsi41.value.length == 0))
  	{
   		kedip("document.getElementById('TxtIsi41').style.backgroundColor = ");
   		MsgIsi41.innerHTML = "<br>Maaf, field ini belum diisi";
