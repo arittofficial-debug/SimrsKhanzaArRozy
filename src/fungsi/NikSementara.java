@@ -21,7 +21,118 @@ public final class NikSementara {
     private static final DateTimeFormatter POLA = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
     private static final DateTimeFormatter TAMPIL = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
 
+    /** Awalan nomor paspor WNA di kolom no_ktp, supaya tidak tertukar dengan NIK yang salah ketik. */
+    public static final String AWALAN_WNA = "WNA-";
+
     private NikSementara() {
+    }
+
+    /** true kalau isian memakai awalan paspor WNA (nomornya belum tentu valid). */
+    public static boolean wna(String nik) {
+        return nik != null && nik.trim().toUpperCase().startsWith(AWALAN_WNA);
+    }
+
+    /** Paspor valid: 6-9 huruf/angka tanpa spasi atau simbol, minimal ada satu angka. */
+    public static boolean pasporValid(String nik) {
+        return nik != null && nik.trim().matches(AWALAN_WNA + "(?=[A-Z]*\\d)[A-Z0-9]{6,9}");
+    }
+
+    /** Paspor dirapikan: huruf besar, tanpa spasi. Selain paspor WNA dikembalikan apa adanya. */
+    public static String rapikan(String nik) {
+        return wna(nik) ? nik.replaceAll("\\s+", "").toUpperCase() : nik;
+    }
+
+    /**
+     * Pasien tidak berkenan menunjukkan KTP: NIK sementara dengan awalan 01 (bukan 00).
+     * Tidak muncul di popup pengingat. Hanya Rekam Medis yang boleh mengubah status ini.
+     */
+    public static boolean menolak(String nik) {
+        return nik != null && nik.trim().startsWith("01") && cek("00" + nik.trim().substring(2));
+    }
+
+    /** NIK pasien yang tersimpan di database ("" kalau kosong), atau null kalau pasien tidak ada / gagal dibaca. */
+    public static String tersimpan(String norm) {
+        try {
+            Connection c = koneksiDB.condb();
+            try (PreparedStatement ps = c.prepareStatement("select ifnull(no_ktp,'') from pasien where no_rkm_medis=?")) {
+                ps.setString(1, norm);
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next() ? rs.getString(1).trim() : null;
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif baca NIK : " + e);
+            return null;
+        }
+    }
+
+    /**
+     * Alasan NIK/paspor tidak boleh disimpan, atau null kalau boleh.
+     * lama = NIK yang tersimpan sekarang (null untuk pasien baru).
+     */
+    public static String larangan(String lama, String baru, boolean rekamMedis) {
+        if (wna(baru) && !pasporValid(baru)) {
+            return "Nomor paspor WNA harus 6-9 huruf/angka, tanpa spasi atau simbol.\nContoh : " + AWALAN_WNA + "A1234567";
+        }
+        if (rekamMedis) {
+            return null;
+        }
+        if (menolak(baru) && !baru.trim().equals(lama)) {
+            return "Status \"tidak berkenan menunjukkan KTP\" hanya bisa diberikan oleh Rekam Medis.";
+        }
+        if (menolak(lama) && !menolak(baru) && masalah(baru) != null) {
+            return "Pasien ini berstatus \"tidak berkenan menunjukkan KTP\".\n"
+                    + "Isi NIK asli atau paspor pasien, atau hubungi Rekam Medis untuk mengubah statusnya.";
+        }
+        return null;
+    }
+
+    /** Ubah NIK sementara biasa (00) menjadi tidak berkenan (01) atau sebaliknya; waktu pembuatannya tetap. */
+    public static String ubahStatus(String nik, boolean menolak) {
+        String dasar = cek(nik) || menolak(nik) ? nik.trim() : buat();
+        return (menolak ? "01" : "00") + dasar.substring(2);
+    }
+
+    /** Daftar pasien yang tidak berkenan menunjukkan KTP, untuk dipantau Rekam Medis. */
+    public static void tampilkanDaftarMenolak(Component induk) {
+        DefaultTableModel model = new DefaultTableModel(new Object[]{"No.RM", "Nama Pasien", "NIK Sementara", "Dibuat", "Registrasi Terakhir"}, 0) {
+            @Override
+            public boolean isCellEditable(int r, int k) {
+                return false;
+            }
+        };
+        try {
+            Connection c = koneksiDB.condb();
+            try (PreparedStatement ps = c.prepareStatement(
+                    "select pasien.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"
+                    + "(select date_format(max(reg_periksa.tgl_registrasi),'%d-%m-%Y') from reg_periksa where reg_periksa.no_rkm_medis=pasien.no_rkm_medis) "
+                    + "from pasien where pasien.no_ktp like '01%' and length(pasien.no_ktp)=16 order by pasien.no_ktp desc");
+                 ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String nik = rs.getString(3).trim();
+                    if (menolak(nik)) {
+                        model.addRow(new Object[]{rs.getString(1), rs.getString(2), nik,
+                            waktu("00" + nik.substring(2)).format(TAMPIL), rs.getString(4) == null ? "-" : rs.getString(4)});
+                    }
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(induk, "Gagal membaca daftar pasien : " + e.getMessage());
+            return;
+        }
+        if (model.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(induk, "Tidak ada pasien yang berstatus tidak berkenan menunjukkan KTP.");
+            return;
+        }
+        JTable tabel = new JTable(model);
+        int[] lebar = {70, 220, 130, 120, 120};
+        for (int i = 0; i < lebar.length; i++) {
+            tabel.getColumnModel().getColumn(i).setPreferredWidth(lebar[i]);
+        }
+        JScrollPane gulung = new JScrollPane(tabel);
+        gulung.setPreferredSize(new java.awt.Dimension(700, Math.min(400, 40 + model.getRowCount() * 18)));
+        JOptionPane.showMessageDialog(induk, new Object[]{model.getRowCount() + " pasien tidak berkenan menunjukkan KTP.", gulung},
+                "Pasien Tidak Berkenan Menunjukkan KTP", JOptionPane.INFORMATION_MESSAGE);
     }
 
     public static boolean cek(String nik) {
@@ -72,6 +183,12 @@ public final class NikSementara {
         String n = nik == null ? "" : nik.trim();
         if (n.isEmpty() || n.matches("-+")) {
             return "NIK kosong";
+        }
+        if (wna(n)) {
+            return pasporValid(n) ? null : "Nomor paspor WNA tidak valid";
+        }
+        if (menolak(n)) {
+            return null; // tidak berkenan menunjukkan KTP, sudah ditandai Rekam Medis
         }
         if (cek(n)) {
             return "NIK sementara (tanpa KTP) sejak " + waktu(n).format(TAMPIL) + ", " + lama(waktu(n));
@@ -171,7 +288,8 @@ public final class NikSementara {
         gulung.setPreferredSize(new java.awt.Dimension(720, Math.min(300, 40 + data.size() * 18)));
         Object[] isi = {
             data.size() + " pasien " + (igd ? "IGD" : "Registrasi Rawat Jalan") + " NIK-nya belum valid (NIK sementara / tanpa KTP / tidak sesuai).\n"
-            + "Minta KTP/KK pasien, lalu edit NIK di Data Pasien supaya data Encounter SATUSEHAT bisa terkirim.",
+            + "Minta KTP/KK pasien, lalu edit NIK di Data Pasien supaya data Encounter SATUSEHAT bisa terkirim.\n"
+            + "WNA : klik tombol WNA lalu isi nomor paspor. Tidak berkenan menunjukkan KTP : hubungi Rekam Medis.",
             gulung
         };
         SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(induk, isi,
