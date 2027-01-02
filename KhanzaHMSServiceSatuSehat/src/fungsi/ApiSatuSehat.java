@@ -25,9 +25,12 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpOutputMessage;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.http.converter.StringHttpMessageConverter;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.RequestCallback;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.ResponseExtractor;
@@ -36,7 +39,7 @@ import org.springframework.web.client.RestTemplate;
 
 public class ApiSatuSehat {        
     private String key,clientid,urlauth,token;
-    private long millis,tokenKadaluarsa=0;
+    private long millis,tokenKadaluarsa=0,tokenDiperbarui=0;
     //bila 3 kali berturut-turut tidak ada jawaban, pengiriman ditunda 5 menit supaya service tidak tertahan 60 detik di setiap data
     private static final AtomicInteger gagalBeruntun=new AtomicInteger(0);
     private static volatile long tungguSampai=0;
@@ -78,6 +81,39 @@ public class ApiSatuSehat {
         return token;
     }
         
+    //bila token ditolak (401), minta token baru lalu ulang satu kali
+    public ResponseEntity<String> kirim(String url,HttpMethod method,String isi,HttpHeaders headers) throws Exception {
+        try {
+            return getRest().exchange(url, method, new HttpEntity(isi,headers), String.class);
+        } catch (HttpStatusCodeException e) {
+            if(e.getStatusCode()!=HttpStatus.UNAUTHORIZED){
+                throw e;
+            }
+            String tokenbaru=perbaruiToken(headers.getFirst("Authorization"));
+            if(tokenbaru.equals("")){
+                throw e;
+            }
+            HttpHeaders headerbaru=new HttpHeaders();
+            headerbaru.putAll(headers);
+            headerbaru.set("Authorization","Bearer "+tokenbaru);
+            return getRest().exchange(url, method, new HttpEntity(isi,headerbaru), String.class);
+        }
+    }
+
+    //paling sering 5 menit sekali, supaya tidak meminta token terus menerus bila client id/secret memang salah
+    private synchronized String perbaruiToken(String ditolak) {
+        if((token!=null)&&(!token.equals(""))&&(!("Bearer "+token).equals(ditolak))){
+            return token;
+        }
+        if((System.currentTimeMillis()-tokenDiperbarui)<300000){
+            return "";
+        }
+        tokenDiperbarui=System.currentTimeMillis();
+        tokenKadaluarsa=0;
+        String tokenbaru=TokenSatuSehat();
+        return (tokenbaru==null)||("Bearer "+tokenbaru).equals(ditolak)?"":tokenbaru;
+    }
+
     public long GetUTCdatetimeAsString(){    
         millis = System.currentTimeMillis();   
         return millis/1000;
